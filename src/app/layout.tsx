@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "鯨海のうた · 鲸鱼娘的日语海街世界",
+  title: "鯨語 · KUJIRA N5 — 从零基础到 JLPT N5 沉浸式日语学习系统",
   description:
-    "打开即进入的纯日语互动海街游乐场：全屏实景探索、2D 物理气泡捕词、海边拉面屋寻物点单、音乐粒子假名画布与可甩动 3D 拍立得图鉴。",
+    "以沉浸式游戏主界面 + 弹出式专业学习工坊打造的纯日语系统学习网站：104 五十音键盘打字道场、6 单元 N5 核心词库与语法、语境句子拆解与影子跟读、SM-2 科学 SRS 抗遗忘复习中心、实景情景阅读。",
 };
 
 export default function RootLayout({

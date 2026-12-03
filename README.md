@@ -1,16 +1,24 @@
-# 🐋 鯨海のうた · 鲸鱼娘的日语互动海街世界
+# 🐋 鯨語 · KUJIRA N5（从零基础到 JLPT N5 沉浸式日语学习系统）
 
-> **打开即进入全屏动画世界** —— 彻底摒弃落地页模板、传统选择题、连连看与传送带，专注纯日语沉浸式互动体验。
+> **沉浸式二次元海街游戏主界面 × 扎实系统化的 JLPT N5 课程与 SRS 记忆引擎**。
 
 ---
 
-## ✨ 五大原创互动世界（纯日语版）
+## ✨ 五大系统学习工坊
 
-1. **🌊 海街实景探索（`CoastalExploreWorld`）**：打开即展开 100vh 镰仓海街踏切 × 云中蓝鲸实景，支持 3D 鼠标视差与水波光点光标。直接点击画中的蓝鲸、云朵、铁道口、绣球花、大海与坡道，听原生日语朗读并点亮图鉴。
-2. **🫧 2D 物理气泡捕词池（`PhysicsBubbleWorld`）**：真实 2D 物理模拟（浮力海流、弹性碰撞、鼠标水波推开、戳破冲击波）。听鲸鱼娘语音，按顺序戳破漂浮的假名气泡拼出日语词。
-3. **🍜 海边小店实景寻物（`SeasideCafeWorld`）**：全屏阳光海边拉面咖啡屋实景，支持「小店自由探索」与「鲸鱼娘日语寻物委托」——听懂她的日语点单后，直接去画面里点出拉面碗、冰拿铁、筷子或陶瓷小蓝鲸递给她。
-4. **🖌️ 音律星光假名画布（`MusicalBrushWorld`）**：把五十音书写变成生成艺术体验，落笔拖出海浪星光粒子并实时奏出柔和五声音阶乐音。
-5. **📸 可甩动 3D 拍立得图鉴（`PolaroidStackAlbum`）**：借鉴 React Bits `Stack` 的物理拖拽手感，左右甩动翻阅你探索收集到的日语词卡，点击随时重温发音。
+1. **⌨️ 01 · 五十音键盘打字道场**（[KanaTypingDojo.tsx](src/components/studios/KanaTypingDojo.tsx) + [gojuonFull.ts](src/data/gojuonFull.ts)）
+   - 完整收录 **104 音全表**（清音 46 + 浊音/半浊音 25 + 拗音 33，平/片假名全覆盖）。
+   - 支持清音/浊音/拗音/易混音 16 专项、平/片/混合切换、**听音盲打模式**，零延迟键盘罗马音输入，实时统计打字速度（字/分）、准确率、连击，并同步写入每个假名的 SRS 熟练度热力图。
+2. **📚 02 · JLPT N5 系统课程与词库**（[N5CurriculumStudio.tsx](src/components/studios/N5CurriculumStudio.tsx) + [n5Curriculum.ts](src/data/n5Curriculum.ts)）
+   - 6 大进阶主题单元，收录 **90 个高频 N5 核心词**（汉字、假名、罗马音、词性、中文、原生日语例句与朗读）+ **12 条 N5 核心语法公式与避坑解析**，支持搜索与一键加入 SRS 复习队列。
+3. **🎧 03 · 语境句子工坊 & 听力影子跟读**（[SentenceWorkshopStudio.tsx](src/components/studios/SentenceWorkshopStudio.tsx)）
+   - ① 点词拆解（点击句子任意词查看读音与语法成分）+ **0.7x / 1.0x 循环影子跟读**；
+   - ② 核心助词精准填空；
+   - ③ 日语 SOV 语序拼装造句。
+4. **🧠 04 · 科学 SRS 抗遗忘复习中心**（[SrsReviewStudio.tsx](src/components/studios/SrsReviewStudio.tsx) + [srs.ts](src/lib/srs.ts)）
+   - 内置 **SM-2 间隔重复算法**，实时计算到期复习队列（Due Now）、薄弱易错项（Weak Items）与新词入库，支持快捷键 `Space` 翻面、`1/2/3/4` 记忆评级。
+5. **📖 05 · 海街实景阅读与情景对话**（[ReadingStoryStudio.tsx](src/components/studios/ReadingStoryStudio.tsx)）
+   - 结合海街实景与拉面屋对话，支持无中文沉浸阅读开关、任意词块点查与阅读理解检测。
 
 ---
 
@@ -21,4 +29,4 @@ npm install
 npm run dev
 ```
 
-访问 `http://localhost:3000` 即可直接进入海街世界。
+浏览器访问 `http://localhost:3000` 即可开始系统学习。

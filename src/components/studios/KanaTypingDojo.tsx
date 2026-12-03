@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Volume2, Keyboard, Grid3X3, Eye, EyeOff, RotateCcw, Flame } from "lucide-react";
+import SpotlightCard from "@/components/SpotlightCard";
+import Counter from "@/components/Counter";
 import {
   ALL_KANA,
   CONFUSABLE_KANA_IDS,
@@ -19,6 +21,7 @@ type ScriptMode = "hiragana" | "katakana" | "mixed";
 
 export function KanaTypingDojo() {
   const {
+    kanaInitialTab,
     records,
     soundEnabled,
     slowSpeech,
@@ -28,10 +31,16 @@ export function KanaTypingDojo() {
     setWhale,
   } = useLearningStore();
 
-  const [tab, setTab] = useState<"typing" | "chart">("typing");
+  const [tab, setTab] = useState<"typing" | "chart">(
+    kanaInitialTab === "table" ? "chart" : "typing"
+  );
   const [scope, setScope] = useState<ScopeKey>("seion");
   const [script, setScript] = useState<ScriptMode>("hiragana");
   const [blindAudio, setBlindAudio] = useState(false);
+
+  useEffect(() => {
+    setTab(kanaInitialTab === "table" ? "chart" : "typing");
+  }, [kanaInitialTab]);
 
   const pool = useMemo(() => {
     if (scope === "seion") return SEION_LIST;
@@ -58,7 +67,6 @@ export function KanaTypingDojo() {
 
   const pickNext = useCallback(
     (avoidId?: string) => {
-      // Weight slightly toward less-mastered Kana!
       const candidates = pool.filter((k) => k.id !== avoidId);
       const weighted: KanaEntry[] = [];
       for (const c of candidates) {
@@ -66,8 +74,7 @@ export function KanaTypingDojo() {
         const weight = m < 40 ? 3 : m < 80 ? 2 : 1;
         for (let i = 0; i < weight; i++) weighted.push(c);
       }
-      const next =
-        weighted[Math.floor(Math.random() * weighted.length)] || pool[0];
+      const next = weighted[Math.floor(Math.random() * weighted.length)] || pool[0];
       setCurrent(next);
       setDisplayKatakana(
         script === "katakana" ? true : script === "mixed" ? Math.random() > 0.5 : false
@@ -97,7 +104,6 @@ export function KanaTypingDojo() {
     if (!startTime && clean.length > 0) setStartTime(Date.now());
     setTyped(clean);
 
-    // Instant zero-latency match (like Monkeytype / KanaDojo)
     if (current.accepted.includes(clean)) {
       const nextHits = hits + 1;
       const nextCombo = combo + 1;
@@ -126,7 +132,6 @@ export function KanaTypingDojo() {
       return;
     }
 
-    // Check if current typed prefix cannot match ANY accepted romaji
     const isValidPrefix = current.accepted.some((acc) => acc.startsWith(clean));
     if (clean.length > 0 && !isValidPrefix) {
       setStatus("wrong");
@@ -158,55 +163,59 @@ export function KanaTypingDojo() {
       : YOON_LIST;
 
   return (
-    <div className="space-y-6">
-      {/* Mode Switch + Stats Strip */}
+    <div className="space-y-5">
+      {/* Mode Switch + Official Counter Stats Strip */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex p-1 rounded-2xl bg-slate-200/70">
+        <div className="inline-flex rounded-xl border border-[#2f293a] bg-[#16121d] p-1">
           <button
             type="button"
             onClick={() => setTab("typing")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
               tab === "typing"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-[#120f17] shadow-xs"
+                : "text-[#a1a1aa] hover:text-white"
             }`}
           >
-            <Keyboard className="w-4 h-4 text-blue-600" />
+            <Keyboard className="h-4 w-4" />
             罗马音实战打字
           </button>
           <button
             type="button"
             onClick={() => setTab("chart")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
               tab === "chart"
-                ? "bg-white text-slate-900 shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                ? "bg-white text-[#120f17] shadow-xs"
+                : "text-[#a1a1aa] hover:text-white"
             }`}
           >
-            <Grid3X3 className="w-4 h-4 text-blue-600" />
-            104 五十音全表 ({masteredKanaCount}/104 掌握)
+            <Grid3X3 className="h-4 w-4" />
+            104 五十音全表 ({masteredKanaCount}/104)
           </button>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-mono-idx text-slate-600">
-          <span>
-            速度 <strong className="text-slate-900">{liveWpm}</strong> 字/分
-          </span>
-          <span>
-            准确率 <strong className="text-emerald-600">{accuracy}%</strong>
-          </span>
+        <div className="flex items-center gap-4 text-xs text-[#a1a1aa]">
+          <div className="flex items-center gap-1.5">
+            <span>速度</span>
+            <Counter value={liveWpm} fontSize={15} fontWeight={700} textColor="#ffffff" />
+            <span>字/分</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span>准确率</span>
+            <Counter value={accuracy} fontSize={15} fontWeight={700} textColor="#34d399" suffix="%" />
+          </div>
           {bestWpm > 0 && (
-            <span className="hidden sm:inline">
-              最高 <strong className="text-blue-600">{bestWpm}</strong>
-            </span>
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <span>最高</span>
+              <Counter value={bestWpm} fontSize={15} fontWeight={700} textColor="#38bdf8" />
+            </div>
           )}
         </div>
       </div>
 
       {tab === "typing" ? (
-        <div className="space-y-5">
-          {/* Training Filters (KanaDojo Style) */}
-          <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-4">
+          {/* Training Filters */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2f293a] bg-[#14111a] p-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
@@ -221,10 +230,10 @@ export function KanaTypingDojo() {
                   key={k}
                   type="button"
                   onClick={() => setScope(k)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                     scope === k
-                      ? "bg-blue-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-sky-500 text-[#0d0b10]"
+                      : "bg-[#1d1826] text-[#a1a1aa] hover:bg-[#262032] hover:text-white"
                   }`}
                 >
                   {label}
@@ -233,7 +242,7 @@ export function KanaTypingDojo() {
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="inline-flex p-0.5 rounded-xl bg-slate-100 text-xs font-bold">
+              <div className="inline-flex rounded-xl border border-[#2f293a] bg-[#0d0b10] p-0.5 text-xs font-bold">
                 {(
                   [
                     ["hiragana", "平假名"],
@@ -245,8 +254,8 @@ export function KanaTypingDojo() {
                     key={s}
                     type="button"
                     onClick={() => setScript(s)}
-                    className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
-                      script === s ? "bg-white text-slate-900 shadow-xs" : "text-slate-500"
+                    className={`cursor-pointer rounded-lg px-2.5 py-1 transition ${
+                      script === s ? "bg-white text-[#120f17]" : "text-[#a1a1aa] hover:text-white"
                     }`}
                   >
                     {label}
@@ -261,37 +270,42 @@ export function KanaTypingDojo() {
                   setBlindAudio(next);
                   if (next) speakJapanese(current.hiragana, slowSpeech, soundEnabled);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition cursor-pointer ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
                   blindAudio
-                    ? "bg-slate-900 text-white border-slate-900"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                    ? "border-sky-400/60 bg-sky-500/20 text-sky-300"
+                    : "border-[#2f293a] bg-[#1d1826] text-[#a1a1aa] hover:text-white"
                 }`}
                 title="隐藏假名，纯听原生语音盲打"
               >
-                {blindAudio ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                {blindAudio ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 听音盲打
               </button>
             </div>
           </div>
 
-          {/* Focused Typing Stage */}
-          <div
+          {/* Focused Typing Stage — Official React Bits SpotlightCard */}
+          <SpotlightCard
+            theme="dark"
+            spotlightColor="#38bdf8"
+            intensity={0.14}
+            borderGlow={0.7}
             onClick={() => inputRef.current?.focus()}
-            className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200/90 shadow-xs flex flex-col items-center justify-center relative cursor-text min-h-[380px]"
+            className="relative flex min-h-[380px] cursor-text flex-col items-center justify-center rounded-3xl border border-[#2f293a] p-8 sm:p-12"
+            style={{ backgroundColor: "#14111a" }}
           >
             {combo >= 2 && (
               <motion.div
                 key={combo}
                 initial={{ scale: 0.7 }}
                 animate={{ scale: 1 }}
-                className="absolute top-5 right-6 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono-idx text-xs font-bold inline-flex items-center gap-1"
+                className="font-mono-idx absolute top-5 right-6 inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-300"
               >
-                <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                <Flame className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                 {combo} combo
               </motion.div>
             )}
 
-            <div className="font-mono-idx text-[11px] uppercase tracking-widest text-slate-400 mb-3">
+            <div className="font-mono-idx mb-3 text-[11px] uppercase tracking-widest text-[#71717a]">
               {current.row} · {displayKatakana ? "KATAKANA 片假名" : "HIRAGANA 平假名"}
             </div>
 
@@ -311,21 +325,21 @@ export function KanaTypingDojo() {
                 <button
                   type="button"
                   onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
-                  className="w-36 h-36 rounded-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 text-blue-600 flex flex-col items-center justify-center gap-2 cursor-pointer transition"
+                  className="flex h-36 w-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-full border-2 border-sky-400/40 bg-sky-500/10 text-sky-300 transition hover:bg-sky-500/20"
                 >
-                  <Volume2 className="w-10 h-10" />
+                  <Volume2 className="h-10 w-10" />
                   <span className="text-xs font-bold">点击重听发音</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
-                  className={`font-jp text-8xl sm:text-9xl font-black leading-none cursor-pointer transition-colors ${
+                  className={`font-jp cursor-pointer text-8xl font-black leading-none transition-colors sm:text-9xl ${
                     status === "correct"
-                      ? "text-emerald-500"
+                      ? "text-emerald-400"
                       : status === "wrong"
-                      ? "text-rose-500"
-                      : "text-slate-900 hover:text-blue-600"
+                      ? "text-rose-400"
+                      : "text-white hover:text-sky-300"
                   }`}
                   title="点击朗读"
                 >
@@ -335,7 +349,7 @@ export function KanaTypingDojo() {
             </motion.div>
 
             {/* Direct Romaji Input Field */}
-            <div className="mt-7 w-full max-w-xs relative">
+            <div className="relative mt-7 w-full max-w-xs">
               <input
                 ref={inputRef}
                 type="text"
@@ -351,12 +365,12 @@ export function KanaTypingDojo() {
                 placeholder="直接敲键盘输入罗马音..."
                 autoComplete="off"
                 spellCheck={false}
-                className={`w-full text-center font-mono-idx text-2xl font-bold py-3 px-4 rounded-2xl border-2 outline-none transition ${
+                className={`font-mono-idx w-full rounded-2xl border-2 px-4 py-3 text-center text-2xl font-bold outline-none transition ${
                   status === "correct"
-                    ? "border-emerald-400 bg-emerald-50 text-emerald-700"
+                    ? "border-emerald-400/70 bg-emerald-500/15 text-emerald-300"
                     : status === "wrong"
-                    ? "border-rose-400 bg-rose-50 text-rose-700"
-                    : "border-slate-200 focus:border-blue-500 bg-slate-50/70 text-slate-900"
+                    ? "border-rose-400/70 bg-rose-500/15 text-rose-300"
+                    : "border-[#2f293a] bg-[#0d0b10] text-white placeholder:text-sm placeholder:text-[#71717a] focus:border-sky-400"
                 }`}
               />
             </div>
@@ -364,14 +378,18 @@ export function KanaTypingDojo() {
             {/* Instant Tip / Hint Row */}
             <div className="mt-4 min-h-[28px] text-center">
               {showHint ? (
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
+                <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/15 px-3.5 py-1 text-xs font-bold text-sky-200">
                   <span className="font-mono-idx uppercase">{current.romaji}</span>
-                  <span className="opacity-50">|</span>
+                  <span className="opacity-40">|</span>
                   <span>{current.tip}</span>
                 </div>
               ) : (
-                <span className="text-xs text-slate-400">
-                  输入正确自动跳转 · 按 <kbd className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono-idx">Space</kbd> 偷看提示并听发音
+                <span className="text-xs text-[#71717a]">
+                  输入正确自动跳转 · 按{" "}
+                  <kbd className="font-mono-idx rounded border border-[#2f293a] bg-[#1d1826] px-1.5 py-0.5 text-[#f4f4f5]">
+                    Space
+                  </kbd>{" "}
+                  偷看提示并听发音
                 </span>
               )}
             </div>
@@ -380,15 +398,15 @@ export function KanaTypingDojo() {
               <button
                 type="button"
                 onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
-                className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#2f293a] bg-[#1d1826] px-3.5 py-1.5 text-xs font-bold text-[#f4f4f5] hover:border-sky-400/40"
               >
-                <Volume2 className="w-3.5 h-3.5 text-blue-600" />
+                <Volume2 className="h-3.5 w-3.5 text-sky-400" />
                 朗读
               </button>
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+                className="cursor-pointer rounded-xl border border-[#2f293a] bg-[#1d1826] px-3.5 py-1.5 text-xs font-bold text-[#f4f4f5] hover:border-sky-400/40"
               >
                 显示提示
               </button>
@@ -402,13 +420,13 @@ export function KanaTypingDojo() {
                   setLiveWpm(0);
                   pickNext(current.id);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 inline-flex items-center gap-1 cursor-pointer"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#2f293a] bg-[#1d1826] px-3.5 py-1.5 text-xs font-bold text-[#a1a1aa] hover:text-white"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" />
                 重置统计
               </button>
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       ) : (
         /* Complete 104-Kana Mastery Chart */
@@ -426,38 +444,38 @@ export function KanaTypingDojo() {
                   key={g}
                   type="button"
                   onClick={() => setChartGroup(g)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-xs font-bold transition ${
                     chartGroup === g
-                      ? "bg-slate-900 text-white"
-                      : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
+                      ? "border-white bg-white text-[#120f17]"
+                      : "border-[#2f293a] bg-[#14111a] text-[#a1a1aa] hover:text-white"
                   }`}
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-3 text-[11px] font-bold text-slate-500">
+            <div className="flex items-center gap-3 text-[11px] font-bold text-[#a1a1aa]">
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-200" /> 未练
+                <span className="h-2.5 w-2.5 rounded-full bg-[#2f293a]" /> 未练
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> 巩固中
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> 巩固中
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> 已掌握
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> 已掌握
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5">
+          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6">
             {chartList.map((k) => {
               const mastery = records[k.id]?.mastery ?? 0;
               const badgeColor =
                 mastery >= 60
-                  ? "border-emerald-300 bg-emerald-50/70"
+                  ? "border-emerald-400/40 bg-emerald-500/10"
                   : mastery > 0
-                  ? "border-amber-300 bg-amber-50/60"
-                  : "border-slate-200 bg-white";
+                  ? "border-amber-400/40 bg-amber-500/10"
+                  : "border-[#2f293a] bg-[#14111a]";
               return (
                 <button
                   key={k.id}
@@ -467,23 +485,23 @@ export function KanaTypingDojo() {
                     speakJapanese(k.hiragana, slowSpeech, soundEnabled);
                     setWhale(`${k.hiragana} / ${k.katakana} (${k.romaji})`, k.tip);
                   }}
-                  className={`p-3 rounded-2xl border text-center hover:border-blue-500 hover:shadow-xs transition cursor-pointer group ${badgeColor}`}
+                  className={`group cursor-pointer rounded-2xl border p-3 text-center transition hover:border-sky-400/60 ${badgeColor}`}
                 >
                   <div className="flex items-baseline justify-center gap-1.5">
-                    <span className="font-jp text-2xl font-black text-slate-900 group-hover:text-blue-600">
+                    <span className="font-jp text-2xl font-black text-white group-hover:text-sky-300">
                       {k.hiragana}
                     </span>
-                    <span className="font-jp text-sm font-bold text-slate-400">
+                    <span className="font-jp text-sm font-bold text-[#71717a]">
                       {k.katakana}
                     </span>
                   </div>
-                  <div className="font-mono-idx text-xs text-blue-600 font-semibold mt-1">
+                  <div className="font-mono-idx mt-1 text-xs font-semibold text-sky-400">
                     {k.romaji}
                   </div>
-                  <div className="mt-1.5 h-1 rounded-full bg-slate-200/80 overflow-hidden">
+                  <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-white/10">
                     <div
                       style={{ width: `${mastery}%` }}
-                      className={`h-full ${mastery >= 60 ? "bg-emerald-500" : "bg-amber-400"}`}
+                      className={`h-full ${mastery >= 60 ? "bg-emerald-400" : "bg-amber-400"}`}
                     />
                   </div>
                 </button>

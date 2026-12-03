@@ -14,6 +14,7 @@ export type StudioPanel =
 
 interface LearningState {
   activeStudio: StudioPanel;
+  kanaInitialTab: "practice" | "table";
   soundEnabled: boolean;
   slowSpeech: boolean;
   xp: number;
@@ -24,7 +25,7 @@ interface LearningState {
   whaleJp: string;
   whaleZh: string;
 
-  openStudio: (panel: StudioPanel) => void;
+  openStudio: (panel: StudioPanel, opts?: { kanaTab?: "practice" | "table" }) => void;
   toggleSound: () => void;
   toggleSlowSpeech: () => void;
   recordReview: (id: string, kind: SrsRecord["kind"], grade: SrsGrade, xpGain?: number) => void;
@@ -36,6 +37,7 @@ export const useLearningStore = create<LearningState>()(
   persist(
     (set) => ({
       activeStudio: null,
+      kanaInitialTab: "practice",
       soundEnabled: true,
       slowSpeech: false,
       xp: 0,
@@ -46,7 +48,11 @@ export const useLearningStore = create<LearningState>()(
       whaleJp: "いっしょに N5 を せいふくしよう！",
       whaleZh: "从 104 音打字、N5 词库语法、句子听力到科学 SRS 复习，今天想先打开哪个工坊？",
 
-      openStudio: (activeStudio) => set({ activeStudio }),
+      openStudio: (activeStudio, opts) =>
+        set((s) => ({
+          activeStudio,
+          kanaInitialTab: opts?.kanaTab ?? (activeStudio === "kana-dojo" ? "practice" : s.kanaInitialTab),
+        })),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       toggleSlowSpeech: () => set((s) => ({ slowSpeech: !s.slowSpeech })),
 

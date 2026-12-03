@@ -31,10 +31,10 @@ export function ReadingStoryStudio() {
                 setInspected(null);
                 setPickedOption(null);
               }}
-              className={`px-4 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              className={`cursor-pointer rounded-xl border px-4 py-2 text-xs font-bold transition ${
                 i === storyIdx
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-blue-400"
+                  ? "border-white bg-white text-[#120f17]"
+                  : "border-[#2f293a] bg-[#14111a] text-[#a1a1aa] hover:border-sky-400/50 hover:text-white"
               }`}
             >
               第 {i + 1} 篇 · {d.title}
@@ -45,53 +45,57 @@ export function ReadingStoryStudio() {
         <button
           type="button"
           onClick={() => setShowZh((v) => !v)}
-          className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 inline-flex items-center gap-1.5 cursor-pointer hover:bg-slate-50"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#2f293a] bg-[#14111a] px-3.5 py-2 text-xs font-bold text-[#e4e4e7] hover:border-white/25"
         >
-          {showZh ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+          {showZh ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
           {showZh ? "隐藏中文译文（沉浸阅读）" : "显示全文中文对照"}
         </button>
       </div>
 
       {/* Illustrated Scene Banner */}
-      <div className="rounded-3xl overflow-hidden bg-white border border-slate-200">
-        <div className="relative h-52 sm:h-60 w-full overflow-hidden">
-          <img src={story.sceneBg} alt={story.title} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
+      <div className="overflow-hidden rounded-3xl border border-[#2f293a] bg-[#14111a]">
+        <div className="relative h-56 w-full overflow-hidden sm:h-64">
+          <img
+            src={storyIdx === 0 ? "/art/card-reading-story.png" : "/art/card-sentence-lab.png"}
+            alt={story.title}
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#14111a] via-[#14111a]/45 to-transparent" />
           <div className="absolute inset-x-6 bottom-5 text-white">
             <div className="font-mono-idx text-[10px] uppercase tracking-widest text-sky-300">
               CONTEXTUAL READING · {story.unitId.toUpperCase()}
             </div>
-            <h3 className="font-serif-jp text-2xl font-extrabold mt-0.5">{story.title}</h3>
-            <p className="text-xs text-white/85 mt-1">{story.setting}</p>
+            <h3 className="font-serif-jp mt-0.5 text-2xl font-extrabold">{story.title}</h3>
+            <p className="mt-1 text-xs text-white/80">{story.setting}</p>
           </div>
         </div>
 
         {/* Interactive Click-to-Inspect Dialogue Lines */}
-        <div className="p-6 space-y-4">
-          <div className="text-xs text-slate-400">
+        <div className="space-y-4 p-6">
+          <div className="text-xs text-[#a1a1aa]">
             先尝试不看中文直接读！点击任意一个日语词块即可即时查读音和语法，点击右侧喇叭听整句：
           </div>
 
           {inspected && (
-            <div className="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-3 text-xs">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-sky-400/35 bg-sky-500/10 p-3.5 text-xs">
               <div>
-                <span className="font-jp text-base font-black text-slate-900 mr-2">
+                <span className="font-jp mr-2 text-base font-black text-white">
                   {inspected.surface}
                 </span>
-                <span className="font-mono-idx text-blue-700 mr-2">
+                <span className="font-mono-idx mr-2 text-sky-300">
                   {inspected.reading} ({inspected.romaji})
                 </span>
-                <span className="px-2 py-0.5 rounded bg-white text-blue-700 font-bold mr-2">
+                <span className="mr-2 rounded border border-white/15 bg-white/10 px-2 py-0.5 font-bold text-white">
                   {inspected.role}
                 </span>
-                <span className="font-bold text-slate-800">→ {inspected.zh}</span>
+                <span className="font-bold text-[#e4e4e7]">→ {inspected.zh}</span>
               </div>
               <button
                 type="button"
                 onClick={() => speakJapanese(inspected.surface, slowSpeech, soundEnabled)}
-                className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 cursor-pointer"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-sky-500 text-[#0d0b10]"
               >
-                <Volume2 className="w-3.5 h-3.5" />
+                <Volume2 className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
@@ -100,10 +104,10 @@ export function ReadingStoryStudio() {
             {story.lines.map((line, li) => (
               <div
                 key={li}
-                className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-4"
+                className="flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-[#1b1724] p-4"
               >
-                <div className="space-y-2 flex-1">
-                  <div className="text-[11px] font-black text-blue-600">{line.speaker}</div>
+                <div className="flex-1 space-y-2">
+                  <div className="text-[11px] font-black text-sky-400">{line.speaker}</div>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {line.tokens.map((tok, ti) => (
                       <button
@@ -114,35 +118,35 @@ export function ReadingStoryStudio() {
                           setInspected(tok);
                           speakJapanese(tok.surface, slowSpeech, soundEnabled);
                         }}
-                        className={`px-2.5 py-1 rounded-lg border font-jp text-base sm:text-lg font-bold transition cursor-pointer ${
+                        className={`font-jp cursor-pointer rounded-lg border px-2.5 py-1 text-base font-bold transition sm:text-lg ${
                           inspected === tok
-                            ? "bg-blue-600 text-white border-blue-600"
-                            : "bg-white text-slate-900 border-slate-200 hover:border-blue-400"
+                            ? "border-sky-400 bg-sky-500 text-[#0d0b10]"
+                            : "border-white/10 bg-[#14111a] text-white hover:border-sky-400/50"
                         }`}
                       >
                         {tok.surface}
                       </button>
                     ))}
                   </div>
-                  {showZh && <div className="text-xs text-slate-500 pt-1">{line.zh}</div>}
+                  {showZh && <div className="pt-1 text-xs text-[#a1a1aa]">{line.zh}</div>}
                 </div>
 
                 <button
                   type="button"
                   onClick={() => speakJapanese(line.jp, slowSpeech, soundEnabled)}
-                  className="w-9 h-9 rounded-xl bg-white hover:bg-blue-600 text-blue-600 hover:text-white border border-slate-200 flex items-center justify-center shrink-0 transition cursor-pointer"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/15 text-sky-300 transition hover:bg-sky-500 hover:text-[#0d0b10]"
                   title="朗读整句"
                 >
-                  <Volume2 className="w-4 h-4" />
+                  <Volume2 className="h-4 w-4" />
                 </button>
               </div>
             ))}
           </div>
 
           {/* Reading Comprehension Check */}
-          <div className="pt-4 mt-4 border-t border-slate-200 space-y-3">
-            <div className="text-sm font-black text-slate-900">{story.checkQuestion.prompt}</div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+            <div className="text-sm font-black text-white">{story.checkQuestion.prompt}</div>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {story.checkQuestion.options.map((opt, oi) => {
                 const picked = pickedOption === oi;
                 return (
@@ -160,18 +164,20 @@ export function ReadingStoryStudio() {
                         playSoftOops(soundEnabled);
                       }
                     }}
-                    className={`p-4 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    className={`cursor-pointer rounded-2xl border p-4 text-left text-xs font-bold transition sm:text-sm ${
                       picked && opt.correct
-                        ? "bg-emerald-50 border-emerald-500 text-emerald-900"
+                        ? "border-emerald-400/60 bg-emerald-500/15 text-emerald-200"
                         : picked && !opt.correct
-                        ? "bg-rose-50 border-rose-400 text-rose-800"
-                        : "bg-white border-slate-200 hover:border-blue-400 text-slate-800"
+                        ? "border-rose-400/60 bg-rose-500/15 text-rose-200"
+                        : "border-[#2f293a] bg-[#1b1724] text-[#e4e4e7] hover:border-sky-400/50"
                     }`}
                   >
                     <div>{opt.label}</div>
                     {picked && (
-                      <div className="text-xs font-normal mt-1.5 opacity-90 flex items-start gap-1.5">
-                        {opt.correct && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                      <div className="mt-1.5 flex items-start gap-1.5 text-xs font-normal opacity-90">
+                        {opt.correct && (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                        )}
                         <span>{opt.feedback}</span>
                       </div>
                     )}

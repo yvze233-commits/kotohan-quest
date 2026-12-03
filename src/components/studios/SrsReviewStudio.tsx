@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Volume2, Brain, Sparkles, CheckCircle2, RotateCw } from "lucide-react";
+import { Volume2, Brain, CheckCircle2, RotateCw } from "lucide-react";
+import TiltedCard from "@/components/TiltedCard";
+import SpotlightCard from "@/components/SpotlightCard";
+import Counter from "@/components/Counter";
 import { ALL_KANA } from "@/data/gojuonFull";
 import { N5_WORDS } from "@/data/n5Curriculum";
 import { formatNextInterval, isDue, SrsGrade } from "@/lib/srs";
@@ -47,7 +49,7 @@ export function SrsReviewStudio() {
         id: w.id,
         kind: "word",
         frontMain: w.kanji,
-        frontSub: `N5 ${w.pos}`,
+        frontSub: `JLPT N5 · ${w.pos}`,
         reading: w.kana,
         romaji: w.romaji,
         meaning: w.zh,
@@ -107,11 +109,13 @@ export function SrsReviewStudio() {
     }
     if (sessionDone + 1 === 5) {
       playDiscoveryChime(soundEnabled);
-      setWhale("ふくしゅう かんぺき！", "已完成 5 张主动回忆卡片！遗忘曲线已经帮你重新排好下次复习时间啦！");
+      setWhale(
+        "ふくしゅう かんぺき！",
+        "已完成 5 张主动回忆卡片！遗忘曲线已经帮你重新排好下次复习时间啦！"
+      );
     }
   };
 
-  // Keyboard shortcuts: Space to reveal, 1-4 to grade
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!current) return;
@@ -131,140 +135,178 @@ export function SrsReviewStudio() {
 
   return (
     <div className="space-y-6">
-      {/* Real SRS Telemetry Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <button
-          type="button"
-          onClick={() => {
-            setQueueMode("due");
-            setCursor(0);
-            setRevealed(false);
-          }}
-          className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
-            queueMode === "due"
-              ? "bg-slate-900 text-white border-slate-900"
-              : "bg-white border-slate-200 hover:border-blue-400"
-          }`}
-        >
-          <div className="font-mono-idx text-[10px] uppercase tracking-widest opacity-65">
-            DUE NOW · 今日到期
-          </div>
-          <div className="font-mono-idx text-3xl font-black mt-1">{dueQueue.length}</div>
-          <div className="text-xs opacity-75 mt-0.5">到点复习，巩固长期记忆</div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            setQueueMode("weak");
-            setCursor(0);
-            setRevealed(false);
-          }}
-          className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
-            queueMode === "weak"
-              ? "bg-slate-900 text-white border-slate-900"
-              : "bg-white border-slate-200 hover:border-amber-400"
-          }`}
-        >
-          <div className="font-mono-idx text-[10px] uppercase tracking-widest opacity-65">
-            WEAK ITEMS · 薄弱强化
-          </div>
-          <div className="font-mono-idx text-3xl font-black mt-1">{weakQueue.length}</div>
-          <div className="text-xs opacity-75 mt-0.5">曾出错或熟练度 &lt; 60%</div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            setQueueMode("starter");
-            setCursor(0);
-            setRevealed(false);
-          }}
-          className={`p-4 rounded-2xl border text-left transition cursor-pointer ${
-            queueMode === "starter"
-              ? "bg-slate-900 text-white border-slate-900"
-              : "bg-white border-slate-200 hover:border-emerald-400"
-          }`}
-        >
-          <div className="font-mono-idx text-[10px] uppercase tracking-widest opacity-65">
-            NEW N5 CARDS · 新词入库
-          </div>
-          <div className="font-mono-idx text-3xl font-black mt-1">{masteredTotal}</div>
-          <div className="text-xs opacity-75 mt-0.5">已掌握总数 · 点此速学 10 新词</div>
-        </button>
+      {/* Real SRS Queue Selector Cards — Official React Bits SpotlightCard + Counter */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        {(
+          [
+            {
+              key: "due" as const,
+              tag: "DUE NOW · 今日到期",
+              count: dueQueue.length,
+              desc: "到点复习，巩固长期记忆",
+              color: "#38bdf8",
+            },
+            {
+              key: "weak" as const,
+              tag: "WEAK ITEMS · 薄弱强化",
+              count: weakQueue.length,
+              desc: "曾出错或熟练度 < 60%",
+              color: "#fbbf24",
+            },
+            {
+              key: "starter" as const,
+              tag: "NEW N5 CARDS · 新词入库",
+              count: masteredTotal,
+              desc: "已掌握总数 · 点此速学 10 新词",
+              color: "#34d399",
+            },
+          ] as const
+        ).map((item) => {
+          const active = queueMode === item.key;
+          return (
+            <SpotlightCard
+              key={item.key}
+              theme="dark"
+              spotlightColor={item.color}
+              intensity={0.18}
+              onClick={() => {
+                setQueueMode(item.key);
+                setCursor(0);
+                setRevealed(false);
+              }}
+              className={`cursor-pointer rounded-2xl border p-4 text-left transition ${
+                active
+                  ? "border-sky-400/60 ring-1 ring-sky-400/30"
+                  : "border-[#2f293a] hover:border-white/25"
+              }`}
+              style={{ backgroundColor: active ? "#1b1726" : "#14111a" }}
+            >
+              <div className="font-mono-idx text-[10px] uppercase tracking-widest text-[#a1a1aa]">
+                {item.tag}
+              </div>
+              <div className="mt-1">
+                <Counter
+                  value={item.count}
+                  fontSize={28}
+                  fontWeight={800}
+                  textColor={active ? item.color : "#ffffff"}
+                />
+              </div>
+              <div className="mt-0.5 text-xs text-[#a1a1aa]">{item.desc}</div>
+            </SpotlightCard>
+          );
+        })}
       </div>
 
-      {/* Active Recall SRS Stage */}
+      {/* Active Recall 3D Flip Flashcard — Official React Bits TiltedCard */}
       {current ? (
-        <div className="p-8 rounded-3xl bg-white border border-slate-200 flex flex-col items-center text-center min-h-[360px] justify-between">
-          <div className="w-full flex items-center justify-between text-xs text-slate-400 font-mono-idx">
-            <span className="inline-flex items-center gap-1.5 text-blue-600 font-bold">
-              <Brain className="w-4 h-4" />
+        <div className="flex flex-col items-center space-y-6 rounded-3xl border border-[#2f293a] bg-[#14111a] p-6 sm:p-8">
+          <div className="font-mono-idx flex w-full items-center justify-between text-xs text-[#a1a1aa]">
+            <span className="inline-flex items-center gap-1.5 font-bold text-sky-400">
+              <Brain className="h-4 w-4" />
               {queueMode === "due" && dueQueue.length > 0
-                ? "到期主动回忆"
+                ? "到期主动回忆 · 3D 翻面卡片"
                 : queueMode === "weak" && weakQueue.length > 0
-                ? "薄弱项定向强化"
-                : "N5 新词主动记忆"}
+                ? "薄弱项定向强化 · 3D 翻面卡片"
+                : "N5 新词主动记忆 · 3D 翻面卡片"}
             </span>
             <span>本次已完成 {sessionDone} 张</span>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="my-6 space-y-4 w-full max-w-lg"
-            >
-              <div className="text-xs font-bold text-slate-400">{current.frontSub}</div>
-              <div className="font-jp text-6xl sm:text-7xl font-black text-slate-900">
+          <TiltedCard
+            key={current.id}
+            containerWidth="100%"
+            containerHeight={320}
+            imageWidth="100%"
+            imageHeight={320}
+            radius={22}
+            rotateAmplitude={8}
+            scaleOnHover={1.015}
+            glare={0.45}
+            glareColor="#38bdf8"
+            showTooltip={false}
+            flipOnClick={true}
+            flipped={revealed}
+            onFlip={(next) => {
+              setRevealed(next);
+              if (next) speakJapanese(current.reading, slowSpeech, soundEnabled);
+            }}
+            className="max-w-lg"
+            backContent={
+              <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#1b1728] to-[#120f1a] p-7 text-left">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="font-mono-idx text-xs font-semibold text-sky-400">
+                      {current.reading} / {current.romaji}
+                    </div>
+                    <div className="mt-1 text-2xl font-black text-white">{current.meaning}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speakJapanese(current.reading, slowSpeech, soundEnabled);
+                    }}
+                    className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25"
+                  >
+                    <Volume2 className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {current.exampleJp ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speakJapanese(current.exampleJp!, slowSpeech, soundEnabled);
+                    }}
+                    className="w-full cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-left transition hover:border-sky-400/40"
+                  >
+                    <div className="font-jp text-base font-bold text-white">
+                      {current.exampleJp}
+                    </div>
+                    <div className="mt-1 text-xs text-[#a1a1aa]">{current.exampleZh}</div>
+                  </button>
+                ) : (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-xs text-[#a1a1aa]">
+                    {current.frontSub}
+                  </div>
+                )}
+
+                <div className="font-mono-idx flex items-center justify-between text-[11px] text-[#71717a]">
+                  <span>
+                    {records[current.id]
+                      ? `熟练度 ${records[current.id].mastery}% · 间隔 ${formatNextInterval(records[current.id].intervalDays)}`
+                      : "首次学习卡片"}
+                  </span>
+                  <span>按数字键 1–4 快速评分</span>
+                </div>
+              </div>
+            }
+          >
+            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1c1829] via-[#15121f] to-[#110e18] p-7 text-center">
+              <div className="font-mono-idx rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#a1a1aa]">
+                {current.frontSub}
+              </div>
+              <div className="font-jp mt-5 text-6xl font-black text-white sm:text-7xl">
                 {current.frontMain}
               </div>
-
               <button
                 type="button"
-                onClick={() => speakJapanese(current.reading, slowSpeech, soundEnabled)}
-                className="px-4 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  speakJapanese(current.reading, slowSpeech, soundEnabled);
+                }}
+                className="mt-6 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-500/15 px-4 py-1.5 text-xs font-bold text-sky-300 transition hover:bg-sky-500/25"
               >
-                <Volume2 className="w-3.5 h-3.5" />
+                <Volume2 className="h-3.5 w-3.5" />
                 听发音回忆意思
               </button>
-
-              {revealed && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="pt-5 mt-4 border-t border-slate-100 space-y-2.5 text-left bg-slate-50 p-5 rounded-2xl"
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-xl font-black text-slate-900">{current.meaning}</span>
-                    <span className="font-mono-idx text-xs text-blue-600 font-bold">
-                      {current.reading} / {current.romaji}
-                    </span>
-                  </div>
-                  {current.exampleJp && (
-                    <button
-                      type="button"
-                      onClick={() => speakJapanese(current.exampleJp!, slowSpeech, soundEnabled)}
-                      className="w-full pt-2 border-t border-slate-200/70 text-left cursor-pointer group"
-                    >
-                      <div className="font-jp text-sm font-bold text-slate-800 group-hover:text-blue-600">
-                        {current.exampleJp}
-                      </div>
-                      <div className="text-xs text-slate-500 mt-0.5">{current.exampleZh}</div>
-                    </button>
-                  )}
-                  {records[current.id] && (
-                    <div className="font-mono-idx text-[11px] text-slate-400 pt-1">
-                      当前熟练度：{records[current.id].mastery}% · 上次间隔：
-                      {formatNextInterval(records[current.id].intervalDays)}
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </motion.div>
-          </AnimatePresence>
+              <div className="mt-4 text-[11px] text-[#71717a]">
+                点击卡片或按 Space 3D 翻面查看答案
+              </div>
+            </div>
+          </TiltedCard>
 
           {!revealed ? (
             <button
@@ -273,39 +315,61 @@ export function SrsReviewStudio() {
                 setRevealed(true);
                 speakJapanese(current.reading, slowSpeech, soundEnabled);
               }}
-              className="px-8 py-3.5 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-[#120f17] transition hover:bg-[#f4f4f5]"
             >
-              <RotateCw className="w-4 h-4" />
-              显示答案并听发音 (Space)
+              <RotateCw className="h-4 w-4" />
+              3D 翻面显示答案并听发音 (Space)
             </button>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-xl">
+            <div className="grid w-full max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4">
               {(
                 [
-                  [1, "1 · 忘了", "10 分钟后", "bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200"],
-                  [2, "2 · 模糊", "12 小时后", "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"],
-                  [3, "3 · 记得", "1–4 天后", "bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200"],
-                  [4, "4 · 秒答", "3–7 天后", "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200"],
+                  [
+                    1,
+                    "1 · 忘了",
+                    "10 分钟后",
+                    "border-rose-400/35 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25",
+                  ],
+                  [
+                    2,
+                    "2 · 模糊",
+                    "12 小时后",
+                    "border-amber-400/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25",
+                  ],
+                  [
+                    3,
+                    "3 · 记得",
+                    "1–4 天后",
+                    "border-sky-400/35 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25",
+                  ],
+                  [
+                    4,
+                    "4 · 秒答",
+                    "3–7 天后",
+                    "border-emerald-400/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25",
+                  ],
                 ] as const
               ).map(([g, label, hint, cls]) => (
                 <button
                   key={g}
                   type="button"
                   onClick={() => handleGrade(g)}
-                  className={`p-3 rounded-2xl border text-center cursor-pointer transition ${cls}`}
+                  className={`cursor-pointer rounded-2xl border p-3 text-center transition ${cls}`}
                 >
                   <div className="text-xs font-black">{label}</div>
-                  <div className="text-[10px] opacity-75 mt-0.5">{hint}</div>
+                  <div className="mt-0.5 text-[10px] opacity-80">{hint}</div>
                 </button>
               ))}
             </div>
           )}
         </div>
       ) : (
-        <div className="p-12 rounded-3xl bg-white border border-slate-200 text-center space-y-3">
-          <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-          <div className="font-serif-jp text-2xl font-extrabold">全部词条都已加入记忆曲线！</div>
-          <p className="text-sm text-slate-500">
+        <div className="space-y-3 rounded-3xl border border-[#2f293a] bg-[#14111a] p-12 text-center">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
+          <div className="font-serif-jp text-2xl font-extrabold text-white">
+            全部词条都已加入记忆曲线！
+          </div>
+          <p className="text-sm text-[#a1a1aa]">
             去「五十音打字道场」或「N5 课程词库」继续探索新内容，到期时鲸鱼娘会第一时间提醒你。
           </p>
         </div>

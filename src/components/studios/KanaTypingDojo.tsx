@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Volume2, Keyboard, Grid3X3, Eye, EyeOff, RotateCcw, Flame } from "lucide-react";
 import {
   ALL_KANA,
@@ -295,47 +295,44 @@ export function KanaTypingDojo() {
               {current.row} · {displayKatakana ? "KATAKANA 片假名" : "HIRAGANA 平假名"}
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${current.id}-${displayKatakana}`}
-                initial={{ opacity: 0, y: 12, scale: 0.92 }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                  x: status === "wrong" ? [-8, 8, -5, 5, 0] : 0,
-                }}
-                exit={{ opacity: 0, y: -12, scale: 0.92 }}
-                transition={{ duration: 0.16 }}
-                className="my-2 flex flex-col items-center"
-              >
-                {blindAudio && !showHint ? (
-                  <button
-                    type="button"
-                    onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
-                    className="w-36 h-36 rounded-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 text-blue-600 flex flex-col items-center justify-center gap-2 cursor-pointer transition"
-                  >
-                    <Volume2 className="w-10 h-10" />
-                    <span className="text-xs font-bold">点击重听发音</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
-                    className={`font-jp text-8xl sm:text-9xl font-black leading-none cursor-pointer transition-colors ${
-                      status === "correct"
-                        ? "text-emerald-500"
-                        : status === "wrong"
-                        ? "text-rose-500"
-                        : "text-slate-900 hover:text-blue-600"
-                    }`}
-                    title="点击朗读"
-                  >
-                    {displayChar}
-                  </button>
-                )}
-              </motion.div>
-            </AnimatePresence>
+            <motion.div
+              key={`${current.id}-${displayKatakana}`}
+              initial={{ opacity: 0.5, y: 6, scale: 0.94 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                x: status === "wrong" ? [-8, 8, -5, 5, 0] : 0,
+              }}
+              transition={{ duration: 0.14 }}
+              className="my-2 flex flex-col items-center"
+            >
+              {blindAudio && !showHint ? (
+                <button
+                  type="button"
+                  onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
+                  className="w-36 h-36 rounded-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 text-blue-600 flex flex-col items-center justify-center gap-2 cursor-pointer transition"
+                >
+                  <Volume2 className="w-10 h-10" />
+                  <span className="text-xs font-bold">点击重听发音</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => speakJapanese(current.hiragana, slowSpeech, soundEnabled)}
+                  className={`font-jp text-8xl sm:text-9xl font-black leading-none cursor-pointer transition-colors ${
+                    status === "correct"
+                      ? "text-emerald-500"
+                      : status === "wrong"
+                      ? "text-rose-500"
+                      : "text-slate-900 hover:text-blue-600"
+                  }`}
+                  title="点击朗读"
+                >
+                  {displayChar}
+                </button>
+              )}
+            </motion.div>
 
             {/* Direct Romaji Input Field */}
             <div className="mt-7 w-full max-w-xs relative">

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "鯨語 · KUJIRA N5 — 从零基础到 JLPT N5 沉浸式日语学习系统",
+  title: "鯨語 · KUJIRA N5 — 零基础到 JLPT N5 日语系统学习工作台",
   description:
-    "以沉浸式游戏主界面 + 弹出式专业学习工坊打造的纯日语系统学习网站：104 五十音键盘打字道场、6 单元 N5 核心词库与语法、语境句子拆解与影子跟读、SM-2 科学 SRS 抗遗忘复习中心、实景情景阅读。",
+    "清晰高效的日语系统学习网站：Q版鲸鱼娘陪伴、104 五十音键盘打字道场、6 单元 N5 词库与语法、语境句子工坊、SM-2 科学 SRS 复习中心与海街情景阅读。",
 };
 
 export default function RootLayout({
@@ -22,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#071525] text-white antialiased overflow-hidden select-none">
+      <body className="bg-[#F6F8FC] text-[#0F172A] antialiased selection:bg-blue-100 selection:text-blue-900">
         {children}
       </body>
     </html>

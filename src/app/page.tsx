@@ -3,10 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GameMode, useQuestStore } from "@/store/useQuestStore";
-import { AmbientBackdrop } from "@/components/AmbientBackdrop";
-import { AppSidebar } from "@/components/AppSidebar";
-import { RightHudPanel } from "@/components/RightHudPanel";
-import { WindingAdventureMap } from "@/components/WindingAdventureMap";
+import { MikuGameLobby } from "@/components/MikuGameLobby";
 import { GameStageShell } from "@/components/GameStageShell";
 import { StampCelebration } from "@/components/StampCelebration";
 import { PassportDrawer } from "@/components/PassportDrawer";
@@ -20,8 +17,8 @@ const GAME_TITLES: Record<Exclude<GameMode, "hub">, string> = {
   "hangul-blocks": "韩文磁吸积木工坊",
   "kana-dojo": "日文五十音手写道场",
   "conveyor-rush": "双城回转美食传送带",
-  "cognate-match": "中日韩同源词连连看",
-  "street-theatre": "街角小店情景小剧场",
+  "cognate-match": "中日韩同源词三消",
+  "street-theatre": "街角小店情景剧场",
 };
 
 export default function HomePage() {
@@ -33,39 +30,47 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen app-canvas relative">
-      <AmbientBackdrop />
-      <AppSidebar />
+      <AnimatePresence mode="wait">
+        {activeGame === "hub" ? (
+          <motion.div
+            key="miku-lobby"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <MikuGameLobby />
+          </motion.div>
+        ) : (
+          <motion.div
+            key={activeGame}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="min-h-screen relative py-6 px-4 sm:px-6"
+          >
+            {/* Subtle full-screen anime backdrop behind focused game studio */}
+            <div className="fixed inset-0 z-0 pointer-events-none">
+              <img
+                src="/art/banner-stage.jpg"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover opacity-15 blur-md scale-105"
+              />
+            </div>
 
-      {/* Main Content Area offset for Left Fixed Rail on lg+ */}
-      <div className="lg:pl-64 relative z-10 min-h-screen">
-        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <AnimatePresence mode="wait">
-            {activeGame === "hub" ? (
-              <motion.div
-                key="hub-shell"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="flex items-start justify-center gap-8"
-              >
-                <main className="flex-1 min-w-0">
-                  <WindingAdventureMap />
-                </main>
-                <RightHudPanel />
-              </motion.div>
-            ) : (
-              <GameStageShell key={activeGame} title={GAME_TITLES[activeGame]}>
+            <div className="relative z-10">
+              <GameStageShell title={GAME_TITLES[activeGame]}>
                 {activeGame === "hangul-blocks" && <HangulBlocksGame />}
                 {activeGame === "kana-dojo" && <KanaDojoGame />}
                 {activeGame === "conveyor-rush" && <ConveyorRushGame />}
                 {activeGame === "cognate-match" && <CognateMatchGame />}
                 {activeGame === "street-theatre" && <StreetCafeTheatre />}
               </GameStageShell>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <StampCelebration />
       <PassportDrawer />

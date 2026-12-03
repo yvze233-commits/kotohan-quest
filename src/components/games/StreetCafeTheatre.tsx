@@ -72,27 +72,43 @@ export function StreetCafeTheatre() {
 
   return (
     <div className="space-y-5">
-      {/* Visual Novel Stage */}
-      <div className="clay-card p-6 bg-white space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="text-xs font-black text-[var(--brand)] uppercase">
-              🎬 {scenario.title} · 第 {stepIdx + 1}/{scenario.steps.length} 幕
-            </span>
-            <p className="text-xs font-bold text-[var(--ink-muted)] mt-0.5">
-              点击店员气泡里的任意外语词块，可以查释义并听单个词发音！
-            </p>
+      {/* Visual Novel Stage with AI-Generated Anime Backdrop */}
+      <div className="clay-card overflow-hidden bg-white">
+        <div className="relative h-36 sm:h-44 w-full overflow-hidden">
+          <img
+            src="/art/banner-stage.jpg"
+            alt={scenario.title}
+            style={{
+              filter:
+                scenario.city === "seoul"
+                  ? "hue-rotate(-14deg) saturate(1.18)"
+                  : "saturate(1.08)",
+            }}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111c26]/80 via-[#111c26]/25 to-transparent" />
+          <div className="absolute inset-x-5 bottom-4 flex flex-wrap items-end justify-between gap-3 text-white">
+            <div>
+              <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#39C5BB]/90 text-white">
+                🎬 VISUAL NOVEL · 第 {stepIdx + 1}/{scenario.steps.length} 幕
+              </span>
+              <h3 className="text-xl font-black mt-1 drop-shadow-xs">{scenario.title}</h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => speakNative(step.promptNative, lang, slowSpeech, soundEnabled)}
+              className="btn-3d btn-3d-brand px-4 py-2 text-xs gap-1.5"
+            >
+              <Volume2 className="w-4 h-4" />
+              整句朗读
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => speakNative(step.promptNative, lang, slowSpeech, soundEnabled)}
-            className="btn-3d btn-3d-brand px-4 py-2 text-xs gap-1.5"
-          >
-            <Volume2 className="w-4 h-4" />
-            整句朗读
-          </button>
         </div>
+
+        <div className="p-6 space-y-6">
+          <p className="text-xs font-bold text-[var(--ink-muted)]">
+            💡 点击气泡里的任意外语词块，可以查释义并听单个词发音！
+          </p>
 
         {/* NPC + Dialogue */}
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
@@ -103,8 +119,12 @@ export function StreetCafeTheatre() {
             transition={{ type: "spring", stiffness: 360, damping: 20 }}
             className="shrink-0 flex flex-col items-center"
           >
-            <div className="w-24 h-24 rounded-3xl bg-[var(--bg-soft)] shadow-[0_6px_0_rgba(36,34,48,0.08)] flex items-center justify-center text-5xl">
-              {step.npcEmoji}
+            <div className="w-28 h-28 rounded-3xl overflow-hidden border-3 border-[var(--brand)] shadow-[0_6px_18px_rgba(57,197,187,0.3)] bg-white">
+              <img
+                src={scenario.city === "tokyo" ? "/art/idol-tokyo.jpg" : "/art/idol-seoul.jpg"}
+                alt={step.npcName}
+                className="w-full h-full object-cover object-top"
+              />
             </div>
             <div className="mt-2 text-sm font-black">{step.npcName}</div>
             <div className="text-[11px] font-bold text-[var(--ink-muted)]">{step.npcRole}</div>
@@ -218,6 +238,7 @@ export function StreetCafeTheatre() {
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
 

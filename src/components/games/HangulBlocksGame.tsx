@@ -19,6 +19,7 @@ import {
 import { playCorrect, playSnap, playTap, speakNative } from "@/lib/audio";
 import { burstMiniConfetti } from "@/lib/confetti";
 import { useQuestStore } from "@/store/useQuestStore";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 
 export function HangulBlocksGame() {
   const {
@@ -61,7 +62,7 @@ export function HangulBlocksGame() {
 
       setMascot(
         "happy",
-        `咔哒！拼出「${result} (${roman})」啦！常用词：${mission.wordExample} = ${mission.wordMeaning}`
+        `合成成功「${result} (${roman})」— ${mission.wordExample} (${mission.wordMeaning})`
       );
 
       if (nextCompleted.length === 3) {
@@ -121,18 +122,20 @@ export function HangulBlocksGame() {
     <div className="space-y-5">
       {/* Mode & Progress Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="inline-flex p-1 rounded-xl bg-white/[0.04] border border-white/[0.08]">
           <button
             type="button"
             onClick={() => {
               playTap(soundEnabled);
               setMode("mission");
             }}
-            className={`btn-3d px-4 py-2 text-xs ${
-              mode === "mission" ? "btn-3d-brand" : "btn-3d-white"
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              mode === "mission"
+                ? "bg-white text-[#09080f]"
+                : "text-zinc-400 hover:text-white"
             }`}
           >
-            🎯 闯关模式 ({completedIds.length}/3)
+            闯关模式 ({completedIds.length}/3)
           </button>
           <button
             type="button"
@@ -140,47 +143,47 @@ export function HangulBlocksGame() {
               playTap(soundEnabled);
               setMode("sandbox");
             }}
-            className={`btn-3d px-4 py-2 text-xs ${
-              mode === "sandbox" ? "btn-3d-sky" : "btn-3d-white"
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              mode === "sandbox"
+                ? "bg-white text-[#09080f]"
+                : "text-zinc-400 hover:text-white"
             }`}
           >
-            🧪 自由拼字实验室
+            自由拼字实验室
           </button>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-1 max-w-xs">
-          <div className="flex-1 h-3.5 rounded-full bg-white border border-[var(--border-subtle)] overflow-hidden">
+        <div className="flex items-center gap-3 flex-1 max-w-xs">
+          <div className="flex-1 h-2 rounded-full bg-white/[0.06] overflow-hidden">
             <motion.div
-              animate={{ width: `${Math.max(progressPct, 8)}%` }}
-              className="h-full bg-[var(--mint)] shimmer-bar rounded-full"
+              animate={{ width: `${Math.max(progressPct, 6)}%` }}
+              className="h-full bg-gradient-to-r from-[#39C5BB] to-[#A855F7] rounded-full"
             />
           </div>
-          <span className="text-xs font-black text-[var(--ink-muted)]">{progressPct}%</span>
+          <span className="font-mono-code text-xs text-zinc-400">{progressPct}%</span>
         </div>
       </div>
 
-      {/* Mission Banner */}
+      {/* Mission Bar */}
       {mode === "mission" && (
         <motion.div
           key={mission.id}
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="clay-card p-5 bg-[var(--bg-soft)] flex flex-wrap items-center justify-between gap-4"
+          className="rb-well p-4 flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-white shadow-[0_4px_0_rgba(36,34,48,0.08)] flex items-center justify-center text-4xl font-kr font-black text-[var(--brand-lip)]">
+            <div className="w-14 h-14 rounded-xl bg-[#39C5BB]/14 border border-[#39C5BB]/45 flex items-center justify-center text-3xl font-kr font-black text-[#7BF1EA]">
               {mission.targetChar}
             </div>
             <div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-[var(--brand)]">
-                拼字挑战 {missionIdx + 1} / {HANGUL_MISSIONS.length}
+              <span className="font-mono-code text-[10px] uppercase tracking-widest text-[var(--accent)]">
+                MISSION 0{missionIdx + 1} / 0{HANGUL_MISSIONS.length}
               </span>
-              <div className="text-lg font-black">
-                {mission.emoji} 请组装出「{mission.targetChar}」—— {mission.meaning}
+              <div className="text-base font-bold text-white">
+                {mission.emoji} 请组装「{mission.targetChar}」— {mission.meaning}
               </div>
-              <div className="text-xs font-bold text-[var(--ink-muted)] mt-0.5">
-                💡 拆解线索：{mission.hint}
-              </div>
+              <div className="text-xs text-zinc-400 mt-0.5">{mission.hint}</div>
             </div>
           </div>
 
@@ -188,15 +191,15 @@ export function HangulBlocksGame() {
             <button
               type="button"
               onClick={() => speakNative(mission.targetChar, "ko-KR", slowSpeech, soundEnabled)}
-              className="btn-3d btn-3d-white px-4 py-2 text-xs gap-1.5"
+              className="rb-btn-ghost px-3.5 py-2 text-xs"
             >
-              <Volume2 className="w-4 h-4 text-[var(--brand)]" />
+              <Volume2 className="w-3.5 h-3.5 text-[var(--accent)]" />
               听读音
             </button>
             <button
               type="button"
               onClick={handleNextMission}
-              className="btn-3d btn-3d-gold px-4 py-2 text-xs"
+              className="rb-btn-primary px-4 py-2 text-xs"
             >
               换一题 →
             </button>
@@ -206,27 +209,25 @@ export function HangulBlocksGame() {
 
       {/* Main Split Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left: Magnetic Synthesizer */}
-        <div className="lg:col-span-5 clay-card p-6 flex flex-col items-center justify-between bg-white">
-          <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-xl bg-[#FFE3EC] text-[#D6336C] font-kr font-black text-lg">
+        <SpotlightCard className="lg:col-span-5 p-6 flex flex-col items-center justify-between">
+          <div className="flex items-center gap-2 font-mono-code">
+            <span className="px-3 py-1 rounded-lg bg-[#39C5BB]/15 border border-[#39C5BB]/40 text-[#7BF1EA] font-kr text-base font-bold">
               {initial}
             </span>
-            <span className="font-black text-slate-300">+</span>
-            <span className="px-3.5 py-1 rounded-xl bg-[#DFF7F4] text-[#138779] font-kr font-black text-lg">
+            <span className="text-zinc-600">+</span>
+            <span className="px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-400/40 text-purple-300 font-kr text-base font-bold">
               {vowel}
             </span>
             {finalCons && (
               <>
-                <span className="font-black text-slate-300">+</span>
-                <span className="px-3.5 py-1 rounded-xl bg-[#FFF5DB] text-[#C97E0A] font-kr font-black text-lg">
+                <span className="text-zinc-600">+</span>
+                <span className="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 font-kr text-base font-bold">
                   {finalCons}
                 </span>
               </>
             )}
           </div>
 
-          {/* Giant 3D Tactile Composed Block */}
           <motion.button
             type="button"
             onClick={() => {
@@ -234,63 +235,54 @@ export function HangulBlocksGame() {
               speakNative(composed, "ko-KR", slowSpeech, soundEnabled);
             }}
             key={composed}
-            initial={{ scale: 0.68, rotate: -6 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 520, damping: 18 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.93 }}
-            style={{
-              boxShadow: justSolved
-                ? "0 9px 0 #1C9664, 0 18px 30px -10px rgba(46,196,134,0.4)"
-                : "0 9px 0 var(--brand-lip), 0 18px 30px -10px rgba(214,51,108,0.28)",
-              background: justSolved
-                ? "linear-gradient(180deg, #38D393 0%, #2EC486 100%)"
-                : "linear-gradient(180deg, var(--hero-grad-from) 0%, var(--hero-grad-to) 100%)",
-            }}
-            className="w-48 h-48 my-5 rounded-[2rem] text-white flex flex-col items-center justify-center cursor-pointer relative overflow-hidden"
+            initial={{ scale: 0.78, opacity: 0.5 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 460, damping: 20 }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className={`w-44 h-44 my-6 rounded-2xl border flex flex-col items-center justify-center cursor-pointer transition ${
+              justSolved
+                ? "bg-emerald-500/15 border-emerald-400/60 shadow-[0_0_45px_rgba(34,211,166,0.28)]"
+                : "bg-[#0b0912] border-[#39C5BB]/45 shadow-[0_0_45px_rgba(57,197,187,0.18)]"
+            }`}
           >
-            <div className="pointer-events-none absolute top-2 left-6 right-6 h-8 rounded-full bg-white/25" />
-            <span className="font-kr text-8xl font-black leading-none select-none drop-shadow-xs">
+            <span className="font-kr text-8xl font-black leading-none text-white select-none">
               {composed}
             </span>
-            <span className="mt-2 px-3 py-0.5 rounded-full bg-black/15 text-xs font-black tracking-wider">
-              /{roman}/
-            </span>
+            <span className="mt-2 font-mono-code text-xs text-[var(--accent)]">/{roman}/</span>
           </motion.button>
 
-          {/* Phonetic Hints */}
-          <div className="w-full p-3.5 rounded-2xl bg-[var(--bg-canvas)] text-xs font-bold space-y-1.5">
+          <div className="w-full p-3.5 rounded-xl bg-[#0b0912] border border-white/[0.06] text-xs space-y-1.5 text-zinc-400">
             <div>
-              <span className="text-[#D6336C] font-black">辅音 {initial}：</span>
+              <span className="text-[#7BF1EA] font-semibold">辅音 {initial}：</span>
               {INITIAL_ROMAN[initial]?.zhHint} · {INITIAL_ROMAN[initial]?.tip}
             </div>
             <div>
-              <span className="text-[#138779] font-black">元音 {vowel}：</span>
+              <span className="text-purple-300 font-semibold">元音 {vowel}：</span>
               近似「{VOWEL_ROMAN[vowel]?.zhHint}」
             </div>
             <div>
-              <span className="text-[#C97E0A] font-black">收音 {finalCons || "无"}：</span>
+              <span className="text-amber-300 font-semibold">收音 {finalCons || "无"}：</span>
               {FINAL_ROMAN[finalCons]?.zhHint}
             </div>
           </div>
 
-          {/* Controls */}
           <div className="flex items-center gap-2 mt-4 w-full">
             <button
               type="button"
               onClick={() => speakNative(composed, "ko-KR", slowSpeech, soundEnabled)}
-              className="btn-3d btn-3d-brand flex-1 py-2.5 text-xs gap-1.5"
+              className="rb-btn-primary flex-1 py-2.5 text-xs"
             >
-              <Volume2 className="w-4 h-4" />
-              朗读
+              <Volume2 className="w-3.5 h-3.5" />
+              朗读发音
             </button>
             <button
               type="button"
               onClick={handleRandomize}
-              className="btn-3d btn-3d-white px-3.5 py-2.5 text-xs gap-1"
+              className="rb-btn-ghost px-3.5 py-2.5 text-xs"
             >
               <Shuffle className="w-3.5 h-3.5" />
-              盲盒
+              随机
             </button>
             <button
               type="button"
@@ -298,25 +290,23 @@ export function HangulBlocksGame() {
                 playTap(soundEnabled);
                 setFinalCons("");
               }}
-              className="btn-3d btn-3d-white px-3 py-2.5 text-xs"
+              className="rb-btn-ghost px-3 py-2.5 text-xs"
               title="清除收音"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
           </div>
-        </div>
+        </SpotlightCard>
 
-        {/* Right: 3D Tactile Keyboard Blocks */}
+        {/* Right: Obsidian Tactile Synthesizers */}
         <div className="lg:col-span-7 space-y-4">
-          {/* Initials */}
-          <div className="clay-card p-4">
+          <div className="rb-well p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-black uppercase tracking-wider text-[#D6336C]">
-                ① 辅音积木 · CHOSEONG
+              <span className="font-mono-code text-[11px] uppercase tracking-widest text-[#7BF1EA]">
+                01 · Initial Consonants / 辅音
               </span>
-              <span className="text-[11px] font-bold text-[var(--ink-muted)]">点选弹性吸附</span>
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
               {STARTER_INITIALS.map((ch) => {
                 const active = initial === ch;
                 return (
@@ -324,24 +314,15 @@ export function HangulBlocksGame() {
                     key={ch}
                     type="button"
                     onClick={() => pickInitial(ch)}
-                    style={
+                    className={`py-2.5 rounded-xl border transition cursor-pointer flex flex-col items-center ${
                       active
-                        ? {
-                            background: "#FF5D8F",
-                            color: "#fff",
-                            boxShadow: "0 4px 0 #D6336C",
-                          }
-                        : {
-                            background: "#FFF2F6",
-                            color: "var(--ink)",
-                            boxShadow: "0 4px 0 #F5CBD8",
-                          }
-                    }
-                    className="btn-3d py-2.5 flex-col !rounded-2xl"
+                        ? "bg-[#39C5BB] text-[#09080f] border-[#7BF1EA] shadow-[0_0_20px_rgba(57,197,187,0.35)]"
+                        : "bg-[#0b0912] text-zinc-200 border-white/[0.07] hover:border-white/25 hover:bg-white/[0.04]"
+                    }`}
                   >
-                    <span className="font-kr text-2xl font-black leading-none">{ch}</span>
-                    <span className={`text-[10px] font-bold mt-1 ${active ? "text-white/90" : "text-[var(--ink-muted)]"}`}>
-                      {INITIAL_ROMAN[ch]?.rom || "静音"}
+                    <span className="font-kr text-xl font-black leading-none">{ch}</span>
+                    <span className={`font-mono-code text-[10px] mt-1 ${active ? "text-[#09080f]/80 font-bold" : "text-zinc-500"}`}>
+                      {INITIAL_ROMAN[ch]?.rom || "∅"}
                     </span>
                   </button>
                 );
@@ -349,15 +330,13 @@ export function HangulBlocksGame() {
             </div>
           </div>
 
-          {/* Vowels */}
-          <div className="clay-card p-4">
+          <div className="rb-well p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-black uppercase tracking-wider text-[#138779]">
-                ② 元音积木 · JUNGSEONG
+              <span className="font-mono-code text-[11px] uppercase tracking-widest text-purple-300">
+                02 · Vowels / 元音
               </span>
-              <span className="text-[11px] font-bold text-[var(--ink-muted)]">决定方块排版方向</span>
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
               {STARTER_VOWELS.map((ch) => {
                 const active = vowel === ch;
                 return (
@@ -365,23 +344,14 @@ export function HangulBlocksGame() {
                     key={ch}
                     type="button"
                     onClick={() => pickVowel(ch)}
-                    style={
+                    className={`py-2.5 rounded-xl border transition cursor-pointer flex flex-col items-center ${
                       active
-                        ? {
-                            background: "#1FB5A3",
-                            color: "#fff",
-                            boxShadow: "0 4px 0 #138779",
-                          }
-                        : {
-                            background: "#E8F8F6",
-                            color: "var(--ink)",
-                            boxShadow: "0 4px 0 #BCE8E2",
-                          }
-                    }
-                    className="btn-3d py-2.5 flex-col !rounded-2xl"
+                        ? "bg-purple-500 text-white border-purple-300 shadow-[0_0_20px_rgba(168,85,247,0.4)]"
+                        : "bg-[#0b0912] text-zinc-200 border-white/[0.07] hover:border-white/25 hover:bg-white/[0.04]"
+                    }`}
                   >
-                    <span className="font-kr text-2xl font-black leading-none">{ch}</span>
-                    <span className={`text-[10px] font-bold mt-1 ${active ? "text-white/90" : "text-[var(--ink-muted)]"}`}>
+                    <span className="font-kr text-xl font-black leading-none">{ch}</span>
+                    <span className={`font-mono-code text-[10px] mt-1 ${active ? "text-white/90" : "text-zinc-500"}`}>
                       {VOWEL_ROMAN[ch]?.rom}
                     </span>
                   </button>
@@ -390,17 +360,14 @@ export function HangulBlocksGame() {
             </div>
           </div>
 
-          {/* Finals */}
-          <div className="clay-card p-4">
+          <div className="rb-well p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-black uppercase tracking-wider text-[#C97E0A]">
-                ③ 收音底座 · BATCHIM（可选）
+              <span className="font-mono-code text-[11px] uppercase tracking-widest text-amber-300">
+                03 · Batchim / 收音底座（可选）
               </span>
-              <span className="text-[11px] font-bold text-[var(--ink-muted)] inline-flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" /> 托在最下方
-              </span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {STARTER_FINALS.map((ch) => {
                 const active = finalCons === ch;
                 return (
@@ -408,24 +375,15 @@ export function HangulBlocksGame() {
                     key={ch || "none"}
                     type="button"
                     onClick={() => pickFinal(ch)}
-                    style={
+                    className={`py-2.5 rounded-xl border transition cursor-pointer flex flex-col items-center ${
                       active
-                        ? {
-                            background: "#F5A623",
-                            color: "#2C1E05",
-                            boxShadow: "0 4px 0 #C97E0A",
-                          }
-                        : {
-                            background: "#FFF9E8",
-                            color: "var(--ink)",
-                            boxShadow: "0 4px 0 #F0DFAF",
-                          }
-                    }
-                    className="btn-3d py-2.5 flex-col !rounded-2xl"
+                        ? "bg-amber-400 text-[#09080f] border-amber-200 shadow-[0_0_20px_rgba(245,183,41,0.35)]"
+                        : "bg-[#0b0912] text-zinc-200 border-white/[0.07] hover:border-white/25 hover:bg-white/[0.04]"
+                    }`}
                   >
-                    <span className="font-kr text-xl font-black leading-none">{ch || "∅"}</span>
-                    <span className="text-[10px] font-bold mt-1 opacity-75">
-                      {ch ? `-${FINAL_ROMAN[ch]?.rom}` : "无收音"}
+                    <span className="font-kr text-lg font-black leading-none">{ch || "∅"}</span>
+                    <span className={`font-mono-code text-[10px] mt-1 ${active ? "text-[#09080f]/80 font-bold" : "text-zinc-500"}`}>
+                      {ch ? `-${FINAL_ROMAN[ch]?.rom}` : "none"}
                     </span>
                   </button>
                 );
@@ -435,32 +393,30 @@ export function HangulBlocksGame() {
         </div>
       </div>
 
-      {/* Duolingo-style Bottom Celebration Feedback Drawer */}
+      {/* Solved Banner */}
       <AnimatePresence>
         {justSolved && mode === "mission" && (
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="p-5 rounded-3xl bg-[var(--mint-soft)] border-2 border-[var(--mint)] flex flex-wrap items-center justify-between gap-4 shadow-lg"
+            exit={{ opacity: 0, y: 12 }}
+            className="p-4 rounded-2xl bg-emerald-500/12 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[var(--mint)] text-white flex items-center justify-center">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
+              <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
               <div>
-                <div className="font-black text-base text-emerald-900">
-                  太赞了！成功拼出「{mission.targetChar}」(+25 XP)
+                <div className="font-bold text-sm text-white">
+                  成功拼出「{mission.targetChar}」(+25 XP)
                 </div>
-                <div className="text-xs font-bold text-emerald-800">
-                  地道例词：{mission.wordExample} ＝ {mission.wordMeaning}
+                <div className="text-xs text-emerald-200/80">
+                  例词：{mission.wordExample} ＝ {mission.wordMeaning}
                 </div>
               </div>
             </div>
             <button
               type="button"
               onClick={handleNextMission}
-              className="btn-3d btn-3d-mint px-7 py-3 text-sm"
+              className="rb-btn-primary px-5 py-2.5 text-xs"
             >
               继续下一题 →
             </button>

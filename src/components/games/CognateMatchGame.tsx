@@ -68,7 +68,7 @@ export function CognateMatchGame() {
       burstMiniConfetti(city, 0.5, 0.5);
       speakNative(found.jp, "ja-JP", slowSpeech, soundEnabled);
 
-      setMascot("happy", `三语同源暴击！「${found.zh}」= ${found.jp} = ${found.kr}！`);
+      setMascot("happy", `三语同源：${found.zh} = ${found.jp} = ${found.kr}`);
 
       if (nextMatched.length === roundItems.length) {
         setTimeout(() => unlockStamp("stamp-cognate-genius"), 650);
@@ -100,41 +100,36 @@ export function CognateMatchGame() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 flex-1">
-          <span className="text-xs font-black text-[var(--ink-muted)] whitespace-nowrap">
-            三消进度 {matchedIds.length}/{roundItems.length}
+          <span className="font-mono-code text-xs text-zinc-400">
+            MATCHED {matchedIds.length} / {roundItems.length}
           </span>
-          <div className="flex-1 max-w-xs h-3.5 rounded-full bg-white border border-[var(--border-subtle)] overflow-hidden">
+          <div className="flex-1 max-w-xs h-2 rounded-full bg-white/[0.06] overflow-hidden">
             <motion.div
-              animate={{ width: `${Math.max((matchedIds.length / roundItems.length) * 100, 8)}%` }}
-              className="h-full bg-[var(--sky)] shimmer-bar rounded-full"
+              animate={{ width: `${Math.max((matchedIds.length / roundItems.length) * 100, 6)}%` }}
+              className="h-full bg-gradient-to-r from-purple-400 to-[#39C5BB] rounded-full"
             />
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleNextRound}
-          className="btn-3d btn-3d-white px-4 py-2 text-xs gap-1.5"
-        >
+        <button type="button" onClick={handleNextRound} className="rb-btn-ghost px-4 py-2 text-xs">
           <RotateCcw className="w-3.5 h-3.5" />
           换一组词
         </button>
       </div>
 
-      {/* Fun Fact Discovery Bar */}
       <AnimatePresence mode="wait">
         {lastMatched && (
           <motion.div
             key={lastMatched.id}
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="p-4 rounded-3xl bg-[var(--mint-soft)] border-2 border-[var(--mint)] flex flex-wrap items-center justify-between gap-3"
+            className="p-4 rounded-2xl bg-[#39C5BB]/10 border border-[#39C5BB]/35 flex flex-wrap items-center justify-between gap-3"
           >
-            <div className="flex items-start gap-2.5 text-emerald-950">
-              <Sparkles className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div className="text-sm font-bold">
-                <span className="font-black">
+            <div className="flex items-start gap-2.5 text-zinc-200">
+              <Sparkles className="w-4 h-4 text-[#39C5BB] shrink-0 mt-0.5" />
+              <div className="text-xs sm:text-sm">
+                <span className="font-bold text-white">
                   {lastMatched.emoji} {lastMatched.zh} ＝ {lastMatched.jp} ＝ {lastMatched.kr}：
                 </span>
                 {lastMatched.funFact}
@@ -144,32 +139,31 @@ export function CognateMatchGame() {
               <button
                 type="button"
                 onClick={() => speakNative(lastMatched.jp, "ja-JP", slowSpeech, soundEnabled)}
-                className="btn-3d btn-3d-white px-3 py-1.5 text-xs gap-1"
+                className="rb-btn-ghost px-3 py-1.5 text-xs"
               >
-                <Volume2 className="w-3.5 h-3.5" /> 🇯🇵 日语
+                <Volume2 className="w-3.5 h-3.5" /> 日语
               </button>
               <button
                 type="button"
                 onClick={() => speakNative(lastMatched.kr, "ko-KR", slowSpeech, soundEnabled)}
-                className="btn-3d btn-3d-white px-3 py-1.5 text-xs gap-1"
+                className="rb-btn-ghost px-3 py-1.5 text-xs"
               >
-                <Volume2 className="w-3.5 h-3.5" /> 🇰🇷 韩语
+                <Volume2 className="w-3.5 h-3.5" /> 韩语
               </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* 3-Column 3D Tile Board */}
       <motion.div
         animate={shakeWrong ? { x: [-8, 8, -6, 6, 0] } : { x: 0 }}
         transition={{ duration: 0.35 }}
         className="grid grid-cols-1 md:grid-cols-3 gap-4"
       >
         {/* Chinese */}
-        <div className="clay-card p-4 space-y-3">
-          <div className="text-xs font-black uppercase tracking-wider text-center py-1.5 rounded-xl bg-[var(--gold-soft)] text-amber-800">
-            🇨🇳 中文含义
+        <div className="rb-well p-4 space-y-2.5">
+          <div className="font-mono-code text-[11px] uppercase tracking-widest text-zinc-400 text-center pb-1">
+            ZH · 中文含义
           </div>
           {roundItems.map((item) => {
             const matched = matchedIds.includes(item.id);
@@ -184,25 +178,25 @@ export function CognateMatchGame() {
                   setSelZh(item.id);
                   tryEvaluate(item.id, selJp, selKr);
                 }}
-                className={`btn-3d w-full p-4 justify-start gap-3 !rounded-2xl ${
+                className={`w-full p-3.5 rounded-xl border text-left flex items-center gap-3 transition cursor-pointer ${
                   matched
-                    ? "bg-[var(--mint-soft)] text-emerald-700 opacity-55 line-through"
+                    ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300/60 line-through cursor-default"
                     : selected
-                    ? "btn-3d-gold"
-                    : "btn-3d-white"
+                    ? "bg-white text-[#09080f] border-white"
+                    : "bg-[#0b0912] text-zinc-100 border-white/[0.07] hover:border-white/25"
                 }`}
               >
-                <span className="text-2xl">{item.emoji}</span>
-                <span className="text-lg font-black">{item.zh}</span>
+                <span className="text-xl">{item.emoji}</span>
+                <span className="text-base font-bold">{item.zh}</span>
               </button>
             );
           })}
         </div>
 
         {/* Japanese */}
-        <div className="clay-card p-4 space-y-3">
-          <div className="text-xs font-black uppercase tracking-wider text-center py-1.5 rounded-xl bg-[#FFE3EC] text-[#D6336C]">
-            🇯🇵 日语（点选听发音）
+        <div className="rb-well p-4 space-y-2.5">
+          <div className="font-mono-code text-[11px] uppercase tracking-widest text-pink-400 text-center pb-1">
+            JP · 日语（点击发声）
           </div>
           {jpOrder.map((item) => {
             const matched = matchedIds.includes(item.id);
@@ -218,30 +212,30 @@ export function CognateMatchGame() {
                   setSelJp(item.id);
                   tryEvaluate(selZh, item.id, selKr);
                 }}
-                className={`btn-3d w-full p-4 justify-between !rounded-2xl text-left ${
+                className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition cursor-pointer ${
                   matched
-                    ? "bg-[var(--mint-soft)] text-emerald-700 opacity-55"
+                    ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300/60 cursor-default"
                     : selected
-                    ? "btn-3d-brand"
-                    : "btn-3d-white"
+                    ? "bg-[#FF3E9D] text-white border-pink-300"
+                    : "bg-[#0b0912] text-zinc-100 border-white/[0.07] hover:border-pink-400/40"
                 }`}
               >
                 <div>
-                  <div className="font-jp text-lg font-black leading-tight">{item.jp}</div>
-                  <div className={`text-xs font-bold mt-0.5 ${selected ? "text-white/90" : "text-[var(--ink-muted)]"}`}>
+                  <div className="font-jp text-base font-bold leading-tight">{item.jp}</div>
+                  <div className={`font-mono-code text-[11px] mt-0.5 ${selected ? "text-white/90" : "text-zinc-500"}`}>
                     {item.jpReading}
                   </div>
                 </div>
-                <Volume2 className="w-4 h-4 shrink-0 opacity-75" />
+                <Volume2 className="w-4 h-4 shrink-0 opacity-70" />
               </button>
             );
           })}
         </div>
 
         {/* Korean */}
-        <div className="clay-card p-4 space-y-3">
-          <div className="text-xs font-black uppercase tracking-wider text-center py-1.5 rounded-xl bg-[#DFF7F4] text-[#138779]">
-            🇰🇷 韩语（点选听发音）
+        <div className="rb-well p-4 space-y-2.5">
+          <div className="font-mono-code text-[11px] uppercase tracking-widest text-[#39C5BB] text-center pb-1">
+            KR · 韩语（点击发声）
           </div>
           {krOrder.map((item) => {
             const matched = matchedIds.includes(item.id);
@@ -257,21 +251,21 @@ export function CognateMatchGame() {
                   setSelKr(item.id);
                   tryEvaluate(selZh, selJp, item.id);
                 }}
-                className={`btn-3d w-full p-4 justify-between !rounded-2xl text-left ${
+                className={`w-full p-3.5 rounded-xl border text-left flex items-center justify-between transition cursor-pointer ${
                   matched
-                    ? "bg-[var(--mint-soft)] text-emerald-700 opacity-55"
+                    ? "bg-emerald-500/10 border-emerald-400/25 text-emerald-300/60 cursor-default"
                     : selected
-                    ? "btn-3d-sky"
-                    : "btn-3d-white"
+                    ? "bg-[#39C5BB] text-[#09080f] border-[#7BF1EA]"
+                    : "bg-[#0b0912] text-zinc-100 border-white/[0.07] hover:border-[#39C5BB]/45"
                 }`}
               >
                 <div>
-                  <div className="font-kr text-xl font-black leading-tight">{item.kr}</div>
-                  <div className={`text-xs font-bold mt-0.5 ${selected ? "text-white/90" : "text-[var(--ink-muted)]"}`}>
+                  <div className="font-kr text-lg font-bold leading-tight">{item.kr}</div>
+                  <div className={`font-mono-code text-[11px] mt-0.5 ${selected ? "text-[#09080f]/80" : "text-zinc-500"}`}>
                     {item.krReading}
                   </div>
                 </div>
-                <Volume2 className="w-4 h-4 shrink-0 opacity-75" />
+                <Volume2 className="w-4 h-4 shrink-0 opacity-70" />
               </button>
             );
           })}

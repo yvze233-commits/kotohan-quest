@@ -1,115 +1,111 @@
 "use client";
 
-let audioCtx: AudioContext | null = null;
+let ctxRef: AudioContext | null = null;
 
-function getAudioContext(): AudioContext | null {
+function getCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
-  if (!audioCtx) {
-    const AudioContextClass =
-      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
+  if (!ctxRef) {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (AudioCtx) ctxRef = new AudioCtx();
   }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
+  if (ctxRef && ctxRef.state === "suspended") {
+    ctxRef.resume().catch(() => {});
   }
-  return audioCtx;
+  return ctxRef;
 }
 
-function playTone(
+function tone(
   freq: number,
-  duration: number,
+  dur: number,
   type: OscillatorType = "sine",
-  volume = 0.14,
+  vol = 0.12,
   delay = 0
 ) {
-  const ctx = getAudioContext();
+  const ctx = getCtx();
   if (!ctx) return;
-
   const now = ctx.currentTime + delay;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-
   osc.type = type;
   osc.frequency.setValueAtTime(freq, now);
-
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-
+  gain.gain.setValueAtTime(0.0008, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
   osc.connect(gain);
   gain.connect(ctx.destination);
-
   osc.start(now);
-  osc.stop(now + duration + 0.02);
+  osc.stop(now + dur + 0.03);
 }
 
-export function playTap(enabled = true) {
+// Japanese Miyako-bushi / Hirajoshi inspired ocean chime
+const OCEAN_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+
+export function playWaterDrop(step = 0, enabled = true) {
   if (!enabled) return;
-  playTone(540, 0.07, "triangle", 0.1);
+  const ctx = getCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const base = OCEAN_SCALE[step % OCEAN_SCALE.length];
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(base * 0.72, now);
+  osc.frequency.exponentialRampToValueAtTime(base * 1.18, now + 0.085);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.15, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.18);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.2);
 }
 
-export function playSnap(enabled = true) {
+export function playDiscoveryChime(enabled = true) {
   if (!enabled) return;
-  playTone(440, 0.06, "triangle", 0.12, 0);
-  playTone(660, 0.09, "sine", 0.12, 0.04);
+  tone(523.25, 0.22, "sine", 0.11, 0);
+  tone(659.25, 0.24, "sine", 0.11, 0.07);
+  tone(783.99, 0.28, "triangle", 0.1, 0.14);
+  tone(1046.5, 0.42, "sine", 0.12, 0.21);
 }
 
-export function playCorrect(combo = 1, enabled = true) {
+export function playBrushNote(progress01: number, enabled = true) {
   if (!enabled) return;
-  const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-  const base = pentatonic[Math.min(Math.max(combo - 1, 0), pentatonic.length - 1)];
-  playTone(base, 0.16, "triangle", 0.14, 0);
-  playTone(base * 1.25, 0.22, "sine", 0.13, 0.07);
+  const idx = Math.min(
+    OCEAN_SCALE.length - 1,
+    Math.max(0, Math.floor(progress01 * OCEAN_SCALE.length))
+  );
+  tone(OCEAN_SCALE[idx], 0.26, "sine", 0.07, 0);
 }
 
-export function playWrong(enabled = true) {
+export function playSoftOops(enabled = true) {
   if (!enabled) return;
-  playTone(270, 0.12, "sine", 0.12, 0);
-  playTone(215, 0.18, "sine", 0.11, 0.08);
+  tone(260, 0.12, "sine", 0.1, 0);
+  tone(220, 0.16, "sine", 0.09, 0.08);
 }
 
-export function playStamp(enabled = true) {
+export function playCardFling(enabled = true) {
   if (!enabled) return;
-  // Punchy ink thud + joyful sparkle chord
-  playTone(130, 0.15, "triangle", 0.24, 0);
-  playTone(523.25, 0.18, "triangle", 0.12, 0.12);
-  playTone(659.25, 0.18, "triangle", 0.12, 0.19);
-  playTone(783.99, 0.22, "sine", 0.14, 0.26);
-  playTone(1046.5, 0.38, "sine", 0.15, 0.34);
+  tone(420, 0.08, "triangle", 0.08, 0);
+  tone(560, 0.09, "sine", 0.07, 0.03);
 }
 
-export function playSwitchCity(city: "tokyo" | "seoul", enabled = true) {
-  if (!enabled) return;
-  const notes = city === "tokyo" ? [440, 493.88, 659.25, 880] : [392, 440, 523.25, 783.99];
-  notes.forEach((n, i) => playTone(n, 0.16, "sine", 0.09, i * 0.055));
-}
-
-export function speakNative(
-  text: string,
-  lang: "ja-JP" | "ko-KR",
-  slow = false,
-  enabled = true
-) {
+export function speakJapanese(text: string, slow = false, enabled = true) {
   if (!enabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    utterance.rate = slow ? 0.68 : 0.96;
-    utterance.pitch = 1.04;
-
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = slow ? 0.68 : 0.94;
+    u.pitch = 1.06;
     const voices = window.speechSynthesis.getVoices();
-    const match =
-      voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
-    if (match) {
-      utterance.voice = match;
-    }
-
-    window.speechSynthesis.speak(utterance);
+    const ja =
+      voices.find((v) => v.lang.toLowerCase() === "ja-jp") ||
+      voices.find((v) => v.lang.toLowerCase().startsWith("ja"));
+    if (ja) u.voice = ja;
+    window.speechSynthesis.speak(u);
   } catch {
-    // Gracefully ignore speech synthesis failures in unsupported browsers
+    // ignore unsupported environments
   }
 }

@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import { Volume2, Eraser, Play, CheckCircle2, Sparkles } from "lucide-react";
 import { KANA_DECK } from "@/data/kanaData";
 import { playCorrect, playTap, speakNative } from "@/lib/audio";
+import { burstMiniConfetti } from "@/lib/confetti";
 import { useQuestStore } from "@/store/useQuestStore";
 
 export function KanaDojoGame() {
-  const { soundEnabled, slowSpeech, addXp, incrementCombo, setMascot, unlockStamp } =
+  const { city, soundEnabled, slowSpeech, addXp, incrementCombo, setMascot, unlockStamp } =
     useQuestStore();
 
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -37,11 +38,9 @@ export function KanaDojoGame() {
   const getPointerPos = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
     return {
-      x: (e.clientX - rect.left) * scaleX,
-      y: (e.clientY - rect.top) * scaleY,
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height),
     };
   };
 
@@ -58,8 +57,8 @@ export function KanaDojoGame() {
     const { x, y } = getPointerPos(e);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.lineWidth = 14;
-    ctx.strokeStyle = "#2A2738";
+    ctx.lineWidth = 15;
+    ctx.strokeStyle = "#242230";
     ctx.beginPath();
     ctx.moveTo(x, y);
   };
@@ -82,6 +81,7 @@ export function KanaDojoGame() {
 
   const handleCompleteKana = () => {
     playCorrect(practicedIds.length + 1, soundEnabled);
+    burstMiniConfetti(city, 0.6, 0.55);
     speakNative(`${card.hiragana}、${card.exampleWord}`, "ja-JP", slowSpeech, soundEnabled);
     addXp(25, `jp:${card.hiragana}`);
     incrementCombo();
@@ -103,23 +103,8 @@ export function KanaDojoGame() {
 
   return (
     <div className="space-y-5">
-      {/* Title & Selector Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-2xl font-black flex items-center gap-2">
-            <span>🖌️</span> 日文五十音手写道场
-          </h2>
-          <p className="text-sm font-bold text-[var(--ink-muted)]">
-            边看音形联想故事、边跟着发光笔顺描红，练完 3 个假名即盖下东京印章！
-          </p>
-        </div>
-        <div className="px-3.5 py-1.5 rounded-full bg-[var(--accent-soft)] border-2 border-[var(--ink)] text-xs font-black">
-          已打卡假名：{practicedIds.length} / 3 印章进度
-        </div>
-      </div>
-
       {/* Kana Picker Strip */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
+      <div className="flex gap-2.5 overflow-x-auto pb-2">
         {KANA_DECK.map((item, idx) => {
           const active = idx === selectedIdx;
           const done = practicedIds.includes(item.id);
@@ -133,16 +118,16 @@ export function KanaDojoGame() {
                 setStrokeReplayKey((k) => k + 1);
                 speakNative(item.hiragana, "ja-JP", slowSpeech, soundEnabled);
               }}
-              className={`shrink-0 px-4 py-2 rounded-2xl border-2 border-[var(--ink)] flex flex-col items-center cursor-pointer transition ${
+              className={`btn-3d shrink-0 px-4 py-2.5 flex-col !rounded-2xl ${
                 active
-                  ? "bg-[var(--accent)] text-white shadow-[0_4px_0_var(--ink)] -translate-y-0.5"
+                  ? "btn-3d-brand"
                   : done
-                  ? "bg-[var(--mint-soft)] text-[var(--ink)]"
-                  : "bg-white text-[var(--ink)] hover:bg-[var(--bg-tint)]"
+                  ? "btn-3d-mint"
+                  : "btn-3d-white"
               }`}
             >
               <span className="font-jp text-2xl font-black leading-none">{item.hiragana}</span>
-              <span className={`text-[11px] font-bold mt-1 ${active ? "text-white/90" : "text-[var(--ink-muted)]"}`}>
+              <span className={`text-[11px] font-bold mt-1 ${active || done ? "text-white/90" : "text-[var(--ink-muted)]"}`}>
                 {item.romaji} {done ? "✓" : ""}
               </span>
             </button>
@@ -152,22 +137,21 @@ export function KanaDojoGame() {
 
       {/* Main Split: Mnemonic Card + Brush Tracing Pad */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left: Mnemonic & Vocabulary Card */}
         <motion.div
           key={card.id}
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
-          className="lg:col-span-5 sticker-card p-6 bg-white flex flex-col justify-between gap-4"
+          className="lg:col-span-5 clay-card p-6 bg-white flex flex-col justify-between gap-4"
         >
           <div>
             <div className="flex items-start justify-between">
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-baseline gap-4">
                 <span className="font-jp text-7xl font-black text-[var(--ink)]">
                   {card.hiragana}
                 </span>
                 <div>
-                  <div className="text-xs font-black text-[var(--ink-muted)]">片假名</div>
-                  <div className="font-jp text-3xl font-black text-[var(--secondary)]">
+                  <div className="text-[11px] font-black text-[var(--ink-muted)]">片假名</div>
+                  <div className="font-jp text-3xl font-black text-[var(--brand)]">
                     {card.katakana}
                   </div>
                 </div>
@@ -176,28 +160,27 @@ export function KanaDojoGame() {
               <button
                 type="button"
                 onClick={() => speakNative(card.hiragana, "ja-JP", slowSpeech, soundEnabled)}
-                className="sticker-btn w-12 h-12 bg-[var(--accent)] text-white flex items-center justify-center"
+                className="btn-3d btn-3d-brand w-12 h-12 !rounded-2xl"
                 title="朗读假名"
               >
                 <Volume2 className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-2 mt-3">
-              <span className="px-3 py-1 rounded-full bg-[var(--accent-soft)] border border-[var(--ink)]/20 text-xs font-black">
+            <div className="flex flex-wrap gap-2 mt-4">
+              <span className="px-3 py-1 rounded-full bg-[var(--brand-soft)] text-[var(--brand-lip)] text-xs font-black">
                 罗马音：{card.romaji}
               </span>
-              <span className="px-3 py-1 rounded-full bg-[var(--gold-soft)] border border-[var(--ink)]/20 text-xs font-black">
-                谐音近似：「{card.zhSound}」
+              <span className="px-3 py-1 rounded-full bg-[var(--gold-soft)] text-amber-800 text-xs font-black">
+                谐音：「{card.zhSound}」
               </span>
-              <span className="px-3 py-1 rounded-full bg-[var(--secondary-soft)] border border-[var(--ink)]/20 text-xs font-black">
+              <span className="px-3 py-1 rounded-full bg-[var(--sky-soft)] text-[var(--sky-lip)] text-xs font-black">
                 汉字源流：「{card.originKanji}」
               </span>
             </div>
 
-            {/* Visual Story Mnemonic */}
-            <div className="mt-4 p-4 rounded-2xl bg-[var(--bg-tint)] border-2 border-dashed border-[var(--ink)]/25">
-              <div className="text-xs font-black text-[var(--accent-deep)] mb-1 flex items-center gap-1">
+            <div className="mt-4 p-4 rounded-2xl bg-[var(--bg-soft)]">
+              <div className="text-xs font-black text-[var(--brand)] mb-1 flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> 趣味画面联想
               </div>
               <p className="text-sm font-bold leading-relaxed">
@@ -206,17 +189,16 @@ export function KanaDojoGame() {
             </div>
           </div>
 
-          {/* Example Word Button */}
           <button
             type="button"
             onClick={() => {
               playTap(soundEnabled);
               speakNative(card.exampleWord, "ja-JP", slowSpeech, soundEnabled);
             }}
-            className="w-full p-4 rounded-2xl bg-[var(--bg-paper)] border-2 border-[var(--ink)] flex items-center justify-between hover:bg-[var(--secondary-soft)] transition cursor-pointer text-left"
+            className="btn-3d btn-3d-white w-full p-4 justify-between !rounded-2xl text-left"
           >
             <div>
-              <div className="text-xs font-black text-[var(--ink-muted)]">点击听地道例词</div>
+              <div className="text-[11px] font-black text-[var(--ink-muted)]">点击听地道例词</div>
               <div className="font-jp text-xl font-black mt-0.5">
                 {card.emoji} {card.exampleWord}
               </div>
@@ -224,14 +206,14 @@ export function KanaDojoGame() {
                 {card.exampleReading} · {card.exampleMeaning}
               </div>
             </div>
-            <Volume2 className="w-5 h-5 text-[var(--secondary)] shrink-0" />
+            <Volume2 className="w-5 h-5 text-[var(--brand)] shrink-0" />
           </button>
         </motion.div>
 
         {/* Right: Interactive Brush Tracing Pad */}
-        <div className="lg:col-span-7 sticker-card p-6 bg-white flex flex-col items-center">
-          <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="text-sm font-black">✍️ 和纸描红练习板（支持鼠标 / 触控笔）</span>
+        <div className="lg:col-span-7 clay-card p-6 bg-white flex flex-col items-center">
+          <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="text-sm font-black">✍️ 和纸毛笔描红板（已打卡 {practicedIds.length}/3）</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -239,7 +221,7 @@ export function KanaDojoGame() {
                   playTap(soundEnabled);
                   setStrokeReplayKey((k) => k + 1);
                 }}
-                className="sticker-btn px-3 py-1 bg-[var(--secondary-soft)] text-xs font-black inline-flex items-center gap-1"
+                className="btn-3d btn-3d-sky px-3.5 py-1.5 text-xs gap-1"
               >
                 <Play className="w-3.5 h-3.5" />
                 重播笔顺
@@ -250,7 +232,7 @@ export function KanaDojoGame() {
                   playTap(soundEnabled);
                   clearCanvas();
                 }}
-                className="sticker-btn px-3 py-1 bg-white text-xs font-black inline-flex items-center gap-1"
+                className="btn-3d btn-3d-white px-3.5 py-1.5 text-xs gap-1"
               >
                 <Eraser className="w-3.5 h-3.5" />
                 清空
@@ -258,20 +240,16 @@ export function KanaDojoGame() {
             </div>
           </div>
 
-          {/* Paper Grid + Animated SVG Stroke Guides + Live Drawing Canvas */}
-          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl border-3 border-[var(--ink)] bg-[#FFFDF8] overflow-hidden shadow-inner select-none touch-none">
-            {/* Traditional Japanese 田-grid crosshairs */}
+          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl border-2 border-[var(--border-subtle)] bg-[#FFFDF9] overflow-hidden shadow-inner select-none touch-none">
             <div className="pointer-events-none absolute inset-0">
-              <div className="absolute left-1/2 top-0 bottom-0 border-l-2 border-dashed border-[var(--ink)]/12" />
-              <div className="absolute top-1/2 left-0 right-0 border-t-2 border-dashed border-[var(--ink)]/12" />
+              <div className="absolute left-1/2 top-0 bottom-0 border-l-2 border-dashed border-slate-200" />
+              <div className="absolute top-1/2 left-0 right-0 border-t-2 border-dashed border-slate-200" />
             </div>
 
-            {/* Faint watermark character */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center font-jp text-[13rem] font-black text-[var(--ink)]/7 leading-none">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center font-jp text-[13rem] font-black text-slate-900/6 leading-none">
               {card.hiragana}
             </div>
 
-            {/* Animated Stroke Guide Layer */}
             <svg
               key={`${card.id}-${strokeReplayKey}`}
               viewBox="0 0 100 100"
@@ -282,23 +260,18 @@ export function KanaDojoGame() {
                   key={i}
                   d={d}
                   fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="4.2"
+                  stroke="var(--brand)"
+                  strokeWidth="4.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeOpacity="0.42"
+                  strokeOpacity="0.45"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: i * 0.65,
-                    ease: "easeInOut",
-                  }}
+                  transition={{ duration: 0.72, delay: i * 0.62, ease: "easeInOut" }}
                 />
               ))}
             </svg>
 
-            {/* Interactive Canvas */}
             <canvas
               ref={canvasRef}
               width={320}
@@ -311,14 +284,14 @@ export function KanaDojoGame() {
             />
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 w-full">
             <button
               type="button"
               onClick={handleCompleteKana}
-              className="sticker-btn px-6 py-2.5 bg-[var(--mint)] text-white font-black text-sm inline-flex items-center gap-2"
+              className="btn-3d btn-3d-mint px-6 py-3 text-sm gap-2"
             >
               <CheckCircle2 className="w-4 h-4" />
-              {hasDrawn ? "写好啦！打卡领取 +25 XP" : "读熟啦！直接打卡 +25 XP"}
+              {hasDrawn ? "写好啦！打卡 +25 XP" : "读熟啦！直接打卡 +25 XP"}
             </button>
             <button
               type="button"
@@ -327,7 +300,7 @@ export function KanaDojoGame() {
                 setSelectedIdx((i) => (i + 1) % KANA_DECK.length);
                 setStrokeReplayKey((k) => k + 1);
               }}
-              className="sticker-btn px-4 py-2.5 bg-white font-black text-sm"
+              className="btn-3d btn-3d-white px-5 py-3 text-sm"
             >
               下一个假名 →
             </button>

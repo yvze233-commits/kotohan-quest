@@ -22,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="journal-bg antialiased selection:bg-[var(--accent-soft)] selection:text-[var(--ink)]">
+      <body className="app-canvas antialiased selection:bg-[var(--brand-soft)] selection:text-[var(--ink)]">
         {children}
       </body>
     </html>

@@ -20,8 +20,8 @@
 ## 🛠️ 技术栈
 
 - **框架**：Next.js 15 (App Router) + React 19 + TypeScript
-- **样式**：Tailwind CSS v4 + 双城动态 CSS 变量（治愈手绘手账风）
-- **动画**：Framer Motion 12（弹簧物理、共享元素转场、盖章冲击与粒子动效）
+- **布局与视觉**：参考 `sanidhyy/duolingo-clone` & `lingdojo/kana-dojo` 三栏游戏化 App Shell + S 型蜿蜒冒险路径 + 3D 立体按键（Tailwind CSS v4）
+- **动画与交互**：**GSAP**（路线描边绘制、节点弹性入场、角色挤压拉伸）+ **Framer Motion**（3D 翻转词卡、共享元素换肤滑块、全屏沉浸转场）+ **canvas-confetti**（双侧物理礼花炮）+ **光标眼动追踪 SVG 伴学伙伴**
 - **音效与语音**：纯 Web Audio API 合成游戏音效 + 浏览器原生 `ja-JP` / `ko-KR` 语音朗读（支持龟速跟读切换）
 - **状态管理**：Zustand + `localStorage` 持久化
 

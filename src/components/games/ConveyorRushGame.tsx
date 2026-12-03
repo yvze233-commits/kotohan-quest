@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, Play, Flame, Eye, EyeOff } from "lucide-react";
 import { CONVEYOR_ITEMS, ConveyorItem } from "@/data/conveyorData";
 import { playCorrect, playTap, playWrong, speakNative } from "@/lib/audio";
+import { burstMiniConfetti } from "@/lib/confetti";
 import { useQuestStore } from "@/store/useQuestStore";
 
 interface ActivePlate {
@@ -26,10 +27,7 @@ export function ConveyorRushGame() {
     unlockStamp,
   } = useQuestStore();
 
-  const pool = useMemo(
-    () => CONVEYOR_ITEMS.filter((i) => i.city === city),
-    [city]
-  );
+  const pool = useMemo(() => CONVEYOR_ITEMS.filter((i) => i.city === city), [city]);
 
   const [playing, setPlaying] = useState(false);
   const [target, setTarget] = useState<ConveyorItem>(pool[0]);
@@ -52,7 +50,6 @@ export function ConveyorRushGame() {
     [pool, lang, slowSpeech, soundEnabled]
   );
 
-  // Reset cleanly when switching city
   useEffect(() => {
     setPlaying(false);
     setPlates([]);
@@ -60,25 +57,23 @@ export function ConveyorRushGame() {
     setTarget(pool[0]);
   }, [city, pool]);
 
-  // Spawn plates continuously while playing
   useEffect(() => {
     if (!playing) return;
     let uidCounter = Date.now();
 
     const spawnBatch = (forceTarget = false) => {
       const lane: 0 | 1 = Math.random() > 0.5 ? 0 : 1;
-      const shouldUseTarget = forceTarget || Math.random() < 0.42;
+      const shouldUseTarget = forceTarget || Math.random() < 0.44;
       const chosen = shouldUseTarget
         ? target
         : pool[Math.floor(Math.random() * pool.length)];
 
       uidCounter += 1;
-      const newPlate: ActivePlate = { uid: uidCounter, item: chosen, lane };
-      setPlates((prev) => [...prev.slice(-9), newPlate]);
+      setPlates((prev) => [...prev.slice(-9), { uid: uidCounter, item: chosen, lane }]);
     };
 
     spawnBatch(true);
-    const intervalMs = Math.max(1050, 1650 - combo * 65);
+    const intervalMs = Math.max(1020, 1620 - combo * 65);
     const id = setInterval(() => spawnBatch(false), intervalMs);
     return () => clearInterval(id);
   }, [playing, target, pool, combo]);
@@ -89,11 +84,7 @@ export function ConveyorRushGame() {
     resetCombo();
     setPlates([]);
     setPlaying(true);
-    const first = pickNextTarget();
-    setMascot(
-      "happy",
-      `传送带启动！竖起耳朵听：「${first.meaning}」的盘子在哪里？`
-    );
+    pickNextTarget();
   };
 
   const handleGrabPlate = (plate: ActivePlate) => {
@@ -105,6 +96,7 @@ export function ConveyorRushGame() {
       incrementCombo();
       addXp(18, `${city}:${plate.item.native}`);
       playCorrect(combo + 1, soundEnabled);
+      burstMiniConfetti(city, 0.5, 0.55);
       setPoppedText(`+18 XP · ${plate.item.native}!`);
       setTimeout(() => setPoppedText(null), 900);
 
@@ -125,22 +117,37 @@ export function ConveyorRushGame() {
       speakNative(plate.item.native, lang, slowSpeech, soundEnabled);
       setMascot(
         "oops",
-        `哎呀！你抓到的是「${plate.item.native} (${plate.item.meaning})」，我们要找的是「${target.meaning}」哦～`
+        `抓到的是「${plate.item.native} (${plate.item.meaning})」，再听听「${target.meaning}」哦～`
       );
     }
   };
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-2xl font-black flex items-center gap-2">
-            <span>{city === "tokyo" ? "🍣" : "🍢"}</span>
-            {city === "tokyo" ? "东京回转寿司 · 听音抢盘子" : "首尔街头小食 · 听音传送带"}
-          </h2>
-          <p className="text-sm font-bold text-[var(--ink-muted)]">
-            听原生发音，在盘子滑出传送带前抓起正确词汇！连抓 5 盘解锁纪念印章。
-          </p>
+      {/* Order Callout Bar */}
+      <div className="clay-card p-5 bg-[var(--bg-soft)] flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => speakNative(target.native, lang, slowSpeech, soundEnabled)}
+            className="btn-3d btn-3d-brand w-14 h-14 !rounded-2xl shrink-0"
+            title="重听点单发音"
+          >
+            <Volume2 className="w-6 h-6" />
+          </button>
+          <div>
+            <div className="text-xs font-black text-[var(--brand)] uppercase">
+              {playing ? "🎧 主厨喊单中 · 抓起对应美食盘子！" : "点击启动双城美食传送带"}
+            </div>
+            <div className="text-2xl font-black flex items-center gap-2 mt-0.5">
+              <span>{playing ? target.meaning : "测试你的听音瞬间反应！"}</span>
+              {playing && showReadingHint && (
+                <span className="text-xs font-black px-2.5 py-1 rounded-full bg-white text-[var(--ink-muted)] shadow-xs">
+                  /{target.reading}/
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -150,71 +157,51 @@ export function ConveyorRushGame() {
               playTap(soundEnabled);
               setShowReadingHint((v) => !v);
             }}
-            className="sticker-btn px-3.5 py-1.5 bg-white text-xs font-black inline-flex items-center gap-1.5"
+            className="btn-3d btn-3d-white px-3.5 py-2.5 text-xs gap-1.5"
           >
-            {showReadingHint ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-            {showReadingHint ? "注音提示：开" : "纯盲听模式"}
+            {showReadingHint ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            {showReadingHint ? "注音开" : "纯盲听"}
           </button>
-          <div className="px-3.5 py-1.5 rounded-full bg-[var(--gold-soft)] border-2 border-[var(--ink)] text-xs font-black">
-            已抓：{score} 盘 {combo >= 2 && `· ${combo} 连击🔥`}
-          </div>
+          <button
+            type="button"
+            onClick={startGame}
+            className="btn-3d btn-3d-sky px-6 py-2.5 text-sm gap-2"
+          >
+            <Play className="w-4 h-4 fill-current" />
+            {playing ? "重新开局" : "启动传送带！"}
+          </button>
         </div>
       </div>
 
-      {/* Order Callout Bar */}
-      <div className="sticker-card p-4 bg-[var(--bg-tint)] flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => speakNative(target.native, lang, slowSpeech, soundEnabled)}
-            className="sticker-btn w-14 h-14 bg-[var(--accent)] text-white flex items-center justify-center shrink-0"
-            title="重听点单发音"
-          >
-            <Volume2 className="w-6 h-6" />
-          </button>
-          <div>
-            <div className="text-xs font-black text-[var(--accent-deep)] uppercase">
-              {playing ? "🎧 主厨喊单中 · 请抓起对应盘子！" : "点击开始启动美食传送带"}
-            </div>
-            <div className="text-xl font-black flex items-center gap-2 mt-0.5">
-              <span>{playing ? target.meaning : "准备好测试听力反应了吗？"}</span>
-              {playing && showReadingHint && (
-                <span className="text-sm font-bold px-2.5 py-0.5 rounded-full bg-white border border-[var(--ink)]/20 text-[var(--ink-muted)]">
-                  /{target.reading}/
-                </span>
-              )}
-            </div>
-          </div>
+      {/* Progress bar to 5 catches */}
+      <div className="flex items-center gap-3 px-1">
+        <span className="text-xs font-black text-[var(--ink-muted)]">
+          印章目标：{score} / 5 盘
+        </span>
+        <div className="flex-1 h-3 rounded-full bg-white border border-[var(--border-subtle)] overflow-hidden">
+          <motion.div
+            animate={{ width: `${Math.min(100, (score / 5) * 100)}%` }}
+            className="h-full bg-[var(--gold)] shimmer-bar rounded-full"
+          />
         </div>
-
-        <button
-          type="button"
-          onClick={startGame}
-          className="sticker-btn px-6 py-2.5 bg-[var(--secondary)] text-white font-black text-sm inline-flex items-center gap-2"
-        >
-          <Play className="w-4 h-4 fill-current" />
-          {playing ? "重新开局" : "启动传送带！"}
-        </button>
       </div>
 
       {/* Conveyor Belt Arena */}
-      <div className="sticker-card p-5 bg-[#FFFDF9] relative overflow-hidden min-h-[270px] flex flex-col justify-center gap-5">
-        {/* Fever Indicator */}
+      <div className="clay-card p-6 bg-white relative overflow-hidden min-h-[280px] flex flex-col justify-center gap-6">
         {combo >= 3 && (
-          <div className="absolute top-3 right-4 z-20 px-3 py-1 rounded-full bg-[var(--gold)] border-2 border-[var(--ink)] text-xs font-black inline-flex items-center gap-1 animate-bounce">
-            <Flame className="w-3.5 h-3.5 text-orange-600" />
+          <div className="absolute top-3 right-4 z-20 px-3 py-1 rounded-full bg-[var(--gold)] text-amber-950 font-black text-xs inline-flex items-center gap-1 shadow-sm animate-bounce">
+            <Flame className="w-3.5 h-3.5" />
             FEVER 加速中!
           </div>
         )}
 
-        {/* Popped XP Toast */}
         <AnimatePresence>
           {poppedText && (
             <motion.div
               initial={{ opacity: 0, y: 12, scale: 0.8 }}
-              animate={{ opacity: 1, y: -16, scale: 1.05 }}
+              animate={{ opacity: 1, y: -14, scale: 1.06 }}
               exit={{ opacity: 0, y: -32 }}
-              className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-[var(--mint)] text-white border-2 border-[var(--ink)] font-black text-sm shadow-md"
+              className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-[var(--mint)] text-white font-black text-sm shadow-md"
             >
               {poppedText}
             </motion.div>
@@ -224,11 +211,11 @@ export function ConveyorRushGame() {
         {[0, 1].map((lane) => (
           <div
             key={lane}
-            className="relative h-24 rounded-2xl border-2 border-[var(--ink)] bg-[#F3EDE3] conveyor-track overflow-hidden flex items-center"
+            className="relative h-24 rounded-2xl border-2 border-[#E6DCCE] conveyor-track overflow-hidden flex items-center shadow-inner"
           >
             {!playing && lane === 0 && (
               <div className="w-full text-center text-sm font-black text-[var(--ink-muted)]">
-                点击右上角「启动传送带！」，美食盘子就会源源不断滑出来～
+                点击右上角「启动传送带！」，热腾腾的美食盘子马上滑出来～
               </div>
             )}
 
@@ -253,9 +240,12 @@ export function ConveyorRushGame() {
                     }}
                     onClick={() => handleGrabPlate(plate)}
                     whileHover={{ scale: 1.08, y: -4 }}
-                    whileTap={{ scale: 0.9 }}
-                    style={{ backgroundColor: plate.item.plateColor }}
-                    className="absolute left-0 px-4 py-2 rounded-full border-2.5 border-[var(--ink)] shadow-[0_4px_0_var(--ink)] flex items-center gap-2.5 cursor-pointer select-none whitespace-nowrap"
+                    whileTap={{ scale: 0.92 }}
+                    style={{
+                      backgroundColor: plate.item.plateColor,
+                      boxShadow: "0 6px 0 rgba(36,34,48,0.16), 0 10px 18px -8px rgba(0,0,0,0.2)",
+                    }}
+                    className="absolute left-0 px-5 py-2.5 rounded-full border-2 border-white flex items-center gap-2.5 cursor-pointer select-none whitespace-nowrap"
                   >
                     <span className="text-2xl">{plate.item.emoji}</span>
                     <div className="text-left">

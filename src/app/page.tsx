@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GameMode, useQuestStore } from "@/store/useQuestStore";
-import { MikuGameLobby } from "@/components/MikuGameLobby";
+import { WhaleEditorialHome } from "@/components/WhaleEditorialHome";
 import { GameStageShell } from "@/components/GameStageShell";
 import { StampCelebration } from "@/components/StampCelebration";
 import { PassportDrawer } from "@/components/PassportDrawer";
@@ -14,11 +14,11 @@ import { CognateMatchGame } from "@/components/games/CognateMatchGame";
 import { StreetCafeTheatre } from "@/components/games/StreetCafeTheatre";
 
 const GAME_TITLES: Record<Exclude<GameMode, "hub">, string> = {
-  "hangul-blocks": "韩文磁吸积木工坊 · Hangul Synth",
-  "kana-dojo": "日文五十音手写道场 · Kana Trace",
-  "conveyor-rush": "双城听音传送带 · Rhythm Rush",
-  "cognate-match": "中日韩同源词三消 · Tri-Link",
-  "street-theatre": "街角小店情景剧场 · Live Story",
+  "hangul-blocks": "01 · 韩文拼字工坊",
+  "kana-dojo": "02 · 五十音手写道场",
+  "conveyor-rush": "03 · 海街回转传送带",
+  "cognate-match": "04 · 中日韩同源词连连看",
+  "street-theatre": "05 · 街角小店情景剧场",
 };
 
 export default function HomePage() {
@@ -29,17 +29,17 @@ export default function HomePage() {
   }, [city]);
 
   return (
-    <div className="min-h-screen bg-[#09080f] text-white relative">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <AnimatePresence mode="wait">
         {activeGame === "hub" ? (
           <motion.div
-            key="miku-lobby"
+            key="whale-home"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <MikuGameLobby />
+            <WhaleEditorialHome />
           </motion.div>
         ) : (
           <GameStageShell key={activeGame} title={GAME_TITLES[activeGame]}>

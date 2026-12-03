@@ -27,48 +27,52 @@ export function StampCelebration() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#111827]/45 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={closeCelebration}
         >
           <motion.div
-            initial={{ scale: 0.86, y: 20, opacity: 0 }}
+            initial={{ scale: 0.9, y: 18, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.92, opacity: 0 }}
+            exit={{ scale: 0.94, opacity: 0 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
             onClick={(e) => e.stopPropagation()}
-            className="rb-well-solid max-w-md w-full p-8 text-center relative shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
+            className="max-w-md w-full p-8 text-center bg-[#FBFBF9] border border-[#111827]/20 shadow-2xl"
           >
-            <div className="font-mono-code text-[11px] uppercase tracking-widest text-[var(--accent)] mb-4">
-              ✦ STAGE CLEARED · STAMP UNLOCKED ✦
+            <div className="font-mono-idx text-[11px] uppercase tracking-[0.2em] text-[var(--cobalt)] mb-4">
+              STAMP COLLECTED · 朱红纪念印
             </div>
 
             <motion.div
-              initial={{ scale: 2.2, rotate: -18, opacity: 0 }}
-              animate={{ scale: 1, rotate: -6, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 440, damping: 18, delay: 0.08 }}
-              className="w-36 h-36 mx-auto rounded-full border-2 border-[#39C5BB] bg-[#39C5BB]/12 shadow-[0_0_40px_rgba(57,197,187,0.3)] flex flex-col items-center justify-center p-3 my-3"
+              initial={{ scale: 2.3, rotate: -20, opacity: 0 }}
+              animate={{ scale: 1, rotate: -7, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 460, damping: 18, delay: 0.08 }}
+              className="hanko-seal w-36 h-36 mx-auto rounded-full flex flex-col items-center justify-center p-3 bg-[#FEF1EF]/60 my-4"
             >
-              <span className="text-4xl mb-1">{celebrationStamp.emoji}</span>
-              <span className="font-bold text-sm text-[#7BF1EA] leading-tight">
+              <span className="font-serif-jp font-extrabold text-xl leading-tight">
                 {celebrationStamp.nativeText}
+              </span>
+              <span className="text-[11px] font-bold mt-1 opacity-85">
+                {celebrationStamp.title}
               </span>
             </motion.div>
 
-            <h3 className="font-display text-2xl font-bold text-white mt-4">
+            <h3 className="font-serif-jp text-2xl font-extrabold text-[#111827] mt-4">
               {celebrationStamp.title}
             </h3>
-            <p className="text-sm text-zinc-400 mt-1">{celebrationStamp.subtitle}</p>
+            <p className="text-sm text-[var(--ink-muted)] mt-1">
+              {celebrationStamp.subtitle}
+            </p>
 
-            <div className="mt-5 p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-zinc-200">
-              🎁 解锁收藏藏品：<span className="text-[var(--accent)] font-bold">{celebrationStamp.rewardItem}</span>
+            <div className="mt-5 p-3.5 bg-[var(--cobalt-soft)] text-xs font-semibold text-[#111827]">
+              已收录纪念藏品：<span className="text-[var(--cobalt)] font-bold">{celebrationStamp.rewardItem}</span>
             </div>
 
             <button
               type="button"
               onClick={closeCelebration}
-              className="rb-btn-primary mt-6 px-6 py-3 text-sm w-full"
+              className="ed-btn-ink mt-6 px-6 py-3 text-sm w-full"
             >
-              收进旅行手账
+              收入旅行手账
             </button>
           </motion.div>
         </motion.div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Volume2, MessageCircleHeart, Sparkles, ArrowRight, RotateCcw } from "lucide-react";
+import { Volume2, ArrowRight, RotateCcw } from "lucide-react";
 import { GlossToken, ScenarioChoice, STREET_SCENARIOS } from "@/data/streetScenarios";
 import { playCorrect, playTap, playWrong, speakNative } from "@/lib/audio";
 import { burstMiniConfetti } from "@/lib/confetti";
@@ -71,35 +71,27 @@ export function StreetCafeTheatre() {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="rb-well overflow-hidden">
-        {/* Cinematic Anime Header */}
-        <div className="relative h-40 w-full overflow-hidden">
+    <div className="space-y-6">
+      <div className="bg-white border border-[var(--rule)] overflow-hidden">
+        {/* Sunlit Coastal Café / Ramen Bar Anime CG Header */}
+        <div className="relative h-56 sm:h-64 w-full overflow-hidden">
           <img
-            src="/art/banner-stage.jpg"
+            src="/art/scene-cafe-seoul.png"
             alt={scenario.title}
-            style={{
-              filter:
-                scenario.city === "seoul"
-                  ? "hue-rotate(-14deg) saturate(1.1)"
-                  : "saturate(1.05)",
-            }}
-            className="w-full h-full object-cover opacity-75"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#110f1a] via-[#110f1a]/45 to-transparent" />
-          <div className="absolute inset-x-6 bottom-4 flex flex-wrap items-end justify-between gap-3">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/80 via-[#0f172a]/20 to-transparent" />
+          <div className="absolute inset-x-6 bottom-5 flex flex-wrap items-end justify-between gap-3 text-white">
             <div>
-              <span className="font-mono-code text-[10px] uppercase tracking-widest text-[var(--accent)]">
-                VISUAL NOVEL · SCENE 0{stepIdx + 1} / 0{scenario.steps.length}
+              <span className="font-mono-idx text-[10px] uppercase tracking-[0.18em] text-blue-200">
+                SCENE 0{stepIdx + 1} / 0{scenario.steps.length} · {step.sceneTag}
               </span>
-              <h3 className="font-display text-xl font-bold text-white mt-0.5">
-                {scenario.title}
-              </h3>
+              <h3 className="font-serif-jp text-2xl font-extrabold mt-0.5">{scenario.title}</h3>
             </div>
             <button
               type="button"
               onClick={() => speakNative(step.promptNative, lang, slowSpeech, soundEnabled)}
-              className="rb-btn-primary px-4 py-2 text-xs"
+              className="px-4 py-2 bg-white text-[#111827] hover:bg-[var(--cobalt)] hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               <Volume2 className="w-3.5 h-3.5" />
               整句朗读
@@ -108,28 +100,28 @@ export function StreetCafeTheatre() {
         </div>
 
         <div className="p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-            <motion.div
-              key={`${step.id}-${pickedChoice?.id || "idle"}`}
-              initial={{ scale: 0.92, opacity: 0.6 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="shrink-0 flex flex-col items-center"
-            >
-              <div className="w-28 h-28 rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-[#0b0912]">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            {/* Whale Girl Companion Portrait */}
+            <div className="shrink-0 flex flex-col items-center">
+              <div className="w-28 h-28 bg-[#FBFBF9] border border-[var(--rule)] overflow-hidden">
                 <img
-                  src={scenario.city === "tokyo" ? "/art/idol-tokyo.jpg" : "/art/idol-seoul.jpg"}
+                  src={
+                    scenario.city === "tokyo"
+                      ? "/art/whale-girl-tokyo.png"
+                      : "/art/whale-girl-seoul.png"
+                  }
                   alt={step.npcName}
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top mix-blend-multiply"
                 />
               </div>
-              <div className="mt-2 text-xs font-bold text-white">{step.npcName}</div>
-              <div className="text-[11px] text-zinc-500">{step.npcRole}</div>
-            </motion.div>
+              <div className="mt-2 text-xs font-bold text-[#111827]">{step.npcName}</div>
+              <div className="text-[11px] text-[var(--ink-faint)]">{step.npcRole}</div>
+            </div>
 
-            <div className="flex-1 w-full space-y-4">
-              <div className="p-5 rounded-2xl bg-[#0b0912] border border-white/[0.08]">
-                <div className="font-mono-code text-[10px] text-zinc-500 mb-2">
-                  点击任意外语词块查释义 & 发音
+            <div className="flex-1 w-full space-y-5">
+              <div className="p-5 bg-[#FBFBF9] border border-[var(--rule)]">
+                <div className="font-mono-idx text-[10px] text-[var(--ink-faint)] mb-2.5">
+                  CLICK ANY WORD TO INSPECT · 点击词块查义与发声
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {step.tokens.map((tok, i) => {
@@ -139,12 +131,12 @@ export function StreetCafeTheatre() {
                         key={i}
                         type="button"
                         onClick={() => handleTokenClick(tok)}
-                        className={`px-3 py-1.5 rounded-xl border transition cursor-pointer ${
+                        className={`px-3 py-1.5 border transition cursor-pointer ${
                           scenario.city === "tokyo" ? "font-jp" : "font-kr"
                         } text-lg sm:text-xl font-bold ${
                           active
-                            ? "bg-[var(--accent)] text-[#09080f] border-transparent"
-                            : "bg-white/[0.04] text-white border-white/10 hover:border-white/30"
+                            ? "bg-[var(--cobalt)] text-white border-[var(--cobalt)]"
+                            : "bg-white text-[#111827] border-[var(--rule-strong)] hover:border-[var(--cobalt)]"
                         }`}
                       >
                         {tok.text}
@@ -152,7 +144,7 @@ export function StreetCafeTheatre() {
                     );
                   })}
                 </div>
-                <div className="mt-3 text-sm text-zinc-400">「{step.promptTranslation}」</div>
+                <div className="mt-3 text-sm text-[var(--ink-muted)]">「{step.promptTranslation}」</div>
 
                 <AnimatePresence>
                   {selectedToken && (
@@ -160,26 +152,27 @@ export function StreetCafeTheatre() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="mt-3 p-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-2 text-xs text-zinc-200"
+                      className="mt-3 p-3 bg-[var(--cobalt-soft)] flex items-center justify-between gap-2 text-xs text-[#111827]"
                     >
                       <div>
-                        <span className="font-bold text-white">{selectedToken.text}</span>
-                        <span className="mx-2 font-mono-code text-zinc-400">
+                        <span className="font-bold">{selectedToken.text}</span>
+                        <span className="mx-2 font-mono-idx text-[var(--ink-muted)]">
                           /{selectedToken.reading}/
                         </span>
-                        <span className="text-[var(--accent)]">→ {selectedToken.meaning}</span>
+                        <span className="text-[var(--cobalt)] font-semibold">
+                          → {selectedToken.meaning}
+                        </span>
                       </div>
-                      <Volume2 className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
+                      <Volume2 className="w-3.5 h-3.5 shrink-0 text-[var(--cobalt)]" />
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
 
               {!finished ? (
-                <div className="space-y-2.5">
-                  <div className="font-mono-code text-[11px] text-zinc-400 flex items-center gap-1.5">
-                    <MessageCircleHeart className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    选择你的回应台词
+                <div className="space-y-3">
+                  <div className="font-mono-idx text-[11px] uppercase tracking-wider text-[var(--ink-faint)]">
+                    YOUR RESPONSE · 选择你的回应
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {step.choices.map((ch) => {
@@ -189,12 +182,12 @@ export function StreetCafeTheatre() {
                           key={ch.id}
                           type="button"
                           onClick={() => handlePickChoice(ch)}
-                          className={`p-4 rounded-xl border text-left transition cursor-pointer ${
+                          className={`p-4 border text-left transition cursor-pointer ${
                             isPicked
                               ? ch.isBest
-                                ? "bg-emerald-500/15 border-emerald-400/50 text-white"
-                                : "bg-rose-500/15 border-rose-400/45 text-rose-100"
-                              : "bg-[#0b0912] border-white/[0.08] hover:border-white/25 text-white"
+                                ? "bg-[var(--sea-mint-soft)] border-[var(--sea-mint)] text-[#111827]"
+                                : "bg-[#FEF1EF] border-[var(--hanko)] text-[#111827]"
+                              : "bg-white border-[var(--rule)] hover:border-[var(--cobalt)] text-[#111827]"
                           }`}
                         >
                           <div
@@ -204,7 +197,7 @@ export function StreetCafeTheatre() {
                           >
                             {ch.native}
                           </div>
-                          <div className="text-xs text-zinc-400 mt-1">
+                          <div className="text-xs text-[var(--ink-muted)] mt-1">
                             {ch.reading} · {ch.meaning}
                           </div>
                         </button>
@@ -213,10 +206,9 @@ export function StreetCafeTheatre() {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-emerald-500/12 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-3">
-                  <div className="font-bold text-sm text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-emerald-400" />
-                    完美通关「{scenario.title}」
+                <div className="p-4 bg-[var(--sea-mint-soft)] border border-[var(--sea-mint)] flex flex-wrap items-center justify-between gap-3">
+                  <div className="font-bold text-sm text-[#111827]">
+                    完美通关「{scenario.title}」！
                   </div>
                   <button
                     type="button"
@@ -227,7 +219,7 @@ export function StreetCafeTheatre() {
                       setSelectedToken(null);
                       setFinished(false);
                     }}
-                    className="rb-btn-ghost px-4 py-2 text-xs"
+                    className="ed-btn-outline px-4 py-2 text-xs bg-white"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     再演一遍
@@ -242,27 +234,27 @@ export function StreetCafeTheatre() {
       <AnimatePresence>
         {pickedChoice && !finished && (
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className={`p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-4 ${
+            className={`p-5 border flex flex-wrap items-center justify-between gap-4 ${
               pickedChoice.isBest
-                ? "bg-emerald-500/12 border-emerald-400/40"
-                : "bg-amber-500/12 border-amber-400/35"
+                ? "bg-[var(--sea-mint-soft)] border-[var(--sea-mint)]"
+                : "bg-[#FEF1EF] border-[var(--hanko)]/40"
             }`}
           >
             <div className="space-y-1 max-w-xl">
-              <div className="text-sm font-bold text-white">
-                {pickedChoice.isBest ? "🎉 店员回应：" : "😂 触发彩蛋："}
+              <div className="text-sm font-bold text-[#111827]">
+                {pickedChoice.isBest ? "店员回应：" : "触发趣味彩蛋："}
                 {pickedChoice.npcReaction}
               </div>
-              <div className="text-xs text-zinc-300">{pickedChoice.explanation}</div>
+              <div className="text-xs text-[var(--ink-muted)]">{pickedChoice.explanation}</div>
             </div>
             {pickedChoice.isBest && (
               <button
                 type="button"
                 onClick={handleAdvance}
-                className="rb-btn-primary px-5 py-2.5 text-xs"
+                className="ed-btn-ink px-5 py-2.5 text-xs"
               >
                 {stepIdx + 1 < scenario.steps.length ? "下一幕" : "盖章通关"}
                 <ArrowRight className="w-3.5 h-3.5" />

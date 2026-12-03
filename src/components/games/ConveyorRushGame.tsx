@@ -100,7 +100,7 @@ export function ConveyorRushGame() {
       setPoppedText(`+18 XP · ${plate.item.native}`);
       setTimeout(() => setPoppedText(null), 900);
 
-      setMascot("happy", `命中「${plate.item.native}」(${plate.item.meaning})`);
+      setMascot("happy", `抓到了「${plate.item.native}」(${plate.item.meaning})！`);
 
       if (nextScore >= 5 && !stampAwarded) {
         setStampAwarded(true);
@@ -116,25 +116,25 @@ export function ConveyorRushGame() {
   };
 
   return (
-    <div className="space-y-5">
-      <div className="rb-well p-5 flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-6">
+      <div className="p-5 bg-white border border-[var(--rule)] flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={() => speakNative(target.native, lang, slowSpeech, soundEnabled)}
-            className="rb-btn-accent w-12 h-12 shrink-0"
+            className="ed-btn-cobalt w-12 h-12 shrink-0"
             title="重听发音"
           >
             <Volume2 className="w-5 h-5" />
           </button>
           <div>
-            <div className="font-mono-code text-[10px] uppercase tracking-widest text-[var(--accent)]">
+            <div className="font-mono-idx text-[10px] uppercase tracking-widest text-[var(--cobalt)] font-semibold">
               {playing ? "LISTENING TARGET" : "READY TO START"}
             </div>
-            <div className="font-display text-2xl font-bold text-white flex items-center gap-2.5 mt-0.5">
-              <span>{playing ? target.meaning : "听音极速反应挑战"}</span>
+            <div className="font-serif-jp text-2xl font-extrabold text-[#111827] flex items-center gap-2.5 mt-0.5">
+              <span>{playing ? target.meaning : "海街听音反应挑战"}</span>
               {playing && showReadingHint && (
-                <span className="font-mono-code text-xs px-2.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-zinc-300">
+                <span className="font-mono-idx text-xs px-2.5 py-0.5 bg-[var(--paper-subtle)] text-[var(--ink-muted)] font-normal">
                   /{target.reading}/
                 </span>
               )}
@@ -142,38 +142,38 @@ export function ConveyorRushGame() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => {
               playTap(soundEnabled);
               setShowReadingHint((v) => !v);
             }}
-            className="rb-btn-ghost px-3.5 py-2.5 text-xs"
+            className="ed-btn-outline px-3.5 py-2 text-xs"
           >
             {showReadingHint ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
             {showReadingHint ? "注音开" : "纯盲听"}
           </button>
-          <button type="button" onClick={startGame} className="rb-btn-primary px-5 py-2.5 text-sm">
-            <Play className="w-4 h-4 fill-current" />
+          <button type="button" onClick={startGame} className="ed-btn-ink px-5 py-2.5 text-xs">
+            <Play className="w-3.5 h-3.5 fill-current" />
             {playing ? "重新开局" : "启动传送带"}
           </button>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 px-1">
-        <span className="font-mono-code text-xs text-zinc-400">TARGET {score} / 5</span>
-        <div className="flex-1 h-2 rounded-full bg-white/[0.06] overflow-hidden">
+      <div className="flex items-center gap-3">
+        <span className="font-mono-idx text-xs text-[var(--ink-faint)]">PROGRESS {score} / 5</span>
+        <div className="flex-1 h-1.5 bg-[#111827]/10 overflow-hidden">
           <motion.div
             animate={{ width: `${Math.min(100, (score / 5) * 100)}%` }}
-            className="h-full bg-gradient-to-r from-[#39C5BB] to-[#FF3E9D] rounded-full"
+            className="h-full bg-[var(--cobalt)]"
           />
         </div>
       </div>
 
-      <div className="rb-well p-6 relative overflow-hidden min-h-[280px] flex flex-col justify-center gap-5">
+      <div className="p-6 bg-white border border-[var(--rule)] relative overflow-hidden min-h-[280px] flex flex-col justify-center gap-5">
         {combo >= 3 && (
-          <div className="absolute top-3 right-4 z-20 px-3 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-300 font-mono-code text-xs inline-flex items-center gap-1">
+          <div className="absolute top-3 right-4 z-20 px-3 py-1 bg-[var(--cobalt)] text-white font-mono-idx text-xs inline-flex items-center gap-1">
             <Flame className="w-3.5 h-3.5" />
             FEVER {combo}x
           </div>
@@ -182,10 +182,10 @@ export function ConveyorRushGame() {
         <AnimatePresence>
           {poppedText && (
             <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.85 }}
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
               animate={{ opacity: 1, y: -10, scale: 1 }}
-              exit={{ opacity: 0, y: -28 }}
-              className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 z-30 px-4 py-1.5 rounded-lg bg-[#39C5BB] text-[#09080f] font-mono-code font-bold text-xs shadow-lg"
+              exit={{ opacity: 0, y: -24 }}
+              className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 z-30 px-4 py-1.5 bg-[#111827] text-white font-mono-idx text-xs font-bold"
             >
               {poppedText}
             </motion.div>
@@ -195,11 +195,11 @@ export function ConveyorRushGame() {
         {[0, 1].map((lane) => (
           <div
             key={lane}
-            className="relative h-24 rounded-xl border border-white/[0.08] conveyor-track-dark overflow-hidden flex items-center"
+            className="relative h-24 border border-[var(--rule)] paper-belt overflow-hidden flex items-center"
           >
             {!playing && lane === 0 && (
-              <div className="w-full text-center text-sm text-zinc-500">
-                点击右上角「启动传送带」，听发音在盘子滑出前点击抓取
+              <div className="w-full text-center text-sm text-[var(--ink-muted)]">
+                点击右上角「启动传送带」，听读音在盘子滑出前点击抓取
               </div>
             )}
 
@@ -210,9 +210,9 @@ export function ConveyorRushGame() {
                   <motion.button
                     key={plate.uid}
                     type="button"
-                    initial={{ x: -140, opacity: 0.9 }}
+                    initial={{ x: -140, opacity: 0.95 }}
                     animate={{ x: 960, opacity: 1 }}
-                    exit={{ scale: 1.3, y: -32, opacity: 0 }}
+                    exit={{ scale: 1.25, y: -28, opacity: 0 }}
                     transition={{
                       x: {
                         duration: Math.max(4.6, 7.6 - combo * 0.35),
@@ -224,20 +224,20 @@ export function ConveyorRushGame() {
                     }}
                     onClick={() => handleGrabPlate(plate)}
                     whileHover={{ scale: 1.06, y: -3 }}
-                    whileTap={{ scale: 0.94 }}
-                    className="absolute left-0 px-4 py-2.5 rounded-xl bg-[#181525] hover:bg-[#221e33] border border-white/15 hover:border-[#39C5BB]/70 shadow-lg flex items-center gap-2.5 cursor-pointer select-none whitespace-nowrap"
+                    whileTap={{ scale: 0.95 }}
+                    className="absolute left-0 px-4 py-2.5 bg-white hover:bg-[var(--cobalt)] hover:text-white border border-[#111827]/20 shadow-sm flex items-center gap-2.5 cursor-pointer select-none whitespace-nowrap group transition-colors"
                   >
                     <span className="text-xl">{plate.item.emoji}</span>
                     <div className="text-left">
                       <div
-                        className={`text-base font-bold text-white leading-none ${
+                        className={`text-base font-bold leading-none ${
                           city === "tokyo" ? "font-jp" : "font-kr"
                         }`}
                       >
                         {plate.item.native}
                       </div>
                       {showReadingHint && (
-                        <div className="font-mono-code text-[10px] text-zinc-400 mt-1">
+                        <div className="font-mono-idx text-[10px] text-[var(--ink-faint)] group-hover:text-white/80 mt-1">
                           {plate.item.reading}
                         </div>
                       )}

@@ -114,7 +114,7 @@ export const useQuestStore = create<QuestState>()(
       soundEnabled: true,
       slowSpeech: false,
       mascotMood: "idle",
-      mascotMessage: "欢迎来到东京×首尔双城手账！点一个街角小摊开始玩吧～",
+      mascotMessage: "欢迎来到海街鲸语社！挑一站开始边玩边学吧～",
       stamps: [],
       shopItems: ["初遇旅行手账本 📒"],
       masteredWords: [],

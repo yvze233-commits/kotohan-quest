@@ -2,10 +2,9 @@
 
 import { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Flame, Gem, Turtle, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Flame, Turtle, Volume2, VolumeX } from "lucide-react";
 import { useQuestStore } from "@/store/useQuestStore";
 import { playTap } from "@/lib/audio";
-import { AuroraCanvas } from "@/components/reactbits/AuroraCanvas";
 
 interface GameStageShellProps {
   title: string;
@@ -14,7 +13,6 @@ interface GameStageShellProps {
 
 export function GameStageShell({ title, children }: GameStageShellProps) {
   const {
-    city,
     combo,
     xp,
     soundEnabled,
@@ -25,58 +23,44 @@ export function GameStageShell({ title, children }: GameStageShellProps) {
   } = useQuestStore();
 
   return (
-    <div className="min-h-screen relative bg-[#09080f] text-white">
-      <AuroraCanvas city={city} />
-
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.22 }}
-        className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-20"
-      >
-        {/* Sleek React Bits Studio Top Bar */}
-        <div className="rb-well px-4 py-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+      {/* Clean Editorial Top Strip */}
+      <header className="sticky top-0 z-30 bg-[#FBFBF9]/94 backdrop-blur-md border-b border-[var(--rule)]">
+        <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => {
                 playTap(soundEnabled);
                 setActiveGame("hub");
               }}
-              className="rb-btn-ghost px-3 py-1.5 text-xs"
+              className="ed-btn-outline px-3 py-1.5 text-xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>返回大厅</span>
+              <span>返回目录</span>
             </button>
-            <div className="h-4 w-px bg-white/10" />
-            <div>
-              <div className="font-mono-code text-[10px] uppercase tracking-widest text-[var(--accent)]">
-                INTERACTIVE STAGE
-              </div>
-              <div className="font-display font-bold text-sm sm:text-base text-white leading-tight">
-                {title}
-              </div>
+            <div className="h-4 w-px bg-[var(--rule-strong)]" />
+            <div className="font-serif-jp font-bold text-base sm:text-lg text-[#111827] truncate">
+              {title}
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {combo >= 2 && (
-              <motion.div
+              <motion.span
                 key={combo}
-                initial={{ scale: 0.7 }}
+                initial={{ scale: 0.75 }}
                 animate={{ scale: 1 }}
-                className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono-code font-bold text-xs inline-flex items-center gap-1"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--cobalt-soft)] text-[var(--cobalt)] font-mono-idx text-xs font-bold"
               >
-                <Flame className="w-3.5 h-3.5 fill-amber-400" />
+                <Flame className="w-3.5 h-3.5" />
                 {combo}x
-              </motion.div>
+              </motion.span>
             )}
 
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] font-mono-code text-xs text-zinc-200">
-              <Gem className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <span className="hidden sm:inline font-mono-idx text-xs text-[var(--ink-faint)]">
               {xp} XP
-            </div>
+            </span>
 
             <button
               type="button"
@@ -84,30 +68,37 @@ export function GameStageShell({ title, children }: GameStageShellProps) {
                 playTap(soundEnabled);
                 toggleSlowSpeech();
               }}
-              className={`w-8 h-8 rounded-lg border flex items-center justify-center transition cursor-pointer ${
+              className={`p-1.5 rounded transition cursor-pointer ${
                 slowSpeech
-                  ? "bg-[var(--accent)]/20 border-[var(--accent)]/60 text-[var(--accent)]"
-                  : "bg-white/[0.04] border-white/[0.08] text-zinc-400 hover:text-white"
+                  ? "bg-[var(--cobalt-soft)] text-[var(--cobalt)]"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
               }`}
               title={slowSpeech ? "龟速跟读：开" : "开启龟速跟读"}
             >
-              <Turtle className="w-3.5 h-3.5" />
+              <Turtle className="w-4 h-4" />
             </button>
 
             <button
               type="button"
               onClick={toggleSound}
-              className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white flex items-center justify-center transition cursor-pointer"
+              className="p-1.5 rounded text-[var(--ink-muted)] hover:text-[var(--ink)] transition cursor-pointer"
               title={soundEnabled ? "静音" : "开启音效"}
             >
-              {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Playfield */}
-        <div>{children}</div>
-      </motion.div>
+      <motion.main
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.22 }}
+        className="max-w-5xl mx-auto px-5 py-8 pb-20"
+      >
+        {children}
+      </motion.main>
     </div>
   );
 }

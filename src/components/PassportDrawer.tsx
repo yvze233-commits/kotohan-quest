@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Award, Store } from "lucide-react";
+import { X } from "lucide-react";
 import { ALL_STAMPS, useQuestStore } from "@/store/useQuestStore";
 import { playTap } from "@/lib/audio";
 
@@ -27,7 +27,7 @@ export function PassportDrawer() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex justify-end"
+          className="fixed inset-0 z-50 bg-[#111827]/35 backdrop-blur-xs flex justify-end"
           onClick={() => setPassportOpen(false)}
         >
           <motion.aside
@@ -36,14 +36,14 @@ export function PassportDrawer() {
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 360, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md h-full bg-[#0e0c16] border-l border-white/[0.09] p-6 overflow-y-auto flex flex-col gap-6 text-white shadow-2xl"
+            className="w-full max-w-md h-full bg-[#FBFBF9] border-l border-[var(--rule-strong)] p-7 overflow-y-auto flex flex-col gap-7 text-[#111827] shadow-2xl"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between border-b border-[var(--rule)] pb-4">
               <div>
-                <span className="font-mono-code text-[10px] uppercase tracking-widest text-[var(--accent)]">
-                  KOTOHAN PASSPORT
+                <span className="font-mono-idx text-[10px] uppercase tracking-[0.2em] text-[var(--cobalt)] font-semibold">
+                  KUJIRA PASSPORT
                 </span>
-                <h2 className="font-display text-2xl font-bold">双城旅行手账</h2>
+                <h2 className="font-serif-jp text-2xl font-extrabold mt-0.5">海街旅行手账</h2>
               </div>
               <button
                 type="button"
@@ -51,47 +51,47 @@ export function PassportDrawer() {
                   playTap(soundEnabled);
                   setPassportOpen(false);
                 }}
-                className="rb-btn-ghost w-9 h-9"
+                className="p-2 text-[var(--ink-muted)] hover:text-[#111827] cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="rounded-2xl p-5 bg-gradient-to-br from-[#39C5BB]/18 via-[#171424] to-[#A855F7]/18 border border-white/[0.1]">
-              <div className="flex items-center justify-between mb-2.5">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <Sparkles className="w-4 h-4 text-[var(--accent)]" />
-                  <span>LV.{level} 双城旅人</span>
-                </div>
-                <span className="font-mono-code text-xs text-zinc-300">{xp} XP</span>
+            {/* Level Summary */}
+            <div className="p-5 bg-[var(--paper-subtle)] border border-[var(--rule)] space-y-3">
+              <div className="flex items-baseline justify-between">
+                <span className="font-serif-jp font-bold text-base">LV.{level} 海街旅人</span>
+                <span className="font-mono-idx text-xs text-[var(--cobalt)] font-semibold">
+                  {xp} XP
+                </span>
               </div>
-              <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-1.5 bg-[#111827]/10 overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.max(progress, 8)}%` }}
-                  className="h-full bg-gradient-to-r from-[#39C5BB] to-[#A855F7] rounded-full"
+                  className="h-full bg-[var(--cobalt)]"
                 />
               </div>
-              <div className="grid grid-cols-3 gap-2 mt-4 text-center">
-                <div className="rounded-xl bg-black/30 border border-white/[0.06] p-2.5">
-                  <div className="font-mono-code text-lg font-bold">{stamps.length}</div>
-                  <div className="text-[11px] text-zinc-400">已集印章</div>
+              <div className="grid grid-cols-3 gap-2 pt-2 text-center border-t border-[var(--rule)]">
+                <div>
+                  <div className="font-mono-idx text-lg font-bold">{stamps.length}</div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">已集印章</div>
                 </div>
-                <div className="rounded-xl bg-black/30 border border-white/[0.06] p-2.5">
-                  <div className="font-mono-code text-lg font-bold">{masteredWords.length}</div>
-                  <div className="text-[11px] text-zinc-400">打卡词条</div>
+                <div>
+                  <div className="font-mono-idx text-lg font-bold">{masteredWords.length}</div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">打卡词条</div>
                 </div>
-                <div className="rounded-xl bg-black/30 border border-white/[0.06] p-2.5">
-                  <div className="font-mono-code text-lg font-bold">{maxCombo}x</div>
-                  <div className="text-[11px] text-zinc-400">最高连击</div>
+                <div>
+                  <div className="font-mono-idx text-lg font-bold">{maxCombo}x</div>
+                  <div className="text-[11px] text-[var(--ink-muted)]">最高连击</div>
                 </div>
               </div>
             </div>
 
+            {/* Stamps */}
             <div>
-              <h3 className="font-display font-bold text-sm flex items-center gap-2 mb-3 text-zinc-200">
-                <Award className="w-4 h-4 text-[var(--accent)]" />
-                纪念印章册
+              <h3 className="font-mono-idx text-[11px] uppercase tracking-[0.16em] text-[var(--ink-faint)] mb-3">
+                HANKO COLLECTION · 纪念朱印
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 {ALL_STAMPS.map((s) => {
@@ -99,23 +99,23 @@ export function PassportDrawer() {
                   return (
                     <div
                       key={s.id}
-                      className={`p-3.5 rounded-xl border text-center transition ${
+                      className={`p-4 border text-center transition ${
                         unlocked
-                          ? "bg-[#151221] border-[#39C5BB]/40"
-                          : "bg-white/[0.02] border-dashed border-white/[0.08] opacity-50"
+                          ? "bg-white border-[var(--rule-strong)]"
+                          : "bg-transparent border-dashed border-[var(--rule)] opacity-55"
                       }`}
                     >
                       <div
-                        className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl mb-2 ${
+                        className={`w-14 h-14 mx-auto rounded-full flex items-center justify-center font-serif-jp font-bold text-sm mb-2.5 ${
                           unlocked
-                            ? "bg-[#39C5BB]/15 border border-[#39C5BB]/60"
-                            : "bg-white/[0.03] border border-white/10 grayscale"
+                            ? "hanko-seal -rotate-6 bg-[#FEF1EF]"
+                            : "border border-dashed border-[#111827]/25 text-[var(--ink-faint)]"
                         }`}
                       >
-                        {s.emoji}
+                        {unlocked ? "済" : "未"}
                       </div>
-                      <div className="text-xs font-bold text-white">{s.title}</div>
-                      <div className="text-[11px] text-zinc-400 mt-0.5 leading-snug">
+                      <div className="text-xs font-bold text-[#111827]">{s.title}</div>
+                      <div className="text-[11px] text-[var(--ink-muted)] mt-0.5 leading-snug">
                         {unlocked ? s.nativeText : s.subtitle}
                       </div>
                     </div>
@@ -124,16 +124,16 @@ export function PassportDrawer() {
               </div>
             </div>
 
+            {/* Collectibles */}
             <div>
-              <h3 className="font-display font-bold text-sm flex items-center gap-2 mb-3 text-zinc-200">
-                <Store className="w-4 h-4 text-purple-400" />
-                已解锁藏品
+              <h3 className="font-mono-idx text-[11px] uppercase tracking-[0.16em] text-[var(--ink-faint)] mb-3">
+                KEEPSAKES · 旅途藏品
               </h3>
               <div className="flex flex-wrap gap-2">
                 {shopItems.map((item) => (
                   <span
                     key={item}
-                    className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.09] text-xs font-medium text-zinc-200"
+                    className="px-3 py-1.5 bg-white border border-[var(--rule)] text-xs font-medium text-[#111827]"
                   >
                     {item}
                   </span>

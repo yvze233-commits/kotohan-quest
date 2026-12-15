@@ -1,29 +1,88 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { AppShell } from "@/components/AppShell";
+import { GLOBAL_JSON_LD, GLOBAL_SEO_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seoSchema";
+import { buildBilingualAlternates } from "@/lib/enSeoSchema";
 
 export const metadata: Metadata = {
-  title: "鯨語 · KUJIRA N5 — 零基础到 JLPT N5 日语系统学习台",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "鯨語 KUJIRA — 零基础免费学日语｜五十音 · 512常用词 · 语法变形 · JLPT N5–N3 真题",
+    template: "%s｜鯨語 KUJIRA 免费日语学习",
+  },
   description:
-    "采用 React Bits 官方组件打造的日语系统学习网站：Q版鲸鱼娘陪伴、104 五十音打字道场、6 单元 N5 词库与语法、语境句子工坊、SM-2 SRS 复习中心与海街情景阅读。",
+    "免费零基础日语自学平台：104 五十音图、73 节 N5–N3 互动课、16 场景 512 常用词、动词变形工坊、JLPT 真题精讲与原版日文 MV 逐拍跟唱。",
+  keywords: GLOBAL_SEO_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  icons: {
+    icon: [{ url: "/art/chibi-welcome.webp", type: "image/webp" }],
+    apple: [{ url: "/art/chibi-welcome.webp" }],
+  },
+  alternates: buildBilingualAlternates("/", "/en", "zh"),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+  verification: {
+    google: "ODvtFIFE7cWChCJ9VZR8To_NbrPnlS1aYMOarWXYGyQ",
+    other: {
+      "bytedance-verification-code": "sXtROmPzKzmz9zUtHhSj",
+      sogou_site_verification: "XkwZJyMYsE",
+    },
+  },
+  openGraph: {
+    title: "鯨語 KUJIRA — 零基础免费学日语｜五十音到 JLPT N3 全链路互动平台",
+    description:
+      "每天 10 分钟免费学日语：五十音图鉴、512 高频场景词、动词变形工坊、JLPT N5–N3 真题道场与原版日文 MV 逐拍跟唱。",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: "/art/scene-coastal-tokyo-800.webp",
+        width: 800,
+        height: 450,
+        alt: "鯨語 KUJIRA 零基础免费学日语海街舞台",
+      },
+    ],
+    locale: "zh_CN",
+    alternateLocale: ["en_US", "ja_JP"],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "鯨語 KUJIRA — 零基础免费学日语（五十音 → JLPT N3）",
+    description:
+      "免费互动日语自学平台：五十音、512 场景词、语法变形、JLPT N5–N3 真题与原版 MV 逐拍跟唱。",
+    images: ["/art/scene-coastal-tokyo-800.webp"],
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#060d1f",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN" data-theme="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang="zh-CN">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
-          rel="stylesheet"
+        <link rel="llms" href="/llms.txt" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(GLOBAL_JSON_LD) }}
         />
       </head>
-      <body className="bg-[#0d0b10] text-[#f4f4f5] antialiased selection:bg-sky-500/30 selection:text-sky-100">
-        {children}
+      <body className="min-h-dvh antialiased">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

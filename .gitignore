@@ -31,9 +31,15 @@ yarn-error.log*
 # env files
 .env*
 
+# local tts audio cache
+.cache/
+
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw uncompressed artwork backups (optimized WebP assets live in public/art/)
+/design/art-src/

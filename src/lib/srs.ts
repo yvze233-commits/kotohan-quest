@@ -1,90 +1,73 @@
-// Genuine SM-2 / FSRS-inspired Spaced Repetition Engine for Kana, N5 Vocab & Grammar
+// SM-2 风格间隔重复。只用于假名与单词卡片。
 
-export type SrsGrade = 1 | 2 | 3 | 4; // 1=Again(忘), 2=Hard(模糊), 3=Good(记得), 4=Easy(秒答)
+export type SrsGrade = 1 | 2 | 3 | 4; // 1=忘了 2=模糊 3=记得 4=简单
 
 export interface SrsRecord {
   id: string;
-  kind: "kana" | "word" | "grammar";
   reps: number;
   lapses: number;
   intervalDays: number;
   easeFactor: number;
-  mastery: number; // 0..100
-  nextReviewAt: number; // epoch ms
+  nextReviewAt: number;
   lastReviewedAt: number;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MIN_MS = 60 * 1000;
 
-export function createInitialRecord(id: string, kind: SrsRecord["kind"]): SrsRecord {
-  return {
-    id,
-    kind,
-    reps: 0,
-    lapses: 0,
-    intervalDays: 0,
-    easeFactor: 2.5,
-    mastery: 0,
-    nextReviewAt: Date.now(),
-    lastReviewedAt: Date.now(),
-  };
+/** 间隔 ≥ 7 天视为「已掌握」：至少隔了一周还能记住 */
+export const MASTERED_INTERVAL = 7;
+
+export function nextInterval(prev: SrsRecord | undefined, grade: SrsGrade): number {
+  if (grade === 1) return 10 / (24 * 60); // 10 分钟
+  const reps = (prev?.reps ?? 0) + 1;
+  const ef = prev?.easeFactor ?? 2.5;
+  if (reps === 1) return grade === 4 ? 4 : grade === 3 ? 1 : 0.25;
+  if (reps === 2) return grade === 4 ? 8 : grade === 3 ? 3 : 1;
+  const base = Math.max(1, prev?.intervalDays ?? 1);
+  const mult = grade === 4 ? ef * 1.3 : grade === 3 ? ef : 1.2;
+  return Math.round(base * mult * 10) / 10;
 }
 
-export function reviewRecord(
-  prev: SrsRecord | undefined,
-  id: string,
-  kind: SrsRecord["kind"],
-  grade: SrsGrade
-): SrsRecord {
-  const base = prev ? { ...prev } : createInitialRecord(id, kind);
-  const now = Date.now();
-
+export function reviewRecord(prev: SrsRecord | undefined, id: string, grade: SrsGrade, now = Date.now()): SrsRecord {
+  const ef = prev?.easeFactor ?? 2.5;
+  const interval = nextInterval(prev, grade);
   if (grade === 1) {
-    // Again: reset short review in 10 minutes & increment lapses
     return {
-      ...base,
+      id,
       reps: 0,
-      lapses: base.lapses + 1,
-      intervalDays: 0.007,
-      easeFactor: Math.max(1.3, base.easeFactor - 0.2),
-      mastery: Math.max(10, base.mastery - 22),
-      nextReviewAt: now + 10 * 60 * 1000,
+      lapses: (prev?.lapses ?? 0) + 1,
+      intervalDays: interval,
+      easeFactor: Math.max(1.3, ef - 0.2),
+      nextReviewAt: now + 10 * MIN_MS,
       lastReviewedAt: now,
     };
   }
-
-  const nextReps = base.reps + 1;
-  let nextInterval = 1;
-  if (nextReps === 1) {
-    nextInterval = grade === 4 ? 3 : grade === 3 ? 1 : 0.5;
-  } else if (nextReps === 2) {
-    nextInterval = grade === 4 ? 7 : grade === 3 ? 4 : 2;
-  } else {
-    const mult = grade === 4 ? base.easeFactor * 1.3 : grade === 3 ? base.easeFactor : 1.2;
-    nextInterval = Math.round(Math.max(1, base.intervalDays * mult) * 10) / 10;
-  }
-
-  const efDelta = grade === 4 ? 0.15 : grade === 3 ? 0.04 : -0.12;
-  const masteryGain = grade === 4 ? 34 : grade === 3 ? 24 : 12;
-
+  const efDelta = grade === 4 ? 0.15 : grade === 3 ? 0 : -0.15;
   return {
-    ...base,
-    reps: nextReps,
-    intervalDays: nextInterval,
-    easeFactor: Math.max(1.3, Math.min(3.0, base.easeFactor + efDelta)),
-    mastery: Math.min(100, base.mastery + masteryGain),
-    nextReviewAt: now + nextInterval * DAY_MS,
+    id,
+    reps: (prev?.reps ?? 0) + 1,
+    lapses: prev?.lapses ?? 0,
+    intervalDays: interval,
+    easeFactor: Math.min(3, Math.max(1.3, ef + efDelta)),
+    nextReviewAt: now + interval * DAY_MS,
     lastReviewedAt: now,
   };
 }
 
-export function isDue(rec: SrsRecord, now = Date.now()): boolean {
-  return rec.nextReviewAt <= now;
+export const isDue = (r: SrsRecord, now = Date.now()) => r.nextReviewAt <= now;
+export const isMastered = (r?: SrsRecord) => !!r && r.intervalDays >= MASTERED_INTERVAL;
+
+export function formatInterval(days: number): string {
+  if (days < 1 / 24) return `${Math.max(1, Math.round(days * 24 * 60))} 分钟`;
+  if (days < 1) return `${Math.round(days * 24)} 小时`;
+  if (days < 30) return `${Math.round(days)} 天`;
+  if (days < 365) return `${Math.round(days / 30)} 个月`;
+  return `${(days / 365).toFixed(1)} 年`;
 }
 
-export function formatNextInterval(days: number): string {
-  if (days < 0.05) return "10 分钟后";
-  if (days < 1) return `${Math.round(days * 24)} 小时后`;
-  if (days < 30) return `${Math.round(days)} 天后`;
-  return `${Math.round(days / 30)} 个月后`;
+export function formatUntil(ts: number, now = Date.now()): string {
+  const diff = ts - now;
+  if (diff <= 0) return "现在";
+  return `${formatInterval(diff / DAY_MS)}后`;
 }

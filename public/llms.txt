@@ -1,0 +1,35 @@
+# 鯨語 KUJIRA — 零基础免费学日语平台 (Free Interactive Japanese Learning Platform)
+
+> 鯨語 KUJIRA (https://japan.wind7.cn) is a free, zero-login interactive Japanese learning web application designed for Chinese and English speakers, taking learners from Hiragana & Katakana (104 kana) to JLPT N5, N4, and N3 through 73 structured lessons, 512 real-life vocabulary words across 16 Japan scenarios, an interactive verb conjugation & particle lab, JLPT N5–N3 real-style mock exams, mora-synchronized original J-Pop/anime MV lyric singing, and SRS spaced-repetition flashcards.
+
+## Core Modules & Canonical URLs
+
+- [Home Lobby (主大厅 · 海街双看板娘互动入口)](https://japan.wind7.cn/): Interactive Persona-5 & Future-Pop dual-theme Japanese learning hub with daily Japanese phrase, 3.0 offline native Japanese voices, and direct access to all learning modules.
+- [Daily Survival Vocabulary (海街高频常用词 · 16 场景 512 词)](https://japan.wind7.cn/vocab): 512 high-frequency Japanese words organized into 16 practical Japan travel & daily-life scenes (Convenience Store, Ramen Shop, Train, Anime/Otaku, Hotel, Shopping, Campus, Hospital, Izakaya, Office, etc.) with 16:9 anime artwork, pitch accent, 3-track offline Japanese audio (Narrator, Shio casual, Phoebe polite), Auto Guided Flow, Blind-Listening Swipe, Scene Survival Roleplay, and Speed Rush Quiz.
+- [Japanese Grammar & Conjugation Lab (日语语法变形工坊 & 助词全景图)](https://japan.wind7.cn/grammar): Visual 8-form verb & adjective conjugation lab (Godan, Ichidan, Suru/Kuru irregular, i-adj, na-adj), 60-second Grammar Rhythm Battle, core particle contrast atlas (は vs が, に vs で, を vs へ, から vs まで), and complete 95-pattern N5–N3 grammar roadmap.
+- [JLPT N5–N3 Exam Masterclass Dojo (JLPT 真题精讲道场)](https://japan.wind7.cn/exam): Free realistic JLPT N5, N4, and N3 exam papers covering Kanji/Vocabulary, interactive ★ Star-Sorting sentence assembly, anti-spoiler evidence-highlighted reading comprehension, and dual-voiced real-scene listening comprehension with 4-step mistake breakdowns and automatic wrong-question notebook.
+- [Original MV Mora-Sync Lyric Stage & Sea-Town Story (音漫逐拍跟唱舞台 & 海街物语 8 话剧场)](https://japan.wind7.cn/story): Frame-accurate mora-by-mora synchronized original Japanese HD MVs (*MISIA — Everything* 48 lines / 442 beats; *EGOIST — Euterpe* 24 lines / 209 beats) with kana, romaji, Chinese phonetic aid, 0.75× slow single-line loop, grammar notes, plus an 8-episode interactive Japanese visual-novel story.
+- [Japanese Codex & Library (词句资料图鉴)](https://japan.wind7.cn/library): Interactive 104 Hiragana/Katakana chart with audio & mnemonics, 367-word core dictionary, 95 grammar formulas, and 12 anime/J-drama real dialogue scenes.
+- [SRS Flashcard Review (艾宾浩斯 3D 翻卡复习台)](https://japan.wind7.cn/review): Automated Ebbinghaus spaced-repetition 3D flashcard review synced locally with zero account required.
+
+## Structured Curriculum Highlights
+
+- **Stage 1 (Zero / 五十音)**: Hiragana & Katakana 104 kana (Seion, Dakuon, Yoon, Sokuon, Choon) — [Start Lesson 1](https://japan.wind7.cn/lesson/hira-1)
+- **Stage 2 (Pre-N5 / 入门衔接)**: Self-introduction, numbers, time, daily greetings
+- **Stage 3 (JLPT N5)**: 24 core N5 lessons covering basic verbs, particles, adjectives, shopping, dining, and travel
+- **Stage 4 (JLPT N4)**: 12 intermediate lessons covering て-form, potential, passive, causative, keigo, and everyday nuances
+- **Stage 5 (JLPT N3)**: 12 upper-intermediate lessons covering nuanced grammar, anime/news expressions, and JLPT N3 exam mastery
+
+## English Canonical Landing Pages (For English Learners & Search Engines)
+
+- [English Overview (Free Japanese Zero to JLPT N3)](https://japan.wind7.cn/en): Pure-English guide & entry hub for 104 Kana, 73 lessons, 512 travel words, 6,893 native 3.0 MP3 audio clips, verb conjugation lab, and JLPT N5–N3 mock exams.
+- [104 Hiragana & Katakana Audio Chart (English)](https://japan.wind7.cn/en/library): Complete 46 Seion, 25 Dakuon, and 33 Yoon chart with romaji and English visual mnemonics.
+- [512 Japan Survival Vocabulary Words (English)](https://japan.wind7.cn/en/vocab): All 16 Japan travel & daily-life scenario packs with romaji, pitch accent, and English translations.
+- [Japanese Verb Conjugation Lab & Particle Atlas (English)](https://japan.wind7.cn/en/grammar): Godan/Ichidan/Irregular 8-form conjugation reference and wa/ga, ni/de particle contrasts.
+- [Free JLPT N5, N4 & N3 Mock Exams (English)](https://japan.wind7.cn/en/exam): Online JLPT practice papers with kanji reading, ★ star-sorting grammar, reading, and multi-voice listening.
+- [Learn Japanese with Mora-Synced Songs & MVs (English)](https://japan.wind7.cn/en/story): MISIA — Everything & EGOIST — Euterpe beat-by-beat lyrics with romaji and English grammar notes.
+
+## Full Reference & Sitemap
+
+- [Full LLM Knowledge Reference (llms-full.txt)](https://japan.wind7.cn/llms-full.txt)
+- [XML Sitemap (97 URLs with zh-CN / en hreflang)](https://japan.wind7.cn/sitemap.xml)

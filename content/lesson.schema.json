@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "kujira/lesson.schema.json",
+  "title": "鯨語 课程内容文件",
+  "description": "content/lessons/<id>.json。完整说明见 content/README.md；最终以 `npm run content` 校验结果为准。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "goal", "words"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "与文件名一致，如 n5-13" },
+    "title": { "type": "string", "minLength": 1, "description": "课程标题，如「数字与价格」" },
+    "goal": { "type": "string", "minLength": 1, "description": "学完能做到什么，一句话" },
+    "minutes": { "type": "integer", "minimum": 1, "maximum": 30 },
+    "words": { "type": "array", "items": { "$ref": "#/definitions/word" } },
+    "grammar": { "type": "array", "items": { "$ref": "#/definitions/grammar" } },
+    "sentences": { "type": "array", "items": { "$ref": "#/definitions/sentence" } },
+    "exercises": { "type": "array", "items": { "$ref": "#/definitions/exercise" } },
+    "reading": { "$ref": "#/definitions/reading" }
+  },
+  "definitions": {
+    "kana": {
+      "type": "string",
+      "pattern": "^[\\u3040-\\u309F\\u30A0-\\u30FF\\u3000-\\u303F\\uFF01-\\uFF5E\\s！？、。「」『』ー・〜…,.!?]+$",
+      "description": "只能是平假名 / 片假名 / 标点"
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jp", "kana", "zh"],
+      "properties": {
+        "jp": { "type": "string", "minLength": 1 },
+        "kana": { "$ref": "#/definitions/kana" },
+        "zh": { "type": "string", "minLength": 1 }
+      }
+    },
+    "word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "word", "kana", "romaji", "pos", "zh"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^w-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "word": { "type": "string", "minLength": 1 },
+        "kana": { "$ref": "#/definitions/kana" },
+        "romaji": { "type": "string", "pattern": "^[a-z][a-z' -]*$" },
+        "pos": { "enum": ["名词", "代词", "动词", "い形容词", "な形容词", "副词", "连体词", "助词", "疑问词", "数量词", "寒暄", "短语"] },
+        "zh": { "type": "string", "minLength": 1 },
+        "example": { "$ref": "#/definitions/example" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "grammar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "pattern", "title", "meaning", "structure", "explanation", "examples"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^g-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "pattern": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "meaning": { "type": "string", "minLength": 1 },
+        "structure": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string", "minLength": 1 },
+        "examples": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/example" } }
+      }
+    },
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "jp", "kana", "zh", "note", "tokens"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^s-[a-z0-9]+(-[a-z0-9]+)*$" },
+        "jp": { "type": "string", "minLength": 1 },
+        "kana": { "$ref": "#/definitions/kana" },
+        "zh": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 },
+        "tokens": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["t", "zh"],
+            "properties": { "t": { "type": "string", "minLength": 1 }, "zh": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "blank": { "type": "integer", "minimum": 0 },
+        "distractors": { "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+      },
+      "dependencies": { "distractors": ["blank"], "blank": ["distractors"] }
+    },
+    "options": { "type": "array", "minItems": 2, "maxItems": 4, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "exercise": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "question", "prompt", "options", "answer", "explain"],
+          "properties": {
+            "type": { "const": "choice" },
+            "question": { "type": "string", "minLength": 1 },
+            "prompt": { "type": "string", "minLength": 1 },
+            "promptJa": { "type": "boolean" },
+            "promptKana": { "$ref": "#/definitions/kana" },
+            "options": { "$ref": "#/definitions/options" },
+            "answer": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "explain": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "speak", "options", "answer", "explain"],
+          "properties": {
+            "type": { "const": "listen" },
+            "question": { "type": "string", "minLength": 1 },
+            "speak": { "type": "string", "minLength": 1 },
+            "options": { "$ref": "#/definitions/options" },
+            "answer": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "explain": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "scene", "lines", "questions"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "scene": { "type": "string", "minLength": 1 },
+        "image": { "type": "string", "pattern": "^/art/.+\\.webp$" },
+        "lines": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["speaker", "jp", "kana", "zh"],
+            "properties": {
+              "speaker": { "type": "string", "minLength": 1 },
+              "jp": { "type": "string", "minLength": 1 },
+              "kana": { "$ref": "#/definitions/kana" },
+              "zh": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["question", "options", "answer", "explain"],
+            "properties": {
+              "question": { "type": "string", "minLength": 1 },
+              "options": { "$ref": "#/definitions/options" },
+              "answer": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "explain": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

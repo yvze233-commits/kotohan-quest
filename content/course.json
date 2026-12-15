@@ -1,0 +1,159 @@
+{
+  "$schema": "./course.schema.json",
+  "stages": [
+    {
+      "id": "pre-phonics",
+      "level": "bridge",
+      "title": "过渡 ① · 假名拼读与外来语音感",
+      "subtitle": "2 拍纯平假名 → 促音/长音/拨音真词 → 浊音拗音 → 片假名美食与旅行（零汉字起步）",
+      "cover": "/art/card-kana-typing-800.webp",
+      "lessons": [
+        "pre-01",
+        "pre-02",
+        "pre-03",
+        "pre-04",
+        "pre-05"
+      ]
+    },
+    {
+      "id": "pre-survival",
+      "level": "bridge",
+      "title": "过渡 ② · 零语法生存词块与日常反应",
+      "subtitle": "高频礼貌寒暄 → 颜色与数字 1~4 → 情绪夸夸「ですね」→ 随身物品与点单救命句",
+      "cover": "/art/card-n5-vocab-800.webp",
+      "lessons": [
+        "pre-06",
+        "pre-07",
+        "pre-08",
+        "pre-09"
+      ]
+    },
+    {
+      "id": "pre-kanji",
+      "level": "bridge",
+      "title": "过渡 ③ · 日语语序秘密与象形汉字启蒙",
+      "subtitle": "纯假名玩透「动词放最后」→ 16 个超亲切象形基础汉字 → 无痛直通 N5 第一课",
+      "cover": "/art/card-sentence-lab-800.webp",
+      "lessons": [
+        "pre-10",
+        "pre-11",
+        "pre-12"
+      ]
+    },
+    {
+      "id": "n5",
+      "level": "n5",
+      "title": "N5 入门会话",
+      "subtitle": "打招呼、点餐、坐电车、聊天气",
+      "cover": "/art/card-n5-vocab-800.webp",
+      "lessons": [
+        "n5-01",
+        "n5-02",
+        "n5-03",
+        "n5-04",
+        "n5-05",
+        "n5-06",
+        "n5-07",
+        "n5-08",
+        "n5-09",
+        "n5-10",
+        "n5-11",
+        "n5-12"
+      ]
+    },
+    {
+      "id": "n5-core",
+      "level": "n5",
+      "title": "N5 核心拓展专项",
+      "subtitle": "数字价格、时间星期、指示代词、存在句、方位与量词全打通",
+      "cover": "/art/card-sentence-lab-800.webp",
+      "lessons": [
+        "n5-13",
+        "n5-14",
+        "n5-15",
+        "n5-16",
+        "n5-17",
+        "n5-18"
+      ]
+    },
+    {
+      "id": "n5-grammar",
+      "level": "n5",
+      "title": "N5 核心语法桥梁",
+      "subtitle": "否定与过去否定、い/な形容词全变形、は/が/に/で助词对比、动词て形与简体直通 N4",
+      "cover": "/art/galgame/bg/bg-classroom-noon.webp",
+      "lessons": [
+        "n5-19",
+        "n5-20",
+        "n5-21",
+        "n5-22",
+        "n5-23",
+        "n5-24"
+      ]
+    },
+    {
+      "id": "n4-drama",
+      "level": "n4",
+      "title": "N4 进阶 · 实用对话",
+      "subtitle": "て形请求、口语缩略「〜ちゃう / 〜なきゃ」、居酒屋与便利店敬语",
+      "cover": "/art/scenes/stage-n4.webp",
+      "lessons": [
+        "n4-01",
+        "n4-02",
+        "n4-03",
+        "n4-04"
+      ]
+    },
+    {
+      "id": "n4-grammar",
+      "level": "n4",
+      "title": "N4 语法骨架全突破",
+      "subtitle": "比较句、可能态、意志形、条件四天王、授受动词、被动、使役与传闻样态全掌握",
+      "cover": "/art/galgame/bg/bg-enoden-night.webp",
+      "lessons": [
+        "n4-05",
+        "n4-06",
+        "n4-07",
+        "n4-08",
+        "n4-09",
+        "n4-10",
+        "n4-11",
+        "n4-12"
+      ]
+    },
+    {
+      "id": "n3-anime",
+      "level": "n3",
+      "title": "N3 实战 · 日剧与动漫名台词",
+      "subtitle": "天台热血独白、职场委婉拒绝、深夜治愈电车、悬疑推理剧场",
+      "cover": "/art/scenes/stage-n3.webp",
+      "lessons": [
+        "n3-01",
+        "n3-02",
+        "n3-03",
+        "n3-04"
+      ]
+    },
+    {
+      "id": "n3-grammar",
+      "level": "n3",
+      "title": "N3 核心语法与长难句通关",
+      "subtitle": "因果反差、时机节点、程度限定、尊敬/谦让敬语、四胞胎助词、口语缩略与长句拆解",
+      "cover": "/art/scenes/station-farewell.webp",
+      "lessons": [
+        "n3-05",
+        "n3-06",
+        "n3-07",
+        "n3-08",
+        "n3-09",
+        "n3-10",
+        "n3-11",
+        "n3-12"
+      ]
+    }
+  ],
+  "comingSoon": {
+    "title": "更多 N3 / N2 影视专题持续更新",
+    "description": "敬语职场进阶、动漫生肉听力挑战与 N2 阅读专题正在制作中。"
+  }
+}

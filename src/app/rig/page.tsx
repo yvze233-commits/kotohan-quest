@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -92,7 +92,16 @@ export default function RigStudioPage() {
   const [customPsd, setCustomPsd] = useState<{ buffer: ArrayBuffer; key: string; name: string } | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const [mobileRigTab, setMobileRigTab] = useState<"expr" | "voice" | "scene">("expr");
+  const [isDesktop, setIsDesktop] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const bgObj = STUDIO_BGS.find((b) => b.id === bgId) ?? STUDIO_BGS[1];
   const charMeta = GAL_CHARACTERS[char];
@@ -181,7 +190,8 @@ export default function RigStudioPage() {
         </div>
       </header>
 
-      {/* 手机端单屏 2.5D 工坊（< md，零上下滚动） */}
+      {/* 手机端单屏 2.5D 工坊（仅 < md 时挂载，避免同时创建双 WebGL 上下文重复解析 PSD） */}
+      {!isDesktop && (
       <div className="relative z-20 flex min-h-0 flex-1 flex-col justify-between gap-2 overflow-hidden p-3 md:hidden">
         <section className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm">
           <span className="pointer-events-none absolute left-2.5 top-2.5 z-20 rounded-full border border-white/20 bg-ink/75 px-2.5 py-0.5 text-[10px] font-black text-sun">
@@ -287,8 +297,10 @@ export default function RigStudioPage() {
           )}
         </div>
       </div>
+      )}
 
-      {/* 主体：桌面端 md+ 原样保留 */}
+      {/* 主体：桌面端 md+ 原样保留（仅 md+ 时挂载单个 WebGL 画布，切换角色提速 2× 且不丢表情点击） */}
+      {isDesktop && (
       <main className="relative z-20 mx-auto hidden w-full max-w-[1560px] flex-1 gap-4 p-4 md:grid md:min-h-0 md:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px]">
         {/* 左：60fps WebGL 2.5D 实时舞台 */}
         <section className="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-[26px] border border-white/20 bg-black/25 backdrop-blur-sm">
@@ -452,6 +464,7 @@ export default function RigStudioPage() {
           </div>
         </aside>
       </main>
+      )}
     </div>
   );
 }

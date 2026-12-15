@@ -83,6 +83,10 @@ export function ThemeSwitcher({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setOpen(false);
+  }, [theme]);
+
+  useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {

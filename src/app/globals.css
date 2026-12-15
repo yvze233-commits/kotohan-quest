@@ -1121,12 +1121,28 @@ body {
 [data-ui-theme="paper"] main .text-white\/70,
 [data-ui-theme="paper"] main .text-white\/68,
 [data-ui-theme="paper"] main .text-white\/65,
+[data-ui-theme="paper"] main .text-white\/62,
 [data-ui-theme="paper"] main .text-white\/60,
+[data-ui-theme="paper"] main .text-white\/58,
 [data-ui-theme="paper"] main .text-white\/55,
 [data-ui-theme="paper"] main .text-white\/50,
 [data-ui-theme="paper"] main .text-white\/45,
-[data-ui-theme="paper"] main .text-white\/40 {
+[data-ui-theme="paper"] main .text-white\/40,
+[data-ui-theme="paper"] main .text-white\/35,
+[data-ui-theme="paper"] main .text-white\/30 {
   color: #475569 !important;
+}
+
+[data-ui-theme="paper"] .btn-ghost {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 0 #cbd5e1 !important;
+}
+
+[data-ui-theme="paper"] .btn-ghost:not(:disabled):hover {
+  background: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
 }
 
 [data-ui-theme="paper"] main .text-\[\#ffe135\],

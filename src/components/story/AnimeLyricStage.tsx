@@ -275,6 +275,11 @@ export function AnimeLyricStage({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && activeSheet !== "none") {
+        e.preventDefault();
+        setActiveSheet("none");
+        return;
+      }
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === " ") {
         e.preventDefault();
@@ -289,7 +294,7 @@ export function AnimeLyricStage({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [acts.length, displayIdx, jumpToLine, togglePlay]);
+  }, [activeSheet, acts.length, displayIdx, jumpToLine, togglePlay]);
 
   const handleLocalFile = useCallback(
     (file: File) => {
@@ -1178,7 +1183,17 @@ export function AnimeLyricStage({
 
                 <button
                   type="button"
-                  onClick={() => setShowZhAid((v) => !v)}
+                  onClick={() => {
+                    setShowZhAid((v) => {
+                      const next = !v;
+                      showToast(
+                        next
+                          ? pick("已开启逐拍中文谐音辅助", "Phonetic aid ON")
+                          : pick("已隐藏逐拍中文谐音辅助", "Phonetic aid OFF")
+                      );
+                      return next;
+                    });
+                  }}
                   className={`cursor-pointer border px-2 py-1 text-[11px] font-black transition-colors ${
                     showZhAid
                       ? "border-white/30 bg-white/12 text-white"
@@ -1193,15 +1208,23 @@ export function AnimeLyricStage({
         </footer>
       </div>
 
-      {/* ==================== 4. 右侧主站同系侧滑抽屉（位于 AppShell 顶栏与底栏之间，绝不遮挡主导航） ==================== */}
+      {/* ==================== 4. 右侧主站同系侧滑抽屉（带点击空白遮罩 + Esc 关闭，绝不遮挡主导航） ==================== */}
       {activeSheet !== "none" && (
-        <aside
-          className={`animate-sheet-in fixed bottom-[56px] right-0 top-[46px] z-40 flex w-[min(390px,100vw)] flex-col backdrop-blur-2xl shadow-[-16px_0_48px_rgba(0,0,0,0.6)] md:bottom-0 md:top-[62px] ${
-            isVocal
-              ? "border-l border-[#39c5bb]/55 bg-[#061822]/96"
-              : "border-l-2 border-white/25 bg-[#060d1f]/97"
-          }`}
-        >
+        <>
+          <div
+            aria-hidden
+            onClick={() => setActiveSheet("none")}
+            className="fixed inset-x-0 bottom-[56px] top-[46px] z-30 bg-black/45 backdrop-blur-[2px] md:bottom-0 md:top-[62px]"
+          />
+          <aside
+            role="dialog"
+            aria-modal="true"
+            className={`animate-sheet-in fixed bottom-[56px] right-0 top-[46px] z-40 flex w-[min(390px,100vw)] flex-col backdrop-blur-2xl shadow-[-16px_0_48px_rgba(0,0,0,0.6)] md:bottom-0 md:top-[62px] ${
+              isVocal
+                ? "border-l border-[#39c5bb]/55 bg-[#061822]/96"
+                : "border-l-2 border-white/25 bg-[#060d1f]/97"
+            }`}
+          >
           <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
             <div className="flex items-center gap-2">
               <span className={`font-mono text-[10px] font-black ${isVocal ? "text-[#39c5bb]" : "text-[#ffe135]"}`}>
@@ -1414,6 +1437,7 @@ export function AnimeLyricStage({
             </div>
           )}
         </aside>
+        </>
       )}
     </div>
   );

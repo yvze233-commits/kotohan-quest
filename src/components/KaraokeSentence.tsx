@@ -45,7 +45,33 @@ function segmentFallback(text: string, durationMs: number): TimingToken[] {
   });
 }
 
-function getPalette(role: SpeechRole, isVocal: boolean) {
+function getPalette(role: SpeechRole, isVocal: boolean, isLight: boolean) {
+  if (isLight) {
+    if (role === "phoebe") {
+      return {
+        text: "#6d28d9",
+        appleColor: "#7c3aed",
+        glow: "rgba(124, 58, 237, 0.25)",
+        haloBg: "rgba(124, 58, 237, 0.12)",
+        haloBorder: "rgba(124, 58, 237, 0.4)",
+        capsuleBg: "#7c3aed",
+        capsuleText: "#ffffff",
+        capsuleBar: "rgba(255, 255, 255, 0.45)",
+        bar: "#7c3aed",
+      };
+    }
+    return {
+      text: "#1d4ed8",
+      appleColor: "#0369a1",
+      glow: "rgba(37, 99, 235, 0.25)",
+      haloBg: "rgba(37, 99, 235, 0.12)",
+      haloBorder: "rgba(37, 99, 235, 0.38)",
+      capsuleBg: "#2563eb",
+      capsuleText: "#ffffff",
+      capsuleBar: "rgba(255, 255, 255, 0.45)",
+      bar: "#2563eb",
+    };
+  }
   if (role === "shio") {
     return {
       text: "#7ef9ff",
@@ -143,7 +169,9 @@ export default function KaraokeSentence({
   demoProgress,
 }: KaraokeSentenceProps) {
   const storeStyle = useProgress((s) => s.karaokeStyle) ?? "halo";
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "p5";
+  const isVocal = lobbyUiTheme === "vocal";
+  const isLight = tone === "light" || lobbyUiTheme === "paper";
   const styleMode: KaraokeStyle = styleOverride ?? storeStyle;
   const wrapRef = useRef<HTMLSpanElement | null>(null);
 
@@ -199,7 +227,7 @@ export default function KaraokeSentence({
   }
 
   const effectiveTimeMs = isDemo ? demoProgress * 3000 : playback.currentTimeMs;
-  const palette = getPalette(playback.active ? playback.role : role ?? "narrator", isVocal);
+  const palette = getPalette(playback.active ? playback.role : role ?? "narrator", isVocal, isLight);
 
   // 找到当前激活的词索引（平滑吸收 <180ms 词间微小辅音空隙，消除闪烁）
   let activeIdx = -1;
@@ -275,12 +303,12 @@ export default function KaraokeSentence({
                 isActive
                   ? {
                       padding: "0 4px",
-                      margin: "0 -1px",
+                      margin: "0 1px",
                       backgroundColor: palette.capsuleBg,
                       color: palette.capsuleText,
                       fontWeight: 900,
-                      transform: "translateY(-2px) scale(1.07)",
-                      boxShadow: `0 4px 16px ${palette.glow}`,
+                      transform: "translateY(-1px) scale(1.03)",
+                      boxShadow: `0 4px 14px ${palette.glow}`,
                       zIndex: 2,
                     }
                   : {
@@ -312,8 +340,8 @@ export default function KaraokeSentence({
         /* ==================== 风格 2：纯净柔光歌词 (Apple Music 风) ==================== */
         if (styleMode === "apple") {
           const sweepStop = Math.min(100, pct + 14);
-          const appleActive = tone === "light" ? "#2563eb" : palette.appleColor;
-          const appleTrail = tone === "light" ? "rgba(15,27,61,0.38)" : "rgba(255,255,255,0.42)";
+          const appleActive = isLight ? "#1d4ed8" : palette.appleColor;
+          const appleTrail = isLight ? "rgba(15,27,61,0.38)" : "rgba(255,255,255,0.42)";
           return (
             <span
               key={i}

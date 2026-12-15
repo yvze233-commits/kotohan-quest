@@ -969,18 +969,19 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
         );
       })()}
 
-      {/* 场景互动探索热点层（置于发现卡片之下，绝不遮挡详情文字） */}
+      {/* 场景互动探索热点层（提高层级并避开右下角伴学手账，1280×800 零遮挡） */}
       {!hideUi && node?.type === "explore" && (
-        <div className="pointer-events-none absolute inset-0 z-10">
+        <div className="pointer-events-none absolute inset-0 z-[35]">
           {node.hotspots.map((hs) => {
             const found = discoveredIds.includes(hs.id);
             const active = activeHotspot?.id === hs.id;
+            const safeTop = hs.x > 66 && hs.y > 50 ? Math.min(hs.y, 46) : hs.y;
             return (
               <button
                 key={hs.id}
                 type="button"
                 onClick={() => handleClickHotspot(hs)}
-                style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
+                style={{ left: `${hs.x}%`, top: `${safeTop}%` }}
                 className={`pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform hover:scale-110 ${
                   active ? "z-30 scale-110" : "z-20"
                 }`}
@@ -1516,9 +1517,10 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
                 blindHidden={
                   blindMode &&
                   !blindLinePeek &&
-                  node.type === "line" &&
-                  (node.speaker === "shio" || node.speaker === "phoebe") &&
-                  Boolean(node.jp)
+                  ((node.type === "line" &&
+                    (node.speaker === "shio" || node.speaker === "phoebe") &&
+                    Boolean(node.jp)) ||
+                    (node.type === "choice" && Boolean(choiceReaction?.reaction?.jp)))
                 }
                 onLineClick={handleLineClick}
                 onAdvance={advance}
@@ -1552,6 +1554,21 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* 纯享赏图模式：右下角半透明恢复提示胶囊（点击或按 Esc 立刻恢复 UI） */}
+      {hideUi && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setHideUi(false);
+          }}
+          className="fixed bottom-5 right-5 z-50 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-[#060d1f]/75 px-3.5 py-1.5 text-xs font-bold text-white/90 shadow-lg backdrop-blur-md transition hover:border-white hover:bg-[#060d1f]"
+        >
+          <Eye className="h-3.5 w-3.5 text-sun" />
+          <span>恢复界面（或按 Esc）</span>
+        </button>
       )}
 
       {/* 右侧词库 / 语体点击后在正中央弹出的详细学习卡片 */}

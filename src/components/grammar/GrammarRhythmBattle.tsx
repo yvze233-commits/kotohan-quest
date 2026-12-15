@@ -7,7 +7,7 @@ import {
   CONJUGATION_ENTRIES,
   PARTICLE_ATLAS,
 } from "@/data/grammarLabData";
-import { sfxComplete, sfxCorrect, sfxWrong, speakJapanese } from "@/lib/audio";
+import { sfxComplete, sfxCorrect, sfxWrong, speakJapanese, stopJapanese } from "@/lib/audio";
 import { useI18n } from "@/lib/i18n";
 import KaraokeSentence from "@/components/KaraokeSentence";
 
@@ -129,6 +129,13 @@ export function GrammarRhythmBattle({
   const cur = deck[idx];
   const isFever = combo >= 3;
 
+  // 卸载/切页签时立刻停止当前语音，防止切 tab 后继续播音或中断报错
+  useEffect(() => {
+    return () => {
+      stopJapanese();
+    };
+  }, []);
+
   // 每题主动发声
   useEffect(() => {
     if (!cur || done) return;
@@ -216,6 +223,7 @@ export function GrammarRhythmBattle({
   useEffect(() => {
     if (done || !cur) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (picked === null && !timedOut) {
         const k = ["1", "2", "3"].indexOf(e.key);
         if (k >= 0 && k < cur.options.length) {
@@ -321,7 +329,16 @@ export function GrammarRhythmBattle({
         <div className="flex items-center gap-2 text-xs font-black sm:gap-3">
           <button
             type="button"
-            onClick={() => setTimedMode((v) => !v)}
+            onClick={(e) => {
+              e.currentTarget.blur();
+              setTimedMode((v) => {
+                const next = !v;
+                if (!next && picked === null && timedOut) {
+                  setTimedOut(false);
+                }
+                return next;
+              });
+            }}
             className={`inline-flex cursor-pointer items-center gap-1 border px-2 py-0.5 text-[10px] font-black sm:px-2.5 sm:py-1 sm:text-[11px] ${
               timedMode
                 ? "border-[#00d4ff] bg-[#00d4ff]/20 text-[#7dd3fc]"

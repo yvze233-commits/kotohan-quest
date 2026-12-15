@@ -1269,17 +1269,17 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5 pt-0.5">
-                <div className="flex items-center gap-2">
-                  <div className="vocal-chamfer-sm inline-flex items-center gap-2 border border-[#39c5bb]/70 bg-[#061822]/92 py-0.5 pl-1.5 pr-3">
-                    <span className="overflow-hidden rounded-sm border border-[#39c5bb] bg-white">
+              <div className="flex flex-col gap-1 pt-0.5">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="vocal-chamfer-sm inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-[#39c5bb]/70 bg-[#061822]/92 py-0.5 pl-1.5 pr-2.5">
+                    <span className="shrink-0 overflow-hidden rounded-sm border border-[#39c5bb] bg-white">
                       <img src="/art/chibi-welcome.webp" alt="鯨語" className="h-6 w-6 scale-125 object-cover object-top" />
                     </span>
-                    <div className="flex items-baseline gap-1.5">
+                    <div className="flex items-baseline gap-1 whitespace-nowrap">
                       <span className="jp text-sm font-black tracking-wide text-white" lang="ja">
                         鯨語
                       </span>
-                      <span className="font-mono text-[10px] font-bold tracking-[0.22em] text-[#39c5bb]">
+                      <span className="hidden font-mono text-[10px] font-bold tracking-[0.18em] text-[#39c5bb] xl:inline">
                         SYNTH 39
                       </span>
                     </div>
@@ -1291,8 +1291,8 @@ export default function HomePage() {
                       e.stopPropagation();
                       randomizeSceneOutfits();
                     }}
-                    title="双人随机换装 + 触发全息演出"
-                    className="vocal-chamfer-sm hidden cursor-pointer items-center gap-1.5 border border-[#39c5bb] bg-[#39c5bb]/20 px-2.5 py-1 text-[10px] font-black text-[#7ef9ff] transition-all hover:bg-[#39c5bb] hover:text-[#05141c] sm:inline-flex"
+                    title={pick("双人随机换装 + 触发全息演出", "Randomize both outfits")}
+                    className="vocal-chamfer-sm hidden shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap border border-[#39c5bb] bg-[#39c5bb]/20 px-2 py-1 text-[10px] font-black text-[#7ef9ff] transition-all hover:bg-[#39c5bb] hover:text-[#05141c] sm:inline-flex"
                   >
                     <span>{pick("🎲 随机换装", "🎲 Random")}</span>
                     <span className="bg-[#061822]/85 px-1 font-mono text-[9px] text-[#ff85c0]">
@@ -1327,17 +1327,17 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5 pt-0.5">
-                <div className="flex items-center gap-2">
-                  <div className="p5-shadow-sm inline-flex -skew-x-12 items-center gap-2 border-2 border-white bg-[#060d1f] py-0.5 pl-1.5 pr-3">
-                    <span className="skew-x-12 overflow-hidden border border-[#ffe135] bg-white">
+              <div className="flex flex-col gap-1 pt-0.5">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="p5-shadow-sm inline-flex shrink-0 -skew-x-12 items-center gap-1.5 whitespace-nowrap border-2 border-white bg-[#060d1f] py-0.5 pl-1.5 pr-2.5">
+                    <span className="shrink-0 skew-x-12 overflow-hidden border border-[#ffe135] bg-white">
                       <img src="/art/chibi-welcome.webp" alt="鯨語" className="h-6 w-6 scale-125 object-cover object-top" />
                     </span>
-                    <div className="skew-x-12 flex items-baseline gap-1.5">
+                    <div className="skew-x-12 flex items-baseline gap-1 whitespace-nowrap">
                       <span className="jp text-sm font-black tracking-wide text-white" lang="ja">
                         鯨語
                       </span>
-                      <span className="font-mono text-[10px] font-black italic tracking-[0.2em] text-[#00d4ff]">
+                      <span className="hidden font-mono text-[10px] font-black italic tracking-[0.16em] text-[#00d4ff] xl:inline">
                         KUJIRA
                       </span>
                     </div>
@@ -1349,11 +1349,11 @@ export default function HomePage() {
                       e.stopPropagation();
                       randomizeSceneOutfits();
                     }}
-                    title="同时为汐与菲比随机换装并触发双人动作 GIF + 3.0 原声"
-                    className="p5-shadow-sm hidden -skew-x-12 cursor-pointer items-center gap-1.5 border-2 border-[#050a18] bg-[#ffe135] px-2.5 py-1 text-[10px] font-black text-[#050a18] transition-all hover:-translate-y-0.5 hover:bg-white sm:inline-flex"
+                    title={pick("同时为汐与菲比随机换装并触发双人动作 GIF + 3.0 原声", "Randomize both outfits with animation & audio")}
+                    className="p5-shadow-sm hidden shrink-0 -skew-x-12 cursor-pointer items-center gap-1 whitespace-nowrap border-2 border-[#050a18] bg-[#ffe135] px-2 py-1 text-[10px] font-black text-[#050a18] transition-all hover:-translate-y-0.5 hover:bg-white sm:inline-flex"
                   >
                     <span className="inline-flex skew-x-12 items-center gap-1">
-                      <span>{pick("🎲 随机换装", "🎲 Random")}</span>
+                      <span>{pick("🎲 换装", "🎲 Outfit")}</span>
                       <span className="bg-[#050a18] px-1 font-mono text-[9px] text-[#ffe135]">
                         {Math.min(TOTAL_WARDROBE_COUNT, triedCount)}/{TOTAL_WARDROBE_COUNT}
                       </span>
@@ -1373,7 +1373,7 @@ export default function HomePage() {
           )}
 
           {/* 中上：4 场景切换器 */}
-          <div className="p5-hud-top flex items-center gap-1 pt-0.5">
+          <div className="p5-hud-top flex shrink-0 items-center gap-1 pt-0.5">
             {LOBBY_THEMES.map((t) => {
               const active = t.id === theme.id;
               if (isVocal) {
@@ -1382,13 +1382,13 @@ export default function HomePage() {
                     key={t.id}
                     type="button"
                     onClick={() => handleSwitchTheme(t)}
-                    className={`vocal-chamfer-sm relative cursor-pointer border px-2.5 py-1.5 transition-all duration-150 ${
+                    className={`vocal-chamfer-sm relative shrink-0 cursor-pointer whitespace-nowrap border px-2 py-1.5 transition-all duration-150 xl:px-2.5 ${
                       active
                         ? "vocal-glow-teal -translate-y-0.5 border-[#7ef9ff] bg-[#39c5bb] text-[#05141c]"
                         : "border-[#39c5bb]/45 bg-[#061822]/90 text-white/85 hover:-translate-y-0.5 hover:border-[#7ef9ff] hover:text-[#7ef9ff]"
                     }`}
                   >
-                    <span className="inline-flex items-baseline gap-1.5">
+                    <span className="inline-flex items-baseline gap-1 whitespace-nowrap">
                       <span className={`font-mono text-[9px] font-black ${active ? "text-[#05141c]/75" : "text-[#ff3b9a]"}`}>
                         {t.no}
                       </span>
@@ -1404,13 +1404,13 @@ export default function HomePage() {
                   key={t.id}
                   type="button"
                   onClick={() => handleSwitchTheme(t)}
-                  className={`group relative -skew-x-[14deg] cursor-pointer border-2 px-2.5 py-1.5 transition-all duration-150 ${
+                  className={`group relative shrink-0 -skew-x-[14deg] cursor-pointer whitespace-nowrap border-2 px-2 py-1.5 transition-all duration-150 xl:px-2.5 ${
                     active
                       ? "-translate-y-0.5 border-[#050a18] bg-[#ffe135] text-[#050a18] shadow-[4px_4px_0_#050a18]"
                       : "border-white/55 bg-[#060d1f]/92 text-white/85 shadow-[3px_3px_0_#050a18] hover:-translate-y-0.5 hover:border-white hover:bg-[#13224a] hover:text-white"
                   }`}
                 >
-                  <span className="inline-flex skew-x-[14deg] items-baseline gap-1.5">
+                  <span className="inline-flex skew-x-[14deg] items-baseline gap-1 whitespace-nowrap">
                     <span className={`font-mono text-[9px] font-black ${active ? "text-[#ff2e5b]" : "text-[#00d4ff]"}`}>
                       {t.no}
                     </span>
@@ -1422,7 +1422,7 @@ export default function HomePage() {
           </div>
 
           {/* 右上：4 套主题切换（含一键极简防社死）+ 战术工具栏 */}
-          <div className="p5-hud-top flex flex-wrap items-center gap-1.5 pt-0.5">
+          <div className="p5-hud-top flex shrink-0 flex-nowrap items-center gap-1 pt-0.5 xl:gap-1.5">
             {/* 一键直达极简卡片模式（社恐/办公速切） */}
             <button
               type="button"
@@ -1430,16 +1430,16 @@ export default function HomePage() {
               title={pick("一键切换素雅极简卡片模式（无立绘、办公/地铁隐身）", "Switch to Minimal Stealth Card Mode")}
               className={
                 isVocal
-                  ? "vocal-chamfer-sm inline-flex h-8 cursor-pointer items-center gap-1 border border-white/60 bg-white/95 px-2.5 text-[11px] font-black text-[#05141c] transition-all hover:-translate-y-0.5 hover:bg-[#7ef9ff]"
-                  : "-skew-x-12 inline-flex h-8 cursor-pointer items-center border-2 border-[#050a18] bg-white px-2.5 text-[11px] font-black text-[#050a18] shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#ffe135]"
+                  ? "vocal-chamfer-sm inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap border border-white/60 bg-white/95 px-2 text-[11px] font-black text-[#05141c] transition-all hover:-translate-y-0.5 hover:bg-[#7ef9ff]"
+                  : "-skew-x-12 inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap border-2 border-[#050a18] bg-white px-2 text-[11px] font-black text-[#050a18] shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#ffe135]"
               }
             >
               <span className={isVocal ? "inline-flex items-center gap-1" : "inline-flex skew-x-12 items-center gap-1"}>
-                <span>{pick("极简模式", "Minimal")}</span>
+                <span>{pick("极简", "Minimal")}</span>
               </span>
             </button>
 
-            <ThemeSwitcher />
+            <ThemeSwitcher compact />
 
             {/* 全球一键中/英语言切换 */}
             <button
@@ -1448,8 +1448,8 @@ export default function HomePage() {
               title={pick("Switch UI to English", "切换为中文界面")}
               className={
                 isVocal
-                  ? "vocal-chamfer-sm inline-flex h-8 cursor-pointer items-center gap-1 border border-[#ff3b9a]/75 bg-[#061822]/90 px-2 font-mono text-[10px] font-black text-white transition-all hover:-translate-y-0.5 hover:bg-[#ff3b9a]"
-                  : "-skew-x-12 inline-flex h-8 cursor-pointer items-center border-2 border-white bg-[#060d1f] px-2 font-mono text-[10px] font-black text-[#00d4ff] shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#00d4ff] hover:text-[#050a18]"
+                  ? "vocal-chamfer-sm inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap border border-[#ff3b9a]/75 bg-[#061822]/90 px-2 font-mono text-[10px] font-black text-white transition-all hover:-translate-y-0.5 hover:bg-[#ff3b9a]"
+                  : "-skew-x-12 inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap border-2 border-white bg-[#060d1f] px-2 font-mono text-[10px] font-black text-[#00d4ff] shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#00d4ff] hover:text-[#050a18]"
               }
             >
               <span className={isVocal ? "inline-flex items-center gap-1" : "inline-flex skew-x-12 items-center gap-1"}>
@@ -1462,15 +1462,15 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setLive25D((v) => !v)}
-                title="切换 2.5D WebGL 活体立绘 / 静态换装立绘"
+                title={pick("切换 2.5D WebGL 活体立绘 / 静态换装立绘", "Toggle 2.5D WebGL Live Rig / Static Outfits")}
                 className={
                   isVocal
-                    ? `vocal-chamfer-sm cursor-pointer border px-2.5 py-1.5 text-[11px] font-black transition-all hover:-translate-y-0.5 ${
+                    ? `vocal-chamfer-sm shrink-0 cursor-pointer whitespace-nowrap border px-2 py-1.5 text-[11px] font-black transition-all hover:-translate-y-0.5 ${
                         live25D
                           ? "border-[#7ef9ff] bg-[#39c5bb] text-[#05141c] shadow-[0_0_14px_rgba(57,197,187,0.5)]"
                           : "border-[#39c5bb]/50 bg-[#061822] text-[#7ef9ff]"
                       }`
-                    : `-skew-x-12 cursor-pointer border-2 px-2.5 py-1.5 text-[11px] font-black shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 ${
+                    : `-skew-x-12 shrink-0 cursor-pointer whitespace-nowrap border-2 px-2 py-1.5 text-[11px] font-black shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 ${
                         live25D
                           ? "border-[#050a18] bg-[#ffe135] text-[#050a18]"
                           : "border-white/60 bg-[#060d1f] text-white hover:border-white"
@@ -1479,18 +1479,19 @@ export default function HomePage() {
               >
                 <span className={isVocal ? "inline-flex items-center gap-1" : "inline-flex skew-x-12 items-center gap-1"}>
                   <Sparkles className="h-3.5 w-3.5" />
-                  <span>{live25D ? "2.5D LIVE" : pick("立绘换装", "Outfits")}</span>
+                  <span>{live25D ? "2.5D" : pick("换装", "Outfits")}</span>
                 </span>
               </button>
             )}
 
             <Link
               href="/rig"
-              title="打开 2.5D 动作工坊"
+              title={pick("打开 2.5D 动作工坊", "Open 2.5D Motion Studio")}
+              aria-label={pick("打开 2.5D 动作工坊", "Open 2.5D Motion Studio")}
               className={
                 isVocal
-                  ? "vocal-chamfer-sm border border-[#ff3b9a]/75 bg-[#061822]/90 px-2.5 py-1.5 text-[11px] font-black text-white transition-all hover:-translate-y-0.5 hover:bg-[#ff3b9a]"
-                  : "-skew-x-12 border-2 border-[#00d4ff] bg-[#060d1f] px-2.5 py-1.5 text-[11px] font-black text-white shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#00d4ff] hover:text-[#050a18]"
+                  ? "vocal-chamfer-sm shrink-0 whitespace-nowrap border border-[#ff3b9a]/75 bg-[#061822]/90 px-2 py-1.5 text-[11px] font-black text-white transition-all hover:-translate-y-0.5 hover:bg-[#ff3b9a]"
+                  : "-skew-x-12 shrink-0 whitespace-nowrap border-2 border-[#00d4ff] bg-[#060d1f] px-2 py-1.5 text-[11px] font-black text-white shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#00d4ff] hover:text-[#050a18]"
               }
             >
               <span className={isVocal ? "inline-flex items-center gap-1" : "inline-flex skew-x-12 items-center gap-1"}>
@@ -1502,15 +1503,16 @@ export default function HomePage() {
             <button
               type="button"
               onClick={toggleSlow}
-              title="切换 0.72× 慢速语音"
+              title={pick("切换 0.72× 慢速语音", "Toggle 0.72× Slow Audio")}
+              aria-label={pick("切换 0.72× 慢速语音", "Toggle 0.72× Slow Audio")}
               className={
                 isVocal
-                  ? `vocal-chamfer-sm grid h-8 w-8 cursor-pointer place-items-center border transition-all hover:-translate-y-0.5 ${
+                  ? `vocal-chamfer-sm grid h-8 w-8 shrink-0 cursor-pointer place-items-center border transition-all hover:-translate-y-0.5 ${
                       slow
                         ? "border-[#ff3b9a] bg-[#ff3b9a] text-white"
                         : "border-[#39c5bb]/50 bg-[#061822]/90 text-[#7ef9ff] hover:border-[#7ef9ff]"
                     }`
-                  : `grid h-8 w-8 -skew-x-12 cursor-pointer place-items-center border-2 shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 ${
+                  : `grid h-8 w-8 shrink-0 -skew-x-12 cursor-pointer place-items-center border-2 shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 ${
                       slow
                         ? "border-[#050a18] bg-[#ffe135] text-[#050a18]"
                         : "border-white/55 bg-[#060d1f] text-white hover:border-white"
@@ -1526,11 +1528,12 @@ export default function HomePage() {
                 e.stopPropagation();
                 setHideUi(true);
               }}
-              title="纯享赏图模式"
+              title={pick("纯享赏图模式", "Hide UI (Clean View)")}
+              aria-label={pick("纯享赏图模式", "Hide UI (Clean View)")}
               className={
                 isVocal
-                  ? "vocal-chamfer-sm grid h-8 w-8 cursor-pointer place-items-center border border-[#39c5bb]/50 bg-[#061822]/90 text-[#7ef9ff] transition-all hover:-translate-y-0.5 hover:bg-[#39c5bb] hover:text-[#05141c]"
-                  : "grid h-8 w-8 -skew-x-12 cursor-pointer place-items-center border-2 border-white/55 bg-[#060d1f] text-white shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#050a18]"
+                  ? "vocal-chamfer-sm grid h-8 w-8 shrink-0 cursor-pointer place-items-center border border-[#39c5bb]/50 bg-[#061822]/90 text-[#7ef9ff] transition-all hover:-translate-y-0.5 hover:bg-[#39c5bb] hover:text-[#05141c]"
+                  : "grid h-8 w-8 shrink-0 -skew-x-12 cursor-pointer place-items-center border-2 border-white/55 bg-[#060d1f] text-white shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#050a18]"
               }
             >
               <EyeOff className={isVocal ? "h-3.5 w-3.5" : "h-3.5 w-3.5 skew-x-12"} />
@@ -1538,16 +1541,16 @@ export default function HomePage() {
 
             <Link
               href="/me"
-              title="我的学习档案"
+              title={pick("我的学习档案", "My Learning Profile")}
               className={
                 isVocal
-                  ? "vocal-chamfer-sm border border-white/85 bg-white px-2.5 py-1.5 text-[11px] font-black text-[#05141c] transition-all hover:-translate-y-0.5 hover:border-[#39c5bb] hover:bg-[#39c5bb]"
-                  : "-skew-x-12 border-2 border-white bg-white px-2.5 py-1.5 text-[11px] font-black text-[#050a18] shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#ffe135]"
+                  ? "vocal-chamfer-sm shrink-0 whitespace-nowrap border border-white/85 bg-white px-2 py-1.5 text-[11px] font-black text-[#05141c] transition-all hover:-translate-y-0.5 hover:border-[#39c5bb] hover:bg-[#39c5bb]"
+                  : "-skew-x-12 shrink-0 whitespace-nowrap border-2 border-white bg-white px-2 py-1.5 text-[11px] font-black text-[#050a18] shadow-[3px_3px_0_#050a18] transition-all hover:-translate-y-0.5 hover:bg-[#ffe135]"
               }
             >
               <span className={isVocal ? "inline-flex items-center gap-1" : "inline-flex skew-x-12 items-center gap-1"}>
                 <UserRound className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{pick("档案", "Me")}</span>
+                <span className="hidden xl:inline">{pick("档案", "Me")}</span>
               </span>
             </Link>
           </div>
@@ -1713,8 +1716,8 @@ export default function HomePage() {
 
                 return (
                   <div key={char} className="group relative flex flex-col items-center">
-                    {/* 互动飘字特效 */}
-                    {charBursts.map((b) => (
+                    {/* 互动飘字特效（单角色最多保留最新 1 条，避免连点堆叠撞到对白框） */}
+                    {charBursts.slice(-1).map((b) => (
                       <div
                         key={b.id}
                         className={
@@ -1818,7 +1821,7 @@ export default function HomePage() {
                                   : "bg-white/15 text-[#00d4ff]"
                               }`}
                             >
-                              {curOutfitIdx + 1}/{wardrobe.length}
+                              {use25D ? "2.5D" : `${curOutfitIdx + 1}/${wardrobe.length}`}
                             </span>
                           </span>
                         </button>

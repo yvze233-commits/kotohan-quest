@@ -254,7 +254,7 @@ export function P5CommandMenu({
       />
 
       {/* 顶部小标：COMMAND // 选择行动 */}
-      <div className="p5-cmd-entrance relative z-10 mb-2 flex items-center justify-between pl-5 pr-1 pt-1">
+      <div className="p5-cmd-entrance relative z-10 mb-1 flex items-center justify-between pl-5 pr-1 pt-0.5 xl:mb-2">
         <div className="inline-flex items-center gap-2">
           <span className="inline-block h-3 w-3 rotate-45 bg-[#ffe135] shadow-[2px_2px_0_#ff2e5b]" />
           <span className="font-mono text-[11px] font-black italic tracking-[0.26em] text-white/90">
@@ -266,8 +266,8 @@ export function P5CommandMenu({
         </span>
       </div>
 
-      {/* 核心 8 大 Persona 5 斜切主指令列表（紧凑自适应 1440×900 & 2560×1440 零溢出） */}
-      <nav aria-label="游戏大厅主指令" className="relative z-10 flex flex-1 flex-col justify-center gap-1 pl-2 pr-1 2xl:gap-2.5">
+      {/* 核心 8 大 Persona 5 斜切主指令列表（紧凑自适应 1280×800 / 1440×900 / 2560×1440 零溢出） */}
+      <nav aria-label="游戏大厅主指令" className="relative z-10 flex min-h-0 flex-1 flex-col justify-center gap-0.5 pl-2 pr-1 xl:gap-1 2xl:gap-2.5">
         {commands.map((cmd, idx) => {
           const isHover = hoveredCmd === cmd.id;
           const isLive = cmd.id === "live-booking";
@@ -328,10 +328,10 @@ export function P5CommandMenu({
               <div
                 className={`p5-cut-card relative overflow-hidden border-2 transition-colors duration-150 ${
                   cmd.hero
-                    ? "border-[#ffe135] bg-[#0b1530] px-4 py-2 2xl:px-6 2xl:py-3.5"
+                    ? "border-[#ffe135] bg-[#0b1530] px-4 py-1.5 xl:py-2 2xl:px-6 2xl:py-3.5"
                     : isLive
-                    ? "live-booking-bg border-[#ffe135] px-4 py-1.5 2xl:px-5 2xl:py-2.5"
-                    : "border-white/85 bg-[#091229]/95 px-4 py-1 2xl:px-5 2xl:py-2.5"
+                    ? "live-booking-bg border-[#ffe135] px-4 py-1 xl:py-1.5 2xl:px-5 2xl:py-2.5"
+                    : "border-white/85 bg-[#091229]/95 px-4 py-0.5 xl:py-1 2xl:px-5 2xl:py-2.5"
                 }`}
               >
                 {/* 直播预约专属：炫彩斜扫镜面流光带 */}
@@ -447,7 +447,7 @@ export function P5CommandMenu({
                       <Link
                         href={cmd.quickLink.href}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex -skew-x-12 items-center gap-1 border border-[#050a18] bg-[#ffe135] px-2.5 py-0.5 text-[10px] font-black text-[#050a18] shadow-[2px_2px_0_#050a18] transition-transform hover:scale-105 hover:bg-white"
+                        className="relative z-20 inline-flex -skew-x-12 items-center gap-1 border border-[#050a18] bg-[#ffe135] px-2.5 py-0.5 text-[10px] font-black text-[#050a18] shadow-[2px_2px_0_#050a18] transition-transform hover:scale-105 hover:bg-white"
                       >
                         <span className="inline-flex skew-x-12 items-center gap-0.5">
                           {cmd.quickLink.label}
@@ -483,16 +483,8 @@ export function P5CommandMenu({
                 </Link>
               ) : (
                 <div
-                  role="button"
-                  tabIndex={0}
                   onClick={cmd.onClick}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      cmd.onClick?.();
-                    }
-                  }}
-                  className="block w-full cursor-pointer text-left focus:outline-none"
+                  className="block w-full cursor-pointer text-left"
                 >
                   {inner}
                 </div>
@@ -503,8 +495,8 @@ export function P5CommandMenu({
       </nav>
 
       {/* 底部：胶片票根风 8 话直达切条（彻底取代 4×2 灰方块网格） */}
-      <div className="p5-cmd-entrance relative z-10 mt-2.5 pl-4 pr-1">
-        <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-black">
+      <div className="p5-cmd-entrance relative z-10 mt-1.5 shrink-0 pl-4 pr-1 xl:mt-2">
+        <div className="mb-1 flex items-center justify-between gap-2 text-[10px] font-black">
           <span className="truncate text-[#ffe135]">
             ▶ EP.0{previewEp.no} · {locEpisodeTitle(previewEp.id, previewEp.title, locale)}
           </span>
@@ -524,7 +516,7 @@ export function P5CommandMenu({
                 onMouseEnter={() => setHoveredEp(ep)}
                 onMouseLeave={() => setHoveredEp(null)}
                 title={`第 ${ep.no} 话 · ${ep.title}（${ep.level}）`}
-                className={`group relative flex h-8 flex-1 -skew-x-12 items-center justify-center border-2 font-mono text-[11px] font-black transition-all duration-150 ${
+                className={`group relative flex h-7 flex-1 -skew-x-12 items-center justify-center border-2 font-mono text-[11px] font-black transition-all duration-150 xl:h-8 ${
                   isFocused
                     ? "-translate-y-1.5 scale-105 border-white bg-[#00d4ff] text-[#050a18] shadow-[3px_3px_0_#050a18]"
                     : isCurrent

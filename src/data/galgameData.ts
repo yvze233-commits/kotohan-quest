@@ -12,5 +12,6 @@ export const GAL_EPISODES: GalEpisode[] = [
 ];
 
 export function getGalEpisode(id: string): GalEpisode | undefined {
-  return GAL_EPISODES.find((e) => e.id === id);
+  const normalized = id.trim().toLowerCase().replace(/^ep-0+(\d+)$/, "ep-$1");
+  return GAL_EPISODES.find((e) => e.id === id || e.id === normalized);
 }

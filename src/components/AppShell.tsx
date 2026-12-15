@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Compass, Flame, Globe, GraduationCap, Grid2x2, Home, Layers, Library, Music2, UserRound, Wand2, X, Zap } from "lucide-react";
 import { useOverview } from "@/lib/useOverview";
+import { stopJapanese } from "@/lib/audio";
 import { useI18n } from "@/lib/i18n";
 import { useHydrated } from "@/store/useProgress";
 import { isMinimalTheme, type LobbyUiTheme, useStory } from "@/store/useStory";
@@ -32,9 +33,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     document.documentElement.dataset.uiTheme = lobbyUiTheme;
   }, [lobbyUiTheme]);
 
-  // 路由切换时自动关闭手机「更多」抽屉
+  // 路由切换时自动关闭手机「更多」抽屉并停止上一页残留语音
   useEffect(() => {
     setMoreOpen(false);
+    stopJapanese();
   }, [pathname]);
 
   // 首次访问时自动识别浏览器语言（非中文浏览器自动切换英文；也支持 ?lang=en / ?lang=zh）

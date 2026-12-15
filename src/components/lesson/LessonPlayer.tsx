@@ -461,7 +461,7 @@ function Player({ lessonId }: { lessonId: string }) {
 
       {/* 内容 */}
       <main
-        className={`mx-auto flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden px-3 pb-24 pt-1 md:overflow-visible md:px-4 md:pb-32 md:pt-2 ${
+        className={`mx-auto flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden px-3 pb-24 pt-1 md:justify-start md:overflow-visible md:px-4 md:pb-28 md:pt-4 ${
           step.t === "kana-row" ||
           step.t === "word-batch" ||
           step.t === "grammar" ||

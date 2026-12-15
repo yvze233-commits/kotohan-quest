@@ -5,6 +5,8 @@
 **从 104 五十音到 JLPT N5 / N4 / N3 全链路沉浸式网页日语学习平台**  
 零注册 · 零广告 · 离线 3.0 真人级日语原声 · 纯本地进度持久化
 
+**简体中文** | [English](./README.en.md)
+
 [![Live Demo](https://img.shields.io/badge/🌐_在线体验-japan.wind7.cn-2563eb?style=for-the-badge)](https://japan.wind7.cn)
 [![English Edition](https://img.shields.io/badge/🌍_English_Edition-/en-0ea5e9?style=for-the-badge)](https://japan.wind7.cn/en)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
@@ -112,6 +114,14 @@
 基于 **SM-2 间隔重复算法（Spaced Repetition）** 的主动回忆系统：
 - 课程与词场中学过的假名、单词、语法自动进入遗忘曲线队列。
 - 采用 **3D 倾斜反光翻面卡片**（键盘 `Space` 翻面、`1–4` 快捷键快速自评「忘了 / 模糊 / 记得 / 秒答」），系统自动计算下次最佳复习时间（10 分钟 / 6 小时 / 1 天 / 4 天+）。
+
+---
+
+### 8. 纯英文学习版与国际 SEO 落地页（`/en`）
+
+<img src="./docs/screenshots/08-english-edition.png" alt="KUJIRA English Edition 英文版页面" width="100%" />
+
+面向全球英语学习者提供完整的纯英文界面与独立路由（`/en`、`/en/library`、`/en/vocab`、`/en/grammar`、`/en/exam`、`/en/story`），配套罗马音、英文记忆口诀、双向 `hreflang` 与一键中英切换，详情可阅读 **[English README](./README.en.md)**。
 
 ---
 

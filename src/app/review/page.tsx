@@ -297,7 +297,7 @@ function Review() {
               : "p5-shadow-lg border-2 border-white bg-[#060d1f]/95"
           }`}
         >
-          <div className="relative min-h-[200px] overflow-hidden bg-ink">
+          <div className="keep-dark relative min-h-[200px] overflow-hidden bg-ink">
             <img src="/art/card-srs-review-800.webp" alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/95 via-[#060d1f]/45 to-transparent" />
             <div className="absolute inset-x-5 bottom-5 text-white">
@@ -441,32 +441,57 @@ function Review() {
 
   if (queue.length === 0) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center px-4 py-14 text-center">
-        <div className="flex items-center justify-center gap-3">
-          <img src="/art/reactions/shio-cheer.gif" alt="汐欢呼" className="h-32 w-32 object-contain drop-shadow-xl" />
-          <img src="/art/reactions/phoebe-star.gif" alt="菲比举星" className="h-32 w-32 object-contain drop-shadow-xl" />
-        </div>
-        <p className="jp mt-4 text-sm font-black text-sun" lang="ja">
-          おつかれさま！
-        </p>
-        <h1 className="mt-1 text-2xl font-black text-white">本轮复习完成！</h1>
-        <p className="mt-1.5 text-sm text-white/68">复习了 {done} 张卡片，遗忘曲线已为你重新排程。</p>
-        <div className="mt-6 flex w-full flex-col gap-3">
-          {ov.dueCount > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                setDone(0);
-                setQueue(ov.due.slice(0, SESSION_SIZE).map((r) => r.id));
-              }}
-              className="btn btn-primary h-12"
+      <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-12 text-center">
+        <div
+          className={`w-full p-7 ${
+            isVocal
+              ? "vocal-chamfer vocal-glow-teal border border-[#39c5bb] bg-[#061822]/95"
+              : "p5-shadow-lg border-2 border-white bg-[#060d1f]/96"
+          }`}
+        >
+          <div className="flex items-center justify-center gap-3">
+            <img src="/art/reactions/shio-cheer.gif" alt="汐欢呼" className="h-28 w-28 object-contain drop-shadow-xl" />
+            <img src="/art/reactions/phoebe-star.gif" alt="菲比举星" className="h-28 w-28 object-contain drop-shadow-xl" />
+          </div>
+          <div className="mt-4">
+            <span
+              className={
+                isVocal
+                  ? "vocal-chamfer-sm inline-block border border-[#39c5bb] bg-[#39c5bb]/20 px-3 py-0.5 font-mono text-xs font-black text-[#7ef9ff]"
+                  : "p5-shadow-sm inline-block -skew-x-12 border-2 border-[#050a18] bg-[#ffe135] px-3 py-0.5 font-mono text-xs font-black text-[#050a18]"
+              }
             >
-              再来一轮（还有 {ov.dueCount} 张）
-            </button>
-          )}
-          <Link href="/" className="btn btn-ghost h-12">
-            返回海街大厅
-          </Link>
+              <span className={isVocal ? "jp" : "jp inline-block skew-x-12"} lang="ja">
+                CLEAR // おつかれさま！
+              </span>
+            </span>
+          </div>
+          <h1 className="mt-3 text-2xl font-black text-white">
+            {pick("本轮复习完成！", "Review Session Clear!")}
+          </h1>
+          <p className="mt-1.5 text-sm text-white/68">
+            {pick(
+              `复习了 ${done} 张卡片，遗忘曲线已为你重新排程。`,
+              `Reviewed ${done} cards — your spaced-repetition schedule is updated.`
+            )}
+          </p>
+          <div className="mt-6 flex w-full flex-col gap-3">
+            {ov.dueCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setDone(0);
+                  setQueue(ov.due.slice(0, SESSION_SIZE).map((r) => r.id));
+                }}
+                className="btn btn-primary h-12"
+              >
+                {pick(`再来一轮（还有 ${ov.dueCount} 张）`, `Another Round (${ov.dueCount} due)`)}
+              </button>
+            )}
+            <Link href="/" className="btn btn-ghost h-12">
+              {pick("返回海街大厅", "Back to Lobby")}
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -529,7 +554,8 @@ function ReviewCard({
   const review = useProgress((s) => s.review);
   const sound = useProgress((s) => s.soundEnabled);
   const slow = useProgress((s) => s.slowSpeech);
-  const { locale } = useI18n();
+  const { locale, pick } = useI18n();
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
   const [shown, setShown] = useState(false);
 
   const reveal = useCallback(() => {
@@ -560,11 +586,33 @@ function ReviewCard({
     return () => window.removeEventListener("keydown", onKey);
   }, [shown, reveal, grade]);
 
-  const grades: { g: SrsGrade; label: string; cls: string }[] = [
-    { g: 1, label: "忘了", cls: "border-bad/50 bg-bad/15 text-[#fda4af] hover:bg-bad/28" },
-    { g: 2, label: "模糊", cls: "border-sun/55 bg-sun/15 text-sun hover:bg-sun/25" },
-    { g: 3, label: "记得", cls: "border-ok/55 bg-ok/15 text-[#86efac] hover:bg-ok/25" },
-    { g: 4, label: "秒答", cls: "border-[#60a5fa]/60 bg-brand/25 text-[#93c5fd] hover:bg-brand/40" },
+  const grades: { g: SrsGrade; label: string; cls: string; keyCls: string }[] = [
+    {
+      g: 1,
+      label: pick("忘了", "Again"),
+      cls: "border-[#ff2e5b] bg-[#ff2e5b]/16 text-[#fda4af] hover:bg-[#ff2e5b] hover:text-white",
+      keyCls: "bg-[#ff2e5b] text-white",
+    },
+    {
+      g: 2,
+      label: pick("模糊", "Hard"),
+      cls: "border-[#ffe135]/75 bg-[#ffe135]/14 text-[#ffe135] hover:bg-[#ffe135] hover:text-[#050a18]",
+      keyCls: "bg-[#ffe135] text-[#050a18]",
+    },
+    {
+      g: 3,
+      label: pick("记得", "Good"),
+      cls: "border-emerald-400/75 bg-emerald-500/16 text-[#86efac] hover:bg-emerald-400 hover:text-[#050a18]",
+      keyCls: "bg-emerald-400 text-[#050a18]",
+    },
+    {
+      g: 4,
+      label: pick("秒答", "Easy"),
+      cls: isVocal
+        ? "border-[#39c5bb] bg-[#39c5bb]/18 text-[#7ef9ff] hover:bg-[#39c5bb] hover:text-[#05141c]"
+        : "border-[#00d4ff] bg-[#00d4ff]/16 text-[#7dd3fc] hover:bg-[#00d4ff] hover:text-[#050a18]",
+      keyCls: isVocal ? "bg-[#39c5bb] text-[#05141c]" : "bg-[#00d4ff] text-[#050a18]",
+    },
   ];
 
   const isKana = item.kind !== "word";
@@ -574,38 +622,64 @@ function ReviewCard({
   const total = done + remaining;
 
   return (
-    <div className="px-4 py-7 lg:py-10">
+    <div className="px-4 py-6 lg:py-9">
       <div className="mx-auto flex max-w-xl flex-col">
-        {/* 顶部进度 */}
+        {/* 顶部进度 HUD */}
         <div className="flex items-center gap-3 text-sm">
           <button
             type="button"
             onClick={onExit}
-            className="cursor-pointer rounded-full border border-white/18 bg-white/10 px-3 py-1 text-xs font-bold text-white/85 hover:bg-white/20 hover:text-white"
+            className={`cursor-pointer border-2 px-3 py-1 font-mono text-xs font-black transition-all ${
+              isVocal
+                ? "vocal-chamfer-sm border-[#39c5bb]/55 bg-[#061822] text-[#7ef9ff] hover:bg-[#39c5bb] hover:text-[#05141c]"
+                : "border-white/35 bg-[#081228] text-white/90 hover:border-[#ffe135] hover:text-[#ffe135]"
+            }`}
           >
-            ← 结束
+            ← {pick("结束", "EXIT")}
           </button>
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/12 ring-1 ring-white/15">
+          <div className="h-3 flex-1 overflow-hidden border border-white/25 bg-[#081228]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand via-[#60a5fa] to-sun transition-all duration-300"
+              className={`h-full transition-all duration-300 ${
+                isVocal
+                  ? "bg-gradient-to-r from-[#39c5bb] via-[#7ef9ff] to-[#ff3b9a]"
+                  : "bg-gradient-to-r from-[#00d4ff] via-[#ffe135] to-[#ff2e5b]"
+              }`}
               style={{ width: `${(done / Math.max(1, total)) * 100}%` }}
             />
           </div>
-          <span className="text-xs font-bold tabular-nums text-white/75">剩余 {remaining} 张</span>
+          <span
+            className={`shrink-0 px-2.5 py-1 font-mono text-xs font-black tabular-nums ${
+              isVocal
+                ? "vocal-chamfer-sm border border-[#39c5bb]/50 bg-[#061822] text-[#7ef9ff]"
+                : "p5-shadow-sm -skew-x-12 border-2 border-white/60 bg-[#081228] text-[#ffe135]"
+            }`}
+          >
+            <span className={isVocal ? "" : "inline-block skew-x-12"}>
+              {pick(`剩余 ${remaining}`, `${remaining} LEFT`)}
+            </span>
+          </span>
         </div>
 
-        {/* 3D 翻面卡片 + 牌堆厚度层 */}
+        {/* 3D 翻面卡片 + 锐利牌堆厚度层 */}
         <div className="relative mt-6 [perspective:1200px]">
           {remaining > 2 && (
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-6 top-4 bottom-[-10px] rotate-2 rounded-[28px] border border-sun/30 bg-[#13224a]/75 shadow-md"
+              className={`pointer-events-none absolute inset-x-5 top-4 bottom-[-10px] rotate-[1.4deg] border-2 ${
+                isVocal
+                  ? "vocal-chamfer border-[#ff3b9a]/40 bg-[#061822]/80"
+                  : "border-[#ff2e5b]/45 bg-[#081228]/85"
+              }`}
             />
           )}
           {remaining > 1 && (
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-3 top-2 bottom-[-5px] -rotate-2 rounded-[28px] border border-[#60a5fa]/35 bg-[#101e44]/85 shadow-md"
+              className={`pointer-events-none absolute inset-x-2.5 top-2 bottom-[-5px] -rotate-[1.2deg] border-2 ${
+                isVocal
+                  ? "vocal-chamfer border-[#39c5bb]/55 bg-[#061822]/90"
+                  : "border-[#ffe135]/55 bg-[#060d1f]/90"
+              }`}
             />
           )}
 
@@ -616,39 +690,71 @@ function ReviewCard({
             }`}
           >
             {/* 正面：纯净主动回忆 */}
-            <div className="absolute inset-0 flex flex-col items-center justify-between overflow-hidden rounded-[28px] border-2 border-white/25 bg-[#0e1b3b]/95 p-7 text-center shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl [backface-visibility:hidden]">
-              <div className="flex w-full items-center justify-between">
-                <span className="rounded-full bg-brand/30 px-3 py-1 text-xs font-black text-[#7dd3fc] ring-1 ring-[#60a5fa]/35">
-                  {KIND_LABEL[item.kind]}
+            <div
+              className={`absolute inset-0 flex flex-col items-center justify-between overflow-hidden p-7 text-center backdrop-blur-xl [backface-visibility:hidden] ${
+                isVocal
+                  ? "vocal-chamfer vocal-glow-teal border border-[#39c5bb] bg-[#061822]/96"
+                  : "p5-shadow-lg border-2 border-white bg-[#060d1f]/98"
+              }`}
+            >
+              {isVocal && <div className="vocal-prism-bar pointer-events-none absolute inset-x-0 top-0 h-[3px]" />}
+              {!isVocal && <div className="p5-halftone pointer-events-none absolute inset-0 opacity-20" />}
+
+              <div className="relative z-10 flex w-full items-center justify-between">
+                <span
+                  className={
+                    isVocal
+                      ? "vocal-chamfer-sm border border-[#39c5bb] bg-[#39c5bb]/20 px-3 py-0.5 font-mono text-xs font-black text-[#7ef9ff]"
+                      : "-skew-x-12 border-2 border-[#050a18] bg-[#ffe135] px-3 py-0.5 text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]"
+                  }
+                >
+                  <span className={isVocal ? "" : "inline-block skew-x-12"}>{KIND_LABEL[item.kind]}</span>
                 </span>
-                <span className="text-xs font-semibold text-white/55">
-                  {practiceMode ? "自由练习模式" : "主动回忆"}
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white/55">
+                  {practiceMode ? pick("FREE PRACTICE", "FREE PRACTICE") : pick("ACTIVE RECALL", "ACTIVE RECALL")}
                 </span>
               </div>
 
-              <div className="my-auto py-4">
+              <div className="relative z-10 my-auto py-4">
                 <div
-                  className={`jp font-black text-white [text-shadow:0_6px_28px_rgba(59,130,246,0.35)] ${
-                    isKana ? "text-[104px] leading-none" : item.front.length > 6 ? "text-4xl" : "text-5xl"
-                  }`}
+                  className={`jp font-black text-white ${
+                    isVocal
+                      ? "[text-shadow:0_0_24px_rgba(57,197,187,0.4)]"
+                      : "[text-shadow:4px_4px_0_rgba(255,46,91,0.55)]"
+                  } ${isKana ? "text-[104px] leading-none" : item.front.length > 6 ? "text-4xl" : "text-5xl"}`}
                   lang="ja"
                 >
                   {item.front}
                 </div>
-                <p className="mt-4 text-sm font-medium text-white/60">
-                  {isKana ? "先在心里读出来，再翻面核对" : "想想读音和意思，再翻面核对"}
+                <p className="mt-4 text-sm font-semibold text-white/65">
+                  {isKana
+                    ? pick("先在心里读出来，再翻面核对", "Recall the sound first, then flip to check")
+                    : pick("想想读音和意思，再翻面核对", "Recall the reading & meaning, then flip")}
                 </p>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-4 py-1.5 text-xs font-bold text-white/75">
-                <RotateCw className="h-3.5 w-3.5 text-sun" /> 点击卡片或按空格翻面
+              <div
+                className={`relative z-10 inline-flex items-center gap-2 border px-4 py-1.5 font-mono text-xs font-black ${
+                  isVocal
+                    ? "vocal-chamfer-sm border-[#39c5bb]/45 bg-[#39c5bb]/12 text-[#7ef9ff]"
+                    : "border-white/25 bg-[#081228] text-white/80"
+                }`}
+              >
+                <RotateCw className={`h-3.5 w-3.5 ${isVocal ? "text-[#ff3b9a]" : "text-[#ffe135]"}`} />
+                <span>{pick("点击卡片或按 [SPACE] 翻面", "CLICK CARD OR PRESS [SPACE]")}</span>
               </div>
             </div>
 
             {/* 背面：专属插画 + 读音 + 动漫/日剧语境 */}
-            <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] border-2 border-white/25 bg-[#0e1b3b]/96 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl [backface-visibility:hidden] [transform:rotateY(180deg)]">
+            <div
+              className={`absolute inset-0 flex flex-col overflow-hidden backdrop-blur-xl [backface-visibility:hidden] [transform:rotateY(180deg)] ${
+                isVocal
+                  ? "vocal-chamfer vocal-glow-teal border border-[#39c5bb] bg-[#061822]/96"
+                  : "p5-shadow-lg border-2 border-white bg-[#060d1f]/98"
+              }`}
+            >
               {artSrc && (
-                <div className="relative shrink-0 overflow-hidden bg-ink px-4 py-3.5">
+                <div className="keep-dark relative shrink-0 overflow-hidden border-b-2 border-white/20 bg-ink px-4 py-3.5">
                   <img
                     src={artSrc}
                     alt=""
@@ -656,9 +762,9 @@ function ReviewCard({
                     className="pointer-events-none absolute inset-0 h-full w-full scale-115 object-cover opacity-28 blur-md"
                     draggable={false}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0e1b3b]/75 via-[#0e1b3b]/72 to-[#0e1b3b]/92" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060d1f]/80 via-[#060d1f]/72 to-[#060d1f]/92" />
                   <div className="relative z-10 flex items-center gap-3.5 text-white">
-                    <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 border-white/30 bg-ink shadow-lg sm:h-28 sm:w-28">
+                    <div className="h-24 w-24 shrink-0 overflow-hidden border-2 border-white/80 bg-ink shadow-[3px_3px_0_#050a18] sm:h-28 sm:w-28">
                       <img
                         src={artSrc}
                         alt=""
@@ -687,14 +793,14 @@ function ReviewCard({
                 <div>
                   <div className="flex items-baseline justify-between gap-2">
                     <div>
-                      <span className="text-2xl font-black text-sun">
+                      <span className={`text-2xl font-black ${isVocal ? "text-[#5cece6]" : "text-[#ffe135]"}`}>
                         {isKana ? item.romaji : locWordMeaning(item.id, item.meaning, locale)}
                       </span>
-                      {!isKana && <span className="ml-2 text-xs font-semibold text-white/60">{item.romaji}</span>}
+                      {!isKana && <span className="ml-2 font-mono text-xs font-semibold text-white/60">{item.romaji}</span>}
                     </div>
                     {isKana && kanaVisual?.wordKana && (
                       <span
-                        className="jp rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-bold text-white/85"
+                        className="jp border border-white/25 bg-[#081228] px-2.5 py-0.5 text-xs font-bold text-white/85"
                         lang="ja"
                       >
                         {kanaVisual.wordKana} · {kanaVisual.wordZh}
@@ -709,10 +815,10 @@ function ReviewCard({
                         e.stopPropagation();
                         speakJapanese(kanaScene.lines[0].kana, slow);
                       }}
-                      className="mt-3.5 flex cursor-pointer items-center gap-2.5 rounded-2xl border border-white/14 bg-white/[0.06] p-3 text-left transition-colors hover:border-[#60a5fa]/45 hover:bg-white/[0.11]"
+                      className="mt-3.5 flex cursor-pointer items-center gap-2.5 border-2 border-white/18 bg-[#081228] p-3 text-left transition-colors hover:border-[#ffe135]"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#7dd3fc]">
+                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-black text-[#7dd3fc]">
                           <Clapperboard className="h-3 w-3" /> {kanaScene.lines[0].tag}
                         </div>
                         <div className="jp mt-0.5 font-black text-white" lang="ja">
@@ -731,25 +837,35 @@ function ReviewCard({
           </div>
         </div>
 
-        {/* 底部操作 */}
+        {/* 底部战术打分区 */}
         <div className="mt-6">
           {!shown ? (
             <button type="button" onClick={reveal} className="btn btn-primary h-13 w-full text-base">
-              显示答案 <span className="hidden text-xs opacity-75 sm:inline">（空格）</span>
+              {pick("显示答案", "Reveal Answer")}{" "}
+              <span className="hidden font-mono text-xs opacity-75 sm:inline">[SPACE]</span>
             </button>
           ) : (
             <>
-              <p className="mb-2 text-center text-xs font-semibold text-white/60">按回忆难度打分（键盘 1 ~ 4）</p>
-              <div className="grid grid-cols-4 gap-2.5">
-                {grades.map(({ g, label, cls }) => (
+              <p className="mb-2 text-center font-mono text-[11px] font-bold uppercase tracking-wider text-white/60">
+                {pick("按回忆难度打分（键盘 1 ~ 4）", "RATE RECALL DIFFICULTY (KEYS 1 – 4)")}
+              </p>
+              <div className="grid grid-cols-4 gap-2">
+                {grades.map(({ g, label, cls, keyCls }) => (
                   <button
                     key={g}
                     type="button"
                     onClick={() => grade(g)}
-                    className={`option flex flex-col items-center border-2 py-3 ${cls}`}
+                    className={`group relative flex cursor-pointer flex-col items-center border-2 py-2.5 transition-all hover:-translate-y-0.5 ${
+                      isVocal ? "vocal-chamfer-sm" : "p5-shadow-sm"
+                    } ${cls}`}
                   >
-                    <span className="text-[15px] font-black">{label}</span>
-                    <span className="text-[11px] text-white/65">{formatInterval(nextInterval(record, g))}</span>
+                    <span className={`absolute left-1.5 top-1.5 px-1 font-mono text-[9px] font-black leading-tight ${keyCls}`}>
+                      {g}
+                    </span>
+                    <span className="mt-1 text-[15px] font-black">{label}</span>
+                    <span className="font-mono text-[10px] font-bold opacity-75">
+                      {formatInterval(nextInterval(record, g))}
+                    </span>
                   </button>
                 ))}
               </div>

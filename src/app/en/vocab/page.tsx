@@ -38,9 +38,11 @@ export default function EnVocabPage() {
     <EnSeoShell currentPath="/en/vocab" zhHref="/vocab" launchHref="/vocab?lang=en" launchLabel="Open Vocab Deck">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
-      <section className="rounded-2xl border border-white/15 bg-[#081228] p-6 sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ffe135]/15 px-3 py-1 font-mono text-xs font-black text-[#ffe135]">
-          <Zap className="h-3.5 w-3.5" /> 16 REAL JAPAN SCENES · 512 WORDS · 3-TRACK AUDIO
+      <section className="p5-shadow-lg relative overflow-hidden border-2 border-white bg-[#081228] p-6 sm:p-8">
+        <span className="inline-flex -skew-x-12 items-center border-2 border-[#050a18] bg-[#ffe135] px-3 py-1 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+          <span className="inline-flex skew-x-12 items-center gap-1.5">
+            <Zap className="h-3.5 w-3.5 text-[#ff2e5b]" /> 16 REAL JAPAN SCENES · 512 WORDS · 3-TRACK AUDIO
+          </span>
         </span>
         <h1 className="mt-3 text-2xl font-black text-white sm:text-4xl">
           512 Survival Japanese Vocabulary Words for Travel &amp; Daily Life
@@ -55,7 +57,7 @@ export default function EnVocabPage() {
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
             href="/vocab?lang=en"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ffe135] px-5 py-2.5 text-sm font-black text-[#050a18] hover:bg-white"
+            className="inline-flex items-center gap-2 border-2 border-[#050a18] bg-[#ffe135] px-5 py-2.5 font-mono text-sm font-black text-[#050a18] shadow-[3px_3px_0_#ff2e5b] hover:bg-white"
           >
             <Volume2 className="h-4 w-4" />
             <span>Launch Interactive 512-Word Audio Deck</span>
@@ -68,12 +70,12 @@ export default function EnVocabPage() {
         <h2 className="text-xl font-black text-white">All 16 Japanese Vocabulary Scenario Packs</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {DAILY_VOCAB_PACKS.map((pack) => (
-            <article key={pack.id} className="rounded-2xl border border-white/15 bg-[#081228] p-5">
+            <article key={pack.id} className="p5-shadow-sm border-2 border-white/25 bg-[#081228] p-5 transition-colors hover:border-[#ffe135]">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-base font-black text-white">
                   {pack.emoji} {pack.no}. {pack.titleEn}
                 </h3>
-                <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#7dd3fc]">
+                <span className="border border-[#00d4ff]/40 bg-[#00d4ff]/12 px-2 py-0.5 font-mono text-[11px] font-black text-[#7dd3fc]">
                   {pack.levelRange} · {pack.words.length} words
                 </span>
               </div>

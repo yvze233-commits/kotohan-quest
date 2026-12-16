@@ -45,16 +45,21 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT_JSON_LD) }} />
 
       <article className="mx-auto max-w-4xl space-y-6 text-white">
-        <header className="border-2 border-white/25 bg-[#060d1f]/92 p-5 backdrop-blur-xl md:p-7">
-          <span className="inline-flex items-center gap-1.5 bg-[#ffe135] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#050a18]">
-            <Sparkles className="h-3.5 w-3.5 text-[#ff2e5b]" /> ABOUT KUJIRA // 关于鯨語
-          </span>
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-white md:text-3xl">
-            关于鯨語 KUJIRA — 让零基础学习者每天 10 分钟真正开口说日语
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-white/85">
-            鯨語 KUJIRA（japan.wind7.cn）是一个面向中文与英文学习者的免费互动日语自学平台，无需注册账号、无广告弹窗干扰，所有学习进度与复习记录均安全保存在你的本地浏览器中。我们将语言学中的艾宾浩斯遗忘曲线（SRS）、真实日本生活语境、JLPT 考纲拆解与动漫/原版日文 MV 逐拍节拍引擎结合，帮助你从五十音图一路系统进阶到 JLPT N3。
-          </p>
+        <header className="p5-shadow-lg relative overflow-hidden border-2 border-white/85 bg-[#060d1f]/95 p-5 backdrop-blur-xl md:p-7">
+          <div className="p5-halftone pointer-events-none absolute inset-0 opacity-18" />
+          <div className="relative z-10">
+            <span className="inline-flex -skew-x-12 items-center border-2 border-[#050a18] bg-[#ffe135] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+              <span className="inline-flex skew-x-12 items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#ff2e5b]" /> ABOUT KUJIRA // 关于鯨語
+              </span>
+            </span>
+            <h1 className="mt-3 text-2xl font-black tracking-tight text-white md:text-3xl">
+              关于鯨語 KUJIRA — 让零基础学习者每天 10 分钟真正开口说日语
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-white/85">
+              鯨語 KUJIRA（japan.wind7.cn）是一个面向中文与英文学习者的免费互动日语自学平台，无需注册账号、无广告弹窗干扰，所有学习进度与复习记录均安全保存在你的本地浏览器中。我们将语言学中的艾宾浩斯遗忘曲线（SRS）、真实日本生活语境、JLPT 考纲拆解与动漫/原版日文 MV 逐拍节拍引擎结合，帮助你从五十音图一路系统进阶到 JLPT N3。
+            </p>
+          </div>
         </header>
 
         <section className="grid gap-4 md:grid-cols-2">

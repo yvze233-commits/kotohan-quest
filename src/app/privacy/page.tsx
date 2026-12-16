@@ -19,17 +19,22 @@ export default function PrivacyPage() {
   return (
     <div className="h-full overflow-y-auto px-4 py-5 md:h-auto md:overflow-visible md:py-8">
       <article className="mx-auto max-w-3xl space-y-5 text-white">
-        <header className="border-2 border-white/25 bg-[#060d1f]/92 p-5 backdrop-blur-xl md:p-7">
-          <span className="inline-flex items-center gap-1.5 bg-[#00d4ff] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#050a18]">
-            <ShieldCheck className="h-3.5 w-3.5" /> PRIVACY POLICY // 隐私政策
-          </span>
-          <h1 className="mt-3 text-2xl font-black tracking-tight text-white md:text-3xl">
-            鯨語 KUJIRA 隐私政策与本地数据保护声明
-          </h1>
-          <p className="mt-2 text-xs text-white/65">生效与最近更新日期：2026 年 12 月 7 日</p>
+        <header className="p5-shadow-lg relative overflow-hidden border-2 border-white/85 bg-[#060d1f]/95 p-5 backdrop-blur-xl md:p-7">
+          <div className="p5-halftone pointer-events-none absolute inset-0 opacity-18" />
+          <div className="relative z-10">
+            <span className="inline-flex -skew-x-12 items-center border-2 border-[#050a18] bg-[#00d4ff] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+              <span className="inline-flex skew-x-12 items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5" /> PRIVACY POLICY // 隐私政策
+              </span>
+            </span>
+            <h1 className="mt-3 text-2xl font-black tracking-tight text-white md:text-3xl">
+              鯨語 KUJIRA 隐私政策与本地数据保护声明
+            </h1>
+            <p className="mt-2 font-mono text-xs text-white/65">生效与最近更新日期：2026 年 12 月 7 日</p>
+          </div>
         </header>
 
-        <section className="space-y-4 border border-white/20 bg-[#081228]/90 p-5 text-sm leading-relaxed text-white/85">
+        <section className="p5-shadow-sm space-y-4 border-2 border-white/25 bg-[#081228]/95 p-5 text-sm leading-relaxed text-white/85">
           <div>
             <h2 className="flex items-center gap-2 text-base font-black text-[#ffe135]">
               <Lock className="h-4 w-4" /> 1. 免注册与零个人身份收集

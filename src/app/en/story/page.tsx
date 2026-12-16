@@ -36,9 +36,11 @@ export default function EnStoryPage() {
     <EnSeoShell currentPath="/en/story" zhHref="/story" launchHref="/story?lang=en" launchLabel="Open MV Stage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
-      <section className="rounded-2xl border border-white/15 bg-[#081228] p-6 sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ffe135]/15 px-3 py-1 font-mono text-xs font-black text-[#ffe135]">
-          <Music2 className="h-3.5 w-3.5" /> 651 CALIBRATED MORA BEATS · 0.75× LOOP · LIVE GRAMMAR
+      <section className="p5-shadow-lg relative overflow-hidden border-2 border-white bg-[#081228] p-6 sm:p-8">
+        <span className="inline-flex -skew-x-12 items-center border-2 border-[#050a18] bg-[#ffe135] px-3 py-1 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+          <span className="inline-flex skew-x-12 items-center gap-1.5">
+            <Music2 className="h-3.5 w-3.5 text-[#ff2e5b]" /> 651 CALIBRATED MORA BEATS · 0.75× LOOP · LIVE GRAMMAR
+          </span>
         </span>
         <h1 className="mt-3 text-2xl font-black text-white sm:text-4xl">
           Learn Japanese with Original Music Videos — Mora-Synced Lyrics &amp; Live Grammar
@@ -51,7 +53,7 @@ export default function EnStoryPage() {
         <div className="mt-5">
           <Link
             href="/story?lang=en"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ffe135] px-5 py-2.5 text-sm font-black text-[#050a18] hover:bg-white"
+            className="inline-flex items-center gap-2 border-2 border-[#050a18] bg-[#ffe135] px-5 py-2.5 font-mono text-sm font-black text-[#050a18] shadow-[3px_3px_0_#ff2e5b] hover:bg-white"
           >
             <span>Open Interactive MV Mora-Sync Stage</span>
             <ArrowRight className="h-4 w-4" />
@@ -61,10 +63,10 @@ export default function EnStoryPage() {
 
       <section className="mt-8 space-y-6">
         {ANIME_MEDIA_TRACKS.map((track) => (
-          <article key={track.id} className="rounded-2xl border border-white/15 bg-[#081228] p-5 sm:p-6">
+          <article key={track.id} className="p5-shadow-sm border-2 border-white/25 bg-[#081228] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#7dd3fc]">
+                <span className="border border-[#00d4ff]/40 bg-[#00d4ff]/12 px-2 py-0.5 font-mono text-[10px] font-black text-[#7dd3fc]">
                   {track.catalogNo} · {track.level} · {track.durationLabel} · {track.acts.length} Synced Lines
                 </span>
                 <h2 className="mt-2 text-xl font-black text-white">
@@ -74,7 +76,7 @@ export default function EnStoryPage() {
               </div>
               <Link
                 href="/story?lang=en"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#ffe135] px-4 py-2 text-xs font-black text-[#050a18] hover:bg-white"
+                className="inline-flex items-center gap-1.5 border-2 border-[#050a18] bg-[#ffe135] px-4 py-2 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b] hover:bg-white"
               >
                 <span>Sing &amp; Study Track</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -83,7 +85,7 @@ export default function EnStoryPage() {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {track.acts.slice(0, 6).map((act) => (
-                <div key={act.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <div key={act.id} className="border border-white/15 bg-[#060d1f] p-3">
                   <div className="font-mono text-[10px] font-bold text-[#7dd3fc]">{act.sectionEn} · {act.labelEn}</div>
                   <div className="jp mt-1 text-sm font-black text-white" lang="ja">{act.jp}</div>
                   <div className="mt-0.5 text-xs text-slate-300">{act.en}</div>

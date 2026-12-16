@@ -57,15 +57,15 @@ body {
 }
 
 @layer components {
-/* 3D 按压按钮：学习类产品的核心交互反馈 */
+/* 锐利战术按压按钮：P5 漫画硬阴影 / Future-Pop 霓虹 / Paper & Slate 极简自动切换 */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 14px;
-  font-weight: 700;
-  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+  border-radius: 0px;
+  font-weight: 900;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
   cursor: pointer;
   user-select: none;
 }
@@ -74,67 +74,94 @@ body {
   opacity: 0.45;
 }
 .btn-primary {
-  background: var(--color-brand);
-  color: white;
-  box-shadow: 0 4px 0 var(--color-brand-600);
+  border: 2px solid #050a18;
+  background: #ffe135;
+  color: #050a18;
+  box-shadow: 4px 4px 0 #ff2e5b;
 }
 .btn-primary:not(:disabled):hover {
-  background: #2b6af2;
+  background: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #ff2e5b;
 }
 .btn-primary:not(:disabled):active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--color-brand-600);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #ff2e5b;
+}
+[data-ui-theme="vocal"] .btn-primary {
+  border-color: #7ef9ff;
+  background: #39c5bb;
+  color: #05141c;
+  box-shadow: 0 0 18px rgba(57, 197, 187, 0.42);
+}
+[data-ui-theme="vocal"] .btn-primary:not(:disabled):hover {
+  background: #7ef9ff;
+  box-shadow: 0 0 24px rgba(126, 249, 255, 0.55);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(8, 18, 40, 0.9);
   color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 3px 3px 0 rgba(5, 10, 24, 0.85);
 }
 .btn-ghost:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(14, 28, 60, 0.96);
+  border-color: #ffe135;
+  color: #ffe135;
+}
+[data-ui-theme="vocal"] .btn-ghost:not(:disabled):hover {
+  border-color: #39c5bb;
+  color: #7ef9ff;
 }
 .btn-ghost:not(:disabled):active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(5, 10, 24, 0.85);
 }
 
-/* 选项卡片（海街夜色毛玻璃触控卡） */
+/* 选项卡片（锐利动漫 HUD 触控卡） */
 .option {
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  background: rgba(15, 29, 62, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 18, 40, 0.94);
   color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(14px);
+  border-radius: 0px;
+  box-shadow: 3px 3px 0 rgba(5, 10, 24, 0.88);
   transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease,
     background-color 0.15s ease;
   cursor: pointer;
 }
 .option:not(:disabled):hover {
-  border-color: rgba(125, 211, 252, 0.55);
-  background: rgba(22, 42, 88, 0.94);
+  border-color: #ffe135;
+  background: rgba(14, 28, 60, 0.98);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(5, 10, 24, 0.92);
+}
+[data-ui-theme="vocal"] .option:not(:disabled):hover {
+  border-color: #39c5bb;
+  box-shadow: 0 0 16px rgba(57, 197, 187, 0.3);
 }
 .option:not(:disabled):active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.42);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(5, 10, 24, 0.88);
 }
 .option[data-state="selected"] {
-  border-color: #60a5fa;
-  background: rgba(33, 96, 232, 0.28);
-  box-shadow: 0 3px 0 #1d4ed8, 0 0 22px -6px rgba(59, 130, 246, 0.55);
+  border-color: #ffe135;
+  background: rgba(255, 225, 53, 0.14);
+  box-shadow: 3px 3px 0 #ff2e5b;
+}
+[data-ui-theme="vocal"] .option[data-state="selected"] {
+  border-color: #39c5bb;
+  background: rgba(57, 197, 187, 0.2);
+  box-shadow: 0 0 18px rgba(57, 197, 187, 0.42);
 }
 .option[data-state="correct"] {
   border-color: #34d399;
   background: rgba(19, 162, 107, 0.24);
-  box-shadow: 0 3px 0 #0d7a50, 0 0 22px -6px rgba(52, 211, 153, 0.5);
+  box-shadow: 3px 3px 0 #0d7a50;
 }
 .option[data-state="wrong"] {
-  border-color: #fb7185;
-  background: rgba(229, 72, 77, 0.24);
-  box-shadow: 0 3px 0 #b8373b, 0 0 22px -6px rgba(251, 113, 133, 0.45);
+  border-color: #ff2e5b;
+  background: rgba(255, 46, 91, 0.22);
+  box-shadow: 3px 3px 0 #b81d3d;
 }
 
 }
@@ -1131,6 +1158,40 @@ body {
 [data-ui-theme="paper"] main .text-white\/35,
 [data-ui-theme="paper"] main .text-white\/30 {
   color: #475569 !important;
+}
+
+[data-ui-theme="slate"] .btn,
+[data-ui-theme="paper"] .btn,
+[data-ui-theme="slate"] .option,
+[data-ui-theme="paper"] .option {
+  border-radius: 0.625rem;
+}
+
+[data-ui-theme="slate"] .btn-primary {
+  background: #0ea5e9 !important;
+  border-color: #38bdf8 !important;
+  color: #06131f !important;
+  box-shadow: 0 2px 0 #0284c7 !important;
+}
+
+[data-ui-theme="paper"] .btn-primary {
+  background: #2563eb !important;
+  border-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 0 #1e40af !important;
+}
+
+[data-ui-theme="paper"] .option {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+
+[data-ui-theme="paper"] .option[data-state="selected"] {
+  background: #eff6ff !important;
+  border-color: #2563eb !important;
+  color: #1d4ed8 !important;
 }
 
 [data-ui-theme="paper"] .btn-ghost {

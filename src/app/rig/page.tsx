@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { GAL_CHARACTERS, GAL_OUTFITS, type GalCharId } from "@/data/galgameTypes";
 import { speakGalgame } from "@/lib/audio";
+import { useStory } from "@/store/useStory";
 import {
   Anime25DActor,
   RIG_EXPRESSIONS,
@@ -84,6 +85,7 @@ const STUDIO_BGS = [
 ];
 
 export default function RigStudioPage() {
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
   const [char, setChar] = useState<GalCharId>("shio");
   const [expression, setExpression] = useState<RigExpression>("neutral");
   const [autoTalkDemo, setAutoTalkDemo] = useState(false);
@@ -136,25 +138,43 @@ export default function RigStudioPage() {
       )}
 
       {/* 顶栏 */}
-      <header className="relative z-30 flex shrink-0 items-center justify-between gap-2 border-b border-white/12 bg-ink/75 px-3 py-2 backdrop-blur-xl sm:px-5 sm:py-2.5">
-        <div className="flex min-w-0 items-center gap-2">
+      <header
+        className={`relative z-30 flex shrink-0 items-center justify-between gap-2 border-b-2 px-3 py-2 backdrop-blur-xl sm:px-5 sm:py-2.5 ${
+          isVocal
+            ? "border-[#39c5bb]/50 bg-[#05141c]/92"
+            : "border-white/25 bg-[#060d1f]/92"
+        }`}
+      >
+        <div className="flex min-w-0 items-center gap-2.5">
           <Link
             href="/"
-            className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-white/25 bg-white/10 px-2.5 text-[11px] font-extrabold text-white hover:bg-white hover:text-ink sm:h-8 sm:px-3 sm:text-xs"
+            className={`inline-flex h-8 shrink-0 items-center gap-1 border-2 px-3 font-mono text-xs font-black transition-all ${
+              isVocal
+                ? "vocal-chamfer-sm border-[#39c5bb]/60 bg-[#061822] text-[#7ef9ff] hover:bg-[#39c5bb] hover:text-[#05141c]"
+                : "border-white/35 bg-[#081228] text-white hover:border-[#ffe135] hover:text-[#ffe135]"
+            }`}
           >
             <ArrowLeft className="h-3.5 w-3.5" /> 返回大厅
           </Link>
-          <h1 className="hidden items-center gap-1.5 rounded-full bg-sun px-2.5 py-1 text-[11px] font-black text-ink sm:inline-flex">
-            <Wand2 className="h-3.5 w-3.5" /> Myriad 同款 2.5D 形象与动作工坊
-          </h1>
-          <span className="hidden text-xs font-semibold text-white/65 lg:inline">
-            Anime2.5DRig WebGL · 纯前端 60fps 实时绑定
+          {isVocal ? (
+            <h1 className="vocal-chamfer-sm hidden items-center gap-1.5 border border-[#7ef9ff] bg-[#39c5bb] px-3 py-1 font-mono text-[11px] font-black text-[#05141c] sm:inline-flex">
+              <Wand2 className="h-3.5 w-3.5" /> RIG STUDIO // 2.5D 形象与动作工坊
+            </h1>
+          ) : (
+            <h1 className="hidden -skew-x-12 items-center border-2 border-[#050a18] bg-[#ffe135] px-3 py-1 text-[11px] font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b] sm:inline-flex">
+              <span className="inline-flex skew-x-12 items-center gap-1.5">
+                <Wand2 className="h-3.5 w-3.5 text-[#ff2e5b]" /> 2.5D 形象与动作工坊
+              </span>
+            </h1>
+          )}
+          <span className="hidden font-mono text-[11px] font-bold text-white/60 lg:inline">
+            WebGL 60FPS · REALTIME RIG
           </span>
         </div>
 
         {/* 角色切换 + 背景切换 */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full border border-white/20 bg-black/35 p-1">
+          <div className="flex items-center gap-1 border border-white/25 bg-[#081228] p-0.5">
             {(["shio", "phoebe"] as GalCharId[]).map((c) => (
               <button
                 key={c}
@@ -164,8 +184,12 @@ export default function RigStudioPage() {
                   setCustomPsd(null);
                   setExpression("neutral");
                 }}
-                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-black transition-colors ${
-                  char === c && !customPsd ? "bg-white text-ink shadow-sm" : "text-white/75 hover:text-white"
+                className={`cursor-pointer px-3 py-1 text-xs font-black transition-colors ${
+                  char === c && !customPsd
+                    ? isVocal
+                      ? "bg-[#39c5bb] text-[#05141c]"
+                      : "bg-[#ffe135] text-[#050a18]"
+                    : "text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {c === "shio" ? "🐳 鲸鱼娘 · 汐" : "🎀 菲比"}
@@ -173,14 +197,18 @@ export default function RigStudioPage() {
             ))}
           </div>
 
-          <div className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/30 p-1 sm:flex">
+          <div className="hidden items-center gap-1 border border-white/20 bg-[#081228] p-0.5 sm:flex">
             {STUDIO_BGS.map((b) => (
               <button
                 key={b.id}
                 type="button"
                 onClick={() => setBgId(b.id)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                  bgId === b.id ? "bg-brand text-white" : "text-white/70 hover:text-white"
+                className={`cursor-pointer px-2.5 py-1 text-[10px] font-black transition-colors ${
+                  bgId === b.id
+                    ? isVocal
+                      ? "bg-[#ff3b9a] text-white"
+                      : "bg-[#00d4ff] text-[#050a18]"
+                    : "text-white/70 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {b.label}
@@ -193,9 +221,19 @@ export default function RigStudioPage() {
       {/* 手机端单屏 2.5D 工坊（仅 < md 时挂载，避免同时创建双 WebGL 上下文重复解析 PSD） */}
       {!isDesktop && (
       <div className="relative z-20 flex min-h-0 flex-1 flex-col justify-between gap-2 overflow-hidden p-3 md:hidden">
-        <section className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm">
-          <span className="pointer-events-none absolute left-2.5 top-2.5 z-20 rounded-full border border-white/20 bg-ink/75 px-2.5 py-0.5 text-[10px] font-black text-sun">
-            {charMeta.name} · 60fps
+        <section
+          className={`relative flex min-h-0 flex-1 items-center justify-center overflow-hidden border-2 bg-[#060d1f]/65 backdrop-blur-sm ${
+            isVocal ? "vocal-chamfer border-[#39c5bb]/60" : "border-white/35"
+          }`}
+        >
+          <span
+            className={`pointer-events-none absolute left-2.5 top-2.5 z-20 border px-2.5 py-0.5 font-mono text-[10px] font-black ${
+              isVocal
+                ? "vocal-chamfer-sm border-[#39c5bb] bg-[#061822]/90 text-[#7ef9ff]"
+                : "border-[#050a18] bg-[#ffe135] text-[#050a18]"
+            }`}
+          >
+            {charMeta.name} · 60FPS
           </span>
           <Anime25DActor
             char={char}
@@ -209,7 +247,13 @@ export default function RigStudioPage() {
         </section>
 
         {/* 底部切换台（表情 / 语音 / 场景） */}
-        <div className="shrink-0 rounded-2xl border border-white/20 bg-ink/88 p-2.5 backdrop-blur-xl">
+        <div
+          className={`shrink-0 border-2 p-2.5 backdrop-blur-xl ${
+            isVocal
+              ? "vocal-chamfer border-[#39c5bb] bg-[#061822]/95"
+              : "p5-shadow-sm border-white/40 bg-[#060d1f]/95"
+          }`}
+        >
           <div className="mb-2 grid grid-cols-3 gap-1">
             {(
               [
@@ -222,8 +266,12 @@ export default function RigStudioPage() {
                 key={`mr-${k}`}
                 type="button"
                 onClick={() => setMobileRigTab(k)}
-                className={`cursor-pointer rounded-lg py-1 text-[11px] font-black ${
-                  mobileRigTab === k ? "bg-sun text-ink" : "bg-white/10 text-white/75"
+                className={`cursor-pointer border py-1 text-[11px] font-black ${
+                  mobileRigTab === k
+                    ? isVocal
+                      ? "border-[#7ef9ff] bg-[#39c5bb] text-[#05141c]"
+                      : "border-[#050a18] bg-[#ffe135] text-[#050a18]"
+                    : "border-white/20 bg-[#081228] text-white/75"
                 }`}
               >
                 {label}
@@ -238,8 +286,12 @@ export default function RigStudioPage() {
                   key={`m-ex-${ex.id}`}
                   type="button"
                   onClick={() => setExpression(ex.id)}
-                  className={`flex cursor-pointer items-center justify-center gap-1 rounded-lg border py-1.5 text-[11px] font-black ${
-                    expression === ex.id ? "border-sun bg-sun text-ink" : "border-white/15 bg-white/5 text-white"
+                  className={`flex cursor-pointer items-center justify-center gap-1 border py-1.5 text-[11px] font-black ${
+                    expression === ex.id
+                      ? isVocal
+                        ? "border-[#7ef9ff] bg-[#39c5bb] text-[#05141c]"
+                        : "border-[#050a18] bg-[#ffe135] text-[#050a18]"
+                      : "border-white/20 bg-[#081228] text-white"
                   }`}
                 >
                   <span>{ex.emoji}</span>
@@ -259,9 +311,9 @@ export default function RigStudioPage() {
                     setExpression(s.expr);
                     speakGalgame(char, s.kana, false);
                   }}
-                  className="cursor-pointer rounded-lg border border-white/15 bg-white/5 px-2.5 py-2 text-left text-[11px] font-bold text-white"
+                  className="cursor-pointer border border-white/20 bg-[#081228] px-2.5 py-2 text-left text-[11px] font-bold text-white"
                 >
-                  <div className="text-[10px] font-black text-sun">{s.label}</div>
+                  <div className="text-[10px] font-black text-[#ffe135]">{s.label}</div>
                   <div className="jp truncate text-[11px]" lang="ja">{s.jp}</div>
                 </button>
               ))}
@@ -276,8 +328,10 @@ export default function RigStudioPage() {
                     key={`m-bg-${b.id}`}
                     type="button"
                     onClick={() => setBgId(b.id)}
-                    className={`cursor-pointer rounded-lg py-1.5 text-[10px] font-black ${
-                      bgId === b.id ? "bg-brand text-white" : "bg-white/10 text-white/75"
+                    className={`cursor-pointer border py-1.5 text-[10px] font-black ${
+                      bgId === b.id
+                        ? "border-[#00d4ff] bg-[#00d4ff] text-[#050a18]"
+                        : "border-white/20 bg-[#081228] text-white/75"
                     }`}
                   >
                     {b.label}
@@ -287,11 +341,13 @@ export default function RigStudioPage() {
               <button
                 type="button"
                 onClick={() => setAutoTalkDemo((v) => !v)}
-                className={`w-full cursor-pointer rounded-lg py-1.5 text-xs font-black ${
-                  autoTalkDemo ? "bg-ok text-white" : "bg-white/12 text-white"
+                className={`w-full cursor-pointer border py-1.5 text-xs font-black ${
+                  autoTalkDemo
+                    ? "border-emerald-300 bg-emerald-400 text-[#050a18]"
+                    : "border-white/25 bg-[#081228] text-white"
                 }`}
               >
-                {autoTalkDemo ? "🎙️ 演示口型 ON" : "🎙️ 开启模拟对口型"}
+                {autoTalkDemo ? "演示口型 ON" : "开启模拟对口型"}
               </button>
             </div>
           )}
@@ -299,34 +355,48 @@ export default function RigStudioPage() {
       </div>
       )}
 
-      {/* 主体：桌面端 md+ 原样保留（仅 md+ 时挂载单个 WebGL 画布，切换角色提速 2× 且不丢表情点击） */}
+      {/* 主体：桌面端 md+ 锐利双主题 2.5D 实时舞台（仅 md+ 时挂载单个 WebGL 画布） */}
       {isDesktop && (
       <main className="relative z-20 mx-auto hidden w-full max-w-[1560px] flex-1 gap-4 p-4 md:grid md:min-h-0 md:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px]">
         {/* 左：60fps WebGL 2.5D 实时舞台 */}
-        <section className="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-[26px] border border-white/20 bg-black/25 backdrop-blur-sm">
+        <section
+          className={`keep-dark relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden bg-[#060d1f]/55 backdrop-blur-sm ${
+            isVocal
+              ? "vocal-chamfer border border-[#39c5bb]/65"
+              : "p5-shadow-lg border-2 border-white/45"
+          }`}
+        >
           {dragOver && (
-            <div className="absolute inset-0 z-40 flex items-center justify-center border-2 border-dashed border-sun bg-ink/80 backdrop-blur-md">
+            <div className="absolute inset-0 z-40 flex items-center justify-center border-2 border-dashed border-[#ffe135] bg-[#060d1f]/88 backdrop-blur-md">
               <div className="text-center">
-                <Upload className="mx-auto h-10 w-10 text-sun" />
+                <Upload className="mx-auto h-10 w-10 text-[#ffe135]" />
                 <p className="mt-2 text-base font-black text-white">松开鼠标立即加载你的分层 PSD</p>
               </div>
             </div>
           )}
 
-          {/* 左上实时诊断胶囊 */}
-          <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-1.5">
-            <span className="rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] font-black text-sun backdrop-blur-md">
-              {customPsd ? `自定义 PSD · ${customPsd.name}` : `${charMeta.name} · ${char}.psd`}
+          {/* 左上实时诊断条 */}
+          <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-2">
+            <span
+              className={
+                isVocal
+                  ? "vocal-chamfer-sm border border-[#39c5bb] bg-[#061822]/90 px-3 py-1 font-mono text-[11px] font-black text-[#7ef9ff]"
+                  : "-skew-x-12 border-2 border-[#050a18] bg-[#ffe135] px-3 py-1 font-mono text-[11px] font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]"
+              }
+            >
+              <span className={isVocal ? "" : "inline-block skew-x-12"}>
+                {customPsd ? `CUSTOM PSD · ${customPsd.name}` : `${charMeta.name} · ${char}.psd`}
+              </span>
             </span>
             {diag && (
-              <span className="rounded-full border border-white/15 bg-ink/70 px-2.5 py-1 text-[10px] font-bold text-[#7dd3fc] backdrop-blur-md">
-                {diag.layerCount} 网格层 · {diag.physicsLayers.length} 物理摆动层
+              <span className="border border-white/25 bg-[#060d1f]/88 px-2.5 py-1 font-mono text-[10px] font-bold text-[#7dd3fc]">
+                {diag.layerCount} MESH · {diag.physicsLayers.length} PHYSICS
               </span>
             )}
           </div>
 
-          <div className="pointer-events-none absolute bottom-3 left-4 z-20 rounded-full bg-ink/65 px-3 py-1 text-[11px] font-semibold text-white/80 backdrop-blur-md">
-            💡 移动鼠标试试：瞳孔注视 + 2.5D 景深转头 + 头发/尾巴物理摆动 + 自动自然眨眼
+          <div className="pointer-events-none absolute bottom-3 left-4 z-20 border border-white/20 bg-[#060d1f]/85 px-3 py-1 font-mono text-[11px] font-bold text-white/85">
+            移动鼠标：瞳孔注视 + 2.5D 景深转头 + 头发/尾巴物理摆动 + 自动眨眼
           </div>
 
           <Anime25DActor
@@ -340,18 +410,26 @@ export default function RigStudioPage() {
           />
         </section>
 
-        {/* 右：Myriad 同款「动作调整 + 语音对口型 + PSD 资产导出/热替换」面板 */}
-        <aside className="flex flex-col justify-between gap-3 rounded-[26px] border border-white/22 bg-ink/82 p-4 shadow-2xl backdrop-blur-xl">
-          <div className="space-y-3.5">
-            {/* 1. 表情与二次元符号动作按钮（对标 Myriad 动作调整面板） */}
+        {/* 右：动作调整 + 语音对口型 + PSD 资产导出/热替换控制台 */}
+        <aside
+          className={`relative flex flex-col justify-between gap-3 overflow-y-auto p-4 backdrop-blur-xl ${
+            isVocal
+              ? "vocal-chamfer vocal-glow-teal border border-[#39c5bb] bg-[#061822]/94"
+              : "p5-shadow-lg border-2 border-white/85 bg-[#060d1f]/95"
+          }`}
+        >
+          {isVocal && <div className="vocal-prism-bar pointer-events-none absolute inset-x-0 top-0 h-[3px]" />}
+
+          <div className="space-y-4">
+            {/* 1. 表情与二次元符号动作矩阵 */}
             <div>
               <div className="flex items-center justify-between">
-                <h2 className="inline-flex items-center gap-1.5 text-xs font-black text-sun">
-                  <Sparkles className="h-3.5 w-3.5" /> 表情与动作预设（实时形变）
+                <h2 className="inline-flex items-center gap-1.5 font-mono text-xs font-black text-[#ffe135]">
+                  <Sparkles className="h-3.5 w-3.5" /> EXPRESSION // 表情与动作预设
                 </h2>
-                <span className="text-[10px] font-bold text-white/55">WebGL 60fps</span>
+                <span className="font-mono text-[10px] font-bold text-white/55">60FPS</span>
               </div>
-              <div className="mt-2 grid grid-cols-3 gap-1.5">
+              <div className="mt-2.5 grid grid-cols-3 gap-1.5">
                 {RIG_EXPRESSIONS.map((ex) => {
                   const active = expression === ex.id;
                   return (
@@ -359,10 +437,14 @@ export default function RigStudioPage() {
                       key={ex.id}
                       type="button"
                       onClick={() => setExpression(ex.id)}
-                      className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-black transition-all ${
+                      className={`flex cursor-pointer items-center justify-center gap-1.5 border-2 py-2 text-xs font-black transition-all ${
+                        isVocal ? "vocal-chamfer-sm" : ""
+                      } ${
                         active
-                          ? "border-sun bg-sun text-ink shadow-md"
-                          : "border-white/14 bg-white/[0.06] text-white/90 hover:border-white/35 hover:bg-white/14"
+                          ? isVocal
+                            ? "border-[#7ef9ff] bg-[#39c5bb] text-[#05141c]"
+                            : "border-[#050a18] bg-[#ffe135] text-[#050a18] shadow-[2px_2px_0_#ff2e5b]"
+                          : "border-white/20 bg-[#081228] text-white/90 hover:border-white/50"
                       }`}
                     >
                       <span>{ex.emoji}</span>
@@ -373,23 +455,25 @@ export default function RigStudioPage() {
               </div>
             </div>
 
-            {/* 2. Seed-TTS 3.0 实时声波对口型测试台 */}
-            <div className="rounded-2xl border border-white/15 bg-black/28 p-3">
+            {/* 2. 3.0 实时声波对口型测试台 */}
+            <div className="border-2 border-white/20 bg-[#081228]/90 p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#7dd3fc]">
-                  <Volume2 className="h-3.5 w-3.5" /> Seed-TTS 3.0 实时声波对口型
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-black text-[#7dd3fc]">
+                  <Volume2 className="h-3.5 w-3.5" /> LIP-SYNC // 3.0 声波对口型
                 </span>
                 <button
                   type="button"
                   onClick={() => setAutoTalkDemo((v) => !v)}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black transition-colors ${
-                    autoTalkDemo ? "bg-ok text-white" : "bg-white/12 text-white/80 hover:bg-white/22"
+                  className={`inline-flex cursor-pointer items-center gap-1 border px-2.5 py-0.5 font-mono text-[10px] font-black transition-colors ${
+                    autoTalkDemo
+                      ? "border-emerald-300 bg-emerald-400 text-[#050a18]"
+                      : "border-white/25 bg-[#060d1f] text-white/80 hover:border-[#ffe135] hover:text-[#ffe135]"
                   }`}
                 >
-                  <Mic className="h-3 w-3" /> {autoTalkDemo ? "演示口型 ON" : "模拟说话"}
+                  <Mic className="h-3 w-3" /> {autoTalkDemo ? "DEMO ON" : "模拟说话"}
                 </button>
               </div>
-              <div className="mt-2 space-y-1.5">
+              <div className="mt-2.5 space-y-1.5">
                 {VOICE_SAMPLES[char].map((s) => (
                   <button
                     key={s.label}
@@ -398,10 +482,10 @@ export default function RigStudioPage() {
                       setExpression(s.expr);
                       speakGalgame(char, s.kana, false);
                     }}
-                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-2.5 py-2 text-left transition-colors hover:border-brand hover:bg-brand/20"
+                    className="flex w-full cursor-pointer items-center justify-between gap-2 border border-white/15 bg-[#060d1f]/85 px-2.5 py-2 text-left transition-colors hover:border-[#ffe135]"
                   >
                     <div className="min-w-0">
-                      <div className="text-[10px] font-black text-sun">{s.label}</div>
+                      <div className="font-mono text-[10px] font-black text-[#ffe135]">{s.label}</div>
                       <div className="jp truncate text-xs font-bold text-white" lang="ja">
                         {s.jp}
                       </div>
@@ -414,13 +498,16 @@ export default function RigStudioPage() {
 
             {/* 3. 已绑定的物理图层清单 */}
             {diag && (
-              <div className="rounded-2xl border border-white/12 bg-white/[0.04] px-3 py-2">
-                <div className="flex items-center gap-1.5 text-[10px] font-black text-white/80">
-                  <Layers className="h-3 w-3 text-sun" /> 已识别的物理摆动部件
+              <div className="border border-white/20 bg-[#081228]/80 px-3 py-2.5">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-black text-white/80">
+                  <Layers className="h-3 w-3 text-[#ffe135]" /> PHYSICS LAYERS // 物理摆动部件
                 </div>
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {diag.physicsLayers.map((p) => (
-                    <span key={p} className="rounded-md bg-brand/25 px-2 py-0.5 text-[10px] font-bold text-[#bfdbfe]">
+                    <span
+                      key={p}
+                      className="border border-[#00d4ff]/35 bg-[#00d4ff]/12 px-2 py-0.5 font-mono text-[10px] font-bold text-[#7dd3fc]"
+                    >
                       {p}
                     </span>
                   ))}
@@ -429,21 +516,25 @@ export default function RigStudioPage() {
             )}
           </div>
 
-          {/* 4. 分层 PSD 下载 & 自定义 See-through PSD 拖入热替换 */}
-          <div className="space-y-2 border-t border-white/12 pt-3">
+          {/* 4. 分层 PSD 下载 & 自定义拖入热替换 */}
+          <div className="space-y-2 border-t border-white/15 pt-3">
             <div className="grid grid-cols-2 gap-2">
               <a
                 href={`/art/rig/${char}.psd`}
                 download={`${char}.psd`}
                 rel="nofollow"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 text-xs font-black text-white transition-colors hover:bg-white hover:text-ink"
+                className="inline-flex h-10 items-center justify-center gap-1.5 border-2 border-white/35 bg-[#081228] font-mono text-xs font-black text-white transition-colors hover:border-[#ffe135] hover:text-[#ffe135]"
               >
                 <Download className="h-3.5 w-3.5" /> 下载 {char}.psd
               </a>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-brand text-xs font-black text-white shadow hover:bg-brand/90"
+                className={`inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 border-2 font-mono text-xs font-black transition-all ${
+                  isVocal
+                    ? "vocal-chamfer-sm border-[#7ef9ff] bg-[#39c5bb] text-[#05141c] hover:bg-white"
+                    : "border-[#050a18] bg-[#ffe135] text-[#050a18] shadow-[2px_2px_0_#ff2e5b] hover:bg-white"
+                }`}
               >
                 <Upload className="h-3.5 w-3.5" /> 导入自定义 PSD
               </button>

@@ -27,16 +27,16 @@ export function EnSeoShell({
   return (
     <div className="min-h-dvh bg-[#060d1f] text-slate-100" lang="en">
       <EnLocaleLock />
-      {/* Clean English SEO Navigation Header */}
-      <header className="sticky top-0 z-30 border-b border-white/15 bg-[#060d1f]/95 backdrop-blur-xl">
+      {/* Sharp KUJIRA Editorial Navigation Header */}
+      <header className="sticky top-0 z-30 border-b-2 border-white/20 bg-[#060d1f]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-4">
-            <Link href="/en" className="flex items-center gap-2 font-black tracking-tight text-white">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#ffe135] font-mono text-xs font-black text-[#050a18]">
-                鯨
+            <Link href="/en" className="flex items-center gap-2.5 font-black tracking-tight text-white">
+              <span className="grid h-8 w-8 -skew-x-12 place-items-center border-2 border-[#050a18] bg-[#ffe135] font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+                <span className="skew-x-12">鯨</span>
               </span>
-              <span>
-                KUJIRA <span className="font-mono text-[11px] font-bold text-[#7dd3fc]">EN</span>
+              <span className="tracking-wide">
+                KUJIRA <span className="border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-1.5 py-0.5 font-mono text-[10px] font-black text-[#7dd3fc]">EN</span>
               </span>
             </Link>
 
@@ -47,10 +47,10 @@ export function EnSeoShell({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                    className={`border px-2.5 py-1 font-mono text-xs font-black transition-colors ${
                       active
-                        ? "bg-[#ffe135] text-[#050a18]"
-                        : "text-slate-300 hover:bg-white/10 hover:text-white"
+                        ? "border-[#050a18] bg-[#ffe135] text-[#050a18] shadow-[2px_2px_0_#ff2e5b]"
+                        : "border-transparent text-slate-300 hover:border-white/25 hover:bg-[#081228] hover:text-white"
                     }`}
                   >
                     {item.label}
@@ -64,14 +64,14 @@ export function EnSeoShell({
             <Link
               href={zhHref}
               hrefLang="zh-CN"
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/20 bg-white/5 px-2.5 text-xs font-bold text-slate-200 transition-colors hover:border-white/50 hover:text-white"
+              className="inline-flex h-8 items-center gap-1 border-2 border-white/25 bg-[#081228] px-2.5 font-mono text-xs font-black text-slate-200 transition-colors hover:border-[#ffe135] hover:text-[#ffe135]"
             >
               <Globe className="h-3.5 w-3.5" />
               <span>中文</span>
             </Link>
             <Link
               href={launchHref}
-              className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#ffe135] px-3 text-xs font-black text-[#050a18] transition-colors hover:bg-white"
+              className="inline-flex h-8 items-center gap-1 border-2 border-[#050a18] bg-[#ffe135] px-3 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b] transition-colors hover:bg-white"
             >
               <span>{launchLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />

@@ -16,6 +16,7 @@ import {
 import type { GlossaryEntry } from "@/data/galgameGlossary";
 import type { GalCharId, VocabPin } from "@/data/galgameTypes";
 import { speakGalgame, speakGalgameVocab } from "@/lib/audio";
+import { useStory } from "@/store/useStory";
 import KaraokeSentence from "@/components/KaraokeSentence";
 
 /**
@@ -38,6 +39,7 @@ export function DeepStudyModal({
   savedVocab: VocabPin[];
   onPin: (v: VocabPin) => void;
 }) {
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
   if (!open) return null;
 
   return (
@@ -46,23 +48,27 @@ export function DeepStudyModal({
       aria-modal="true"
       aria-label="日语深度精讲与句型演练"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040918]/80 p-4 backdrop-blur-md"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-pop flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border-2 border-white/30 bg-[#0f172a]/96 text-white shadow-2xl"
+        className={`animate-pop flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden text-white ${
+          isVocal
+            ? "vocal-chamfer vocal-glow-teal border border-[#39c5bb] bg-[#061822]/96"
+            : "p5-shadow-lg border-2 border-white bg-[#060d1f]/98"
+        }`}
       >
         {/* 标题栏 */}
-        <div className="flex items-center justify-between border-b border-white/15 bg-white/[0.04] px-5 py-3.5">
+        <div className="flex items-center justify-between border-b-2 border-white/15 bg-[#081228] px-5 py-3.5">
           <div className="flex items-center gap-2 font-black text-white">
-            <GraduationCap className="h-5 w-5 text-sun" />
+            <GraduationCap className="h-5 w-5 text-[#ffe135]" />
             <span>本幕深度精讲・结构拆解与演练</span>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="关闭深度精讲"
-            className="grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+            className="grid h-8 w-8 cursor-pointer place-items-center border border-white/30 bg-[#060d1f] text-white/80 hover:border-[#ffe135] hover:bg-[#ffe135] hover:text-[#050a18]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -71,9 +77,9 @@ export function DeepStudyModal({
         <div className="space-y-4 overflow-y-auto p-5">
           {/* 当前原句精听 */}
           {sentence && sentence.jp && (
-            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4">
+            <div className="border-2 border-white/25 bg-[#081228] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-black text-white">当前原句精读</span>
+                <span className="bg-[#ffe135] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#050a18]">当前原句精读</span>
                 {sentence.kana && (
                   <div className="flex items-center gap-1.5">
                     <button
@@ -83,7 +89,7 @@ export function DeepStudyModal({
                           ? speakGalgame(sentence.speaker, sentence.kana!, false)
                           : speakGalgameVocab(sentence.kana!, false)
                       }
-                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-white/15 px-2.5 text-[11px] font-bold text-white hover:bg-brand"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 border border-white/25 bg-[#060d1f] px-2.5 text-[11px] font-bold text-white hover:border-[#00d4ff] hover:text-[#7dd3fc]"
                     >
                       <Volume2 className="h-3.5 w-3.5" /> 常速原声
                     </button>
@@ -94,7 +100,7 @@ export function DeepStudyModal({
                           ? speakGalgame(sentence.speaker, sentence.kana!, true)
                           : speakGalgameVocab(sentence.kana!, true)
                       }
-                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-sun/20 px-2.5 text-[11px] font-bold text-sun hover:bg-sun hover:text-ink"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 border border-[#ffe135]/60 bg-[#ffe135]/15 px-2.5 text-[11px] font-bold text-[#ffe135] hover:bg-[#ffe135] hover:text-[#050a18]"
                     >
                       <Snail className="h-3.5 w-3.5" /> 0.72× 慢速跟读
                     </button>
@@ -109,7 +115,7 @@ export function DeepStudyModal({
                 />
               </p>
               {sentence.kana && (
-                <p className="jp mt-0.5 text-xs text-[#93c5fd]" lang="ja">
+                <p className="jp mt-0.5 text-xs text-[#7dd3fc]" lang="ja">
                   {sentence.kana}
                 </p>
               )}
@@ -121,19 +127,19 @@ export function DeepStudyModal({
           {entries.map((item) => {
             const saved = savedVocab.some((v) => v.jp === item.jp);
             return (
-              <div key={item.jp} className="space-y-2.5 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
+              <div key={item.jp} className="space-y-2.5 border-2 border-white/20 bg-[#081228] p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded bg-sun px-1.5 py-0.5 text-[10px] font-black text-ink">{item.level}</span>
-                      <span className="rounded-full bg-brand/80 px-2 py-0.5 text-[10px] font-black text-white">
+                      <span className="bg-[#ffe135] px-1.5 py-0.5 font-mono text-[10px] font-black text-[#050a18]">{item.level}</span>
+                      <span className="border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-2 py-0.5 text-[10px] font-black text-[#7dd3fc]">
                         {item.register}
                       </span>
-                      <span className="rounded bg-white/12 px-2 py-0.5 text-[10px] font-bold text-white/80">
+                      <span className="border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white/80">
                         {item.pos}
                       </span>
                       {item.pitch && item.pitch !== "—" && (
-                        <span className="rounded bg-sun/20 px-1.5 py-0.5 text-[10px] font-black text-sun">
+                        <span className="border border-[#ffe135]/40 bg-[#ffe135]/12 px-1.5 py-0.5 font-mono text-[10px] font-black text-[#ffe135]">
                           音调核 {item.pitch}
                         </span>
                       )}
@@ -142,27 +148,27 @@ export function DeepStudyModal({
                       <span className="jp text-xl font-black text-white" lang="ja">
                         {item.jp}
                       </span>
-                      <span className="jp text-xs text-[#93c5fd]" lang="ja">
+                      <span className="jp text-xs text-[#7dd3fc]" lang="ja">
                         {item.kana}
                       </span>
-                      {item.romaji && <span className="text-xs text-white/55">[{item.romaji}]</span>}
+                      {item.romaji && <span className="font-mono text-xs text-white/55">[{item.romaji}]</span>}
                     </div>
-                    <div className="mt-0.5 text-sm font-extrabold text-sun">{item.zh}</div>
+                    <div className="mt-0.5 text-sm font-black text-[#ffe135]">{item.zh}</div>
                   </div>
 
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => speakGalgameVocab(item.kana, slow)}
-                      className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-full bg-white/15 px-3 text-xs font-bold text-white hover:bg-brand"
+                      className="inline-flex h-8 cursor-pointer items-center gap-1 border border-white/25 bg-[#060d1f] px-3 text-xs font-bold text-white hover:border-[#00d4ff] hover:text-[#7dd3fc]"
                     >
                       <Volume2 className="h-3.5 w-3.5" /> 朗读
                     </button>
                     <button
                       type="button"
                       onClick={() => onPin({ jp: item.jp, kana: item.kana, zh: item.zh, note: item.usage })}
-                      className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-bold ${
-                        saved ? "bg-ok text-white" : "bg-white/12 text-white hover:bg-white/25"
+                      className={`inline-flex h-8 cursor-pointer items-center gap-1 border px-3 text-xs font-bold ${
+                        saved ? "border-emerald-300 bg-ok text-white" : "border-white/25 bg-[#060d1f] text-white hover:border-white/50"
                       }`}
                     >
                       {saved ? (
@@ -179,8 +185,8 @@ export function DeepStudyModal({
                 </div>
 
                 {/* 词形/语法构成公式 */}
-                <div className="rounded-xl border border-sun/25 bg-sun/10 px-3 py-2 text-xs">
-                  <div className="flex items-center gap-1 font-black text-sun">
+                <div className="border-l-4 border-[#ffe135] bg-[#060d1f] px-3 py-2 text-xs">
+                  <div className="flex items-center gap-1 font-black text-[#ffe135]">
                     <Layers className="h-3.5 w-3.5" /> 结构与变形公式
                   </div>
                   <p className="mt-0.5 leading-relaxed text-white/92">{item.structure}</p>
@@ -188,14 +194,14 @@ export function DeepStudyModal({
 
                 {/* 使用场景 + 语用 */}
                 <div className="grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-xs">
+                  <div className="border border-white/15 bg-[#060d1f] px-3 py-2 text-xs">
                     <div className="flex items-center gap-1 font-black text-[#7dd3fc]">
                       <Compass className="h-3.5 w-3.5" /> 真实使用场景
                     </div>
                     <p className="mt-0.5 leading-relaxed text-white/88">{item.scene}</p>
                   </div>
-                  <div className="rounded-xl border border-white/10 bg-black/25 px-3 py-2 text-xs">
-                    <div className="flex items-center gap-1 font-black text-sun">
+                  <div className="border border-white/15 bg-[#060d1f] px-3 py-2 text-xs">
+                    <div className="flex items-center gap-1 font-black text-[#ffe135]">
                       <Sparkles className="h-3.5 w-3.5" /> 语感与用法精讲
                     </div>
                     <p className="mt-0.5 leading-relaxed text-white/88">{item.usage}</p>
@@ -204,10 +210,10 @@ export function DeepStudyModal({
 
                 {/* 语体对比 + 避坑提示 */}
                 {(item.contrast.casual || item.contrast.polite || item.contrast.avoid) && (
-                  <div className="space-y-1 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2 text-xs">
+                  <div className="space-y-1 border border-white/15 bg-[#060d1f] px-3 py-2 text-xs">
                     {item.contrast.casual && (
                       <div>
-                        <span className="font-black text-[#60a5fa]">动漫 / 口语：</span>
+                        <span className="font-black text-[#7dd3fc]">动漫 / 口语：</span>
                         <span className="jp text-white/90" lang="ja">
                           {item.contrast.casual}
                         </span>
@@ -233,7 +239,7 @@ export function DeepStudyModal({
                 {/* 举一反三场景替换演练 */}
                 {item.drills.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="flex items-center gap-1 text-[11px] font-black text-[#7dd3fc]">
+                    <div className="flex items-center gap-1 font-mono text-[11px] font-black text-[#7dd3fc]">
                       <Repeat className="h-3.5 w-3.5" /> 举一反三・场景替换跟读（点按即听 3.0 原声）
                     </div>
                     <div className="grid gap-1.5 sm:grid-cols-2">
@@ -242,7 +248,7 @@ export function DeepStudyModal({
                           key={d.jp}
                           type="button"
                           onClick={() => speakGalgameVocab(d.kana, slow)}
-                          className="group flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-left transition-colors hover:border-brand hover:bg-white/12"
+                          className="group flex cursor-pointer items-center justify-between gap-2 border border-white/15 bg-[#060d1f] px-3 py-2 text-left transition-colors hover:border-[#ffe135]"
                         >
                           <div className="min-w-0">
                             <div className="jp text-xs font-bold text-white" lang="ja">

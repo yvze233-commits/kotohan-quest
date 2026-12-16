@@ -537,9 +537,9 @@ function Player({ lessonId }: { lessonId: string }) {
           {check !== null ? (
             <Feedback step={step} ok={check === "correct"} combo={combo} seed={idx + combo} />
           ) : step.t === "kana-row" || step.t === "word-batch" ? (
-            <div className="hidden flex-1 items-center gap-2 text-xs font-medium text-white/70 sm:flex">
-              <span className="rounded-full bg-brand/30 px-2.5 py-1 font-bold text-[#7dd3fc]">
-                {pick("小提示", "Tip")}
+            <div className="hidden flex-1 items-center gap-2 text-xs font-medium text-white/75 sm:flex">
+              <span className="border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-2.5 py-0.5 font-mono font-black text-[#7dd3fc]">
+                {pick("TIP", "TIP")}
               </span>
               <span>
                 {step.t === "kana-row"
@@ -694,30 +694,32 @@ function Completion({
       <TiltedCard
         imageSrc={cover}
         altText={title}
-        captionText={pick(`✨ 第 ${lessonNo} 课通关纪念卡`, `✨ Lesson ${lessonNo} Clear Card`)}
+        captionText={pick(`第 ${lessonNo} 课通关纪念卡`, `Lesson ${lessonNo} Clear Card`)}
         rotateAmplitude={11}
         scaleOnHover={1.03}
         className="h-[240px] w-full max-w-md sm:h-[260px]"
-        innerClassName="overflow-hidden rounded-[28px] border-[5px] border-white bg-ink shadow-[var(--shadow-lift)]"
+        innerClassName="keep-dark p5-shadow-lg overflow-hidden border-2 border-white bg-ink"
         overlayContent={
           <>
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/35 to-ink/15" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/94 via-[#060d1f]/40 to-[#060d1f]/18" />
             <div className="absolute inset-x-5 top-4 flex items-center justify-between">
-              <span className="rounded-full bg-sun px-3 py-1 text-xs font-black text-ink shadow-sm">
-                {pick(`★ CLEAR · 第 ${lessonNo} 课`, `★ CLEAR · LESSON ${lessonNo}`)}
+              <span className="-skew-x-12 border-2 border-[#050a18] bg-[#ffe135] px-3 py-1 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+                <span className="inline-block skew-x-12">
+                  {pick(`CLEAR // 第 ${lessonNo} 课`, `CLEAR // LESSON ${lessonNo}`)}
+                </span>
               </span>
-              <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white bg-white shadow-md">
+              <div className="h-12 w-12 overflow-hidden border-2 border-white bg-white shadow-[2px_2px_0_#ff2e5b]">
                 <img src="/art/chibi-welcome.webp" alt="Shio" className="h-full w-full scale-115 object-cover object-top" />
               </div>
             </div>
             <div className="absolute inset-x-5 bottom-5 text-left text-white">
-              <p className="jp text-xs font-bold text-sun" lang="ja">
+              <p className="jp font-mono text-xs font-black text-[#ffe135]" lang="ja">
                 よくできました！
               </p>
               <h1 className="jp mt-0.5 text-2xl font-black leading-snug [text-shadow:0_2px_10px_rgba(15,27,61,.65)]" lang="ja">
                 {title}
               </h1>
-              <p className="mt-1 text-xs text-white/80">
+              <p className="mt-1 font-mono text-xs text-white/82">
                 {pick(
                   `正确率 ${acc}% · 经验 +${result?.xp ?? 0} XP · 新增 ${result?.newItems ?? 0} 张记忆卡`,
                   `Accuracy ${acc}% · +${result?.xp ?? 0} XP · ${result?.newItems ?? 0} new SRS cards`
@@ -730,13 +732,13 @@ function Completion({
 
       <div className="mt-6 grid w-full max-w-md grid-cols-3 gap-3">
         {[
-          { k: pick("正确率", "Accuracy"), v: `${acc}%`, c: acc >= 80 ? "text-[#86efac]" : "text-sun" },
+          { k: pick("正确率", "Accuracy"), v: `${acc}%`, c: acc >= 80 ? "text-[#86efac]" : "text-[#ffe135]" },
           { k: pick("获得经验", "XP Earned"), v: `+${result?.xp ?? 0}`, c: "text-[#7dd3fc]" },
           { k: pick("加入复习", "SRS Cards"), v: `${result?.newItems ?? 0}`, c: "text-white" },
         ].map((x) => (
-          <div key={x.k} className="rounded-2xl border border-white/18 bg-[#0c1733]/85 py-3.5 shadow-lg backdrop-blur-xl">
-            <div className={`text-2xl font-black ${x.c}`}>{x.v}</div>
-            <div className="text-xs text-white/60">{x.k}</div>
+          <div key={x.k} className="p5-shadow-sm border-2 border-white/30 bg-[#060d1f]/95 py-3.5">
+            <div className={`font-mono text-2xl font-black ${x.c}`}>{x.v}</div>
+            <div className="text-xs font-bold text-white/65">{x.k}</div>
           </div>
         ))}
       </div>

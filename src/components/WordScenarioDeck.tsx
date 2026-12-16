@@ -78,7 +78,7 @@ export function WordScenarioDeck({
         onClick={(e) => e.stopPropagation()}
         className={`mt-2.5 flex flex-col gap-2 text-left ${className}`}
       >
-        {/* 场景切换胶囊 */}
+        {/* 场景切换锐利标签 */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {scenarios.map((s, idx) => {
             const active = idx === activeIdx;
@@ -87,13 +87,13 @@ export function WordScenarioDeck({
                 key={`${item.id}-c-${idx}`}
                 type="button"
                 onClick={(e) => selectScenario(idx, e)}
-                className={`shrink-0 cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-extrabold transition-all ${
+                className={`shrink-0 cursor-pointer border px-2.5 py-1 text-[11px] font-black transition-all ${
                   active
-                    ? "border-sun/70 bg-sun/20 text-white shadow-[0_0_12px_rgba(250,204,21,0.2)]"
-                    : "border-white/14 bg-white/[0.05] text-white/65 hover:border-white/30 hover:text-white"
+                    ? "border-[#ffe135] bg-[#ffe135] text-[#050a18]"
+                    : "border-white/20 bg-[#081228] text-white/75 hover:border-white/45 hover:text-white"
                 }`}
               >
-                <span className="mr-1 text-sun">{NUM_BADGE[idx] ?? idx + 1}</span>
+                <span className="mr-1 font-mono">{NUM_BADGE[idx] ?? idx + 1}</span>
                 {s.scene}
               </button>
             );
@@ -111,10 +111,10 @@ export function WordScenarioDeck({
               playCurrent(e);
             }
           }}
-          className="group flex cursor-pointer items-center gap-2.5 rounded-2xl border border-white/14 bg-white/[0.06] p-2.5 transition-colors hover:border-[#60a5fa]/50 hover:bg-white/[0.11]"
+          className="group flex cursor-pointer items-center gap-2.5 border-2 border-white/20 bg-[#081228] p-2.5 transition-colors hover:border-[#ffe135]"
         >
           <div
-            className={`relative shrink-0 overflow-hidden rounded-xl border border-white/20 bg-ink ${
+            className={`keep-dark relative shrink-0 overflow-hidden border border-white/25 bg-ink ${
               isSquareArt ? "h-16 w-16 aspect-square" : "h-14 w-[98px] aspect-video"
             }`}
           >
@@ -124,7 +124,7 @@ export function WordScenarioDeck({
               className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
               draggable={false}
             />
-            <span className="absolute bottom-1 left-1 rounded bg-ink/80 px-1 py-0.5 text-[9px] font-bold text-[#7dd3fc] backdrop-blur-sm">
+            <span className="absolute bottom-1 left-1 bg-[#060d1f]/88 px-1 py-0.5 font-mono text-[9px] font-bold text-[#7dd3fc]">
               {sc.register}
             </span>
           </div>
@@ -143,8 +143,8 @@ export function WordScenarioDeck({
         </div>
 
         {/* 语感贴士 */}
-        <div className="flex items-start gap-2 rounded-xl border border-sun/25 bg-sun/[0.07] px-2.5 py-2 text-[11px] leading-relaxed text-white/85">
-          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sun" />
+        <div className="flex items-start gap-2 border-l-4 border-[#ffe135] bg-[#081228] px-2.5 py-2 text-[11px] leading-relaxed text-white/85">
+          <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ffe135]" />
           <p className="line-clamp-2">{sc.nuance}</p>
         </div>
       </div>
@@ -160,11 +160,11 @@ export function WordScenarioDeck({
           <div className="flex items-center gap-1.5 text-sm font-black text-white">
             <Clapperboard className="h-4 w-4 text-[#7dd3fc]" />
             <span>{pick("一词多场景实战", "Multi-Scenario Usage")}</span>
-            <span className="rounded-full bg-brand/30 px-2 py-0.5 text-[11px] font-extrabold text-[#7dd3fc]">
-              {pick(`${scenarios.length} 种真实用法`, `${scenarios.length} Real Scenes`)}
+            <span className="border border-[#00d4ff]/45 bg-[#00d4ff]/15 px-2 py-0.5 font-mono text-[11px] font-black text-[#7dd3fc]">
+              {pick(`${scenarios.length} 种真实用法`, `${scenarios.length} SCENES`)}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full border border-sun/35 bg-sun/15 px-2.5 py-0.5 text-[11px] font-extrabold text-sun">
+          <span className="inline-flex items-center gap-1 border border-[#ffe135]/50 bg-[#ffe135]/15 px-2.5 py-0.5 font-mono text-[11px] font-black text-[#ffe135]">
             <Sparkles className="h-3 w-3" /> {sc.register}
           </span>
         </div>
@@ -178,15 +178,15 @@ export function WordScenarioDeck({
                 key={`${item.id}-sc-${idx}`}
                 type="button"
                 onClick={(e) => selectScenario(idx, e)}
-                className={`group flex cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 py-2 text-left text-xs font-extrabold transition-all ${
+                className={`group flex cursor-pointer items-center gap-1.5 border-2 px-2.5 py-2 text-left text-xs font-black transition-all ${
                   active
-                    ? "border-sun/70 bg-gradient-to-r from-sun/22 to-brand/25 text-white shadow-[0_6px_18px_rgba(250,204,21,0.16)]"
-                    : "border-white/12 bg-white/[0.04] text-white/70 hover:border-white/30 hover:bg-white/[0.09] hover:text-white"
+                    ? "border-[#ffe135] bg-[#ffe135] text-[#050a18] shadow-[2px_2px_0_#ff2e5b]"
+                    : "border-white/18 bg-[#081228] text-white/75 hover:border-white/45 hover:text-white"
                 }`}
               >
                 <span
-                  className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-black ${
-                    active ? "bg-sun text-ink" : "bg-white/12 text-white/70 group-hover:bg-white/20"
+                  className={`grid h-5 w-5 shrink-0 place-items-center font-mono text-[11px] font-black ${
+                    active ? "bg-[#050a18] text-[#ffe135]" : "bg-white/12 text-white/75"
                   }`}
                 >
                   {idx + 1}
@@ -208,11 +208,11 @@ export function WordScenarioDeck({
               playCurrent(e);
             }
           }}
-          className="group relative mt-3 cursor-pointer overflow-hidden rounded-2xl border border-white/20 bg-[#081229] shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-all hover:border-[#60a5fa]/60"
+          className="group relative mt-3 cursor-pointer overflow-hidden border-2 border-white/25 bg-[#081228] transition-all hover:border-[#ffe135]"
         >
           {isSquareArt ? (
-            /* 1:1 词卡原图：模糊氛围底 + 无裁切原生正方形展示框，彻底避免正方形塞进宽屏被切头截尾 */
-            <div className="relative overflow-hidden bg-[#081229] px-3.5 py-3.5 sm:px-4">
+            /* 1:1 词卡原图：模糊氛围底 + 无裁切原生正方形展示框 */
+            <div className="keep-dark relative overflow-hidden bg-[#081228] px-3.5 py-3.5 sm:px-4">
               <img
                 key={`${sc.image}-bg`}
                 src={sc.image}
@@ -221,10 +221,10 @@ export function WordScenarioDeck({
                 className="pointer-events-none absolute inset-0 h-full w-full scale-115 object-cover opacity-28 blur-md"
                 draggable={false}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081229]/75 via-[#081229]/72 to-[#081229]/90" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060d1f]/80 via-[#060d1f]/72 to-[#060d1f]/92" />
 
               <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
-                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-white/25 bg-ink shadow-[0_10px_28px_rgba(0,0,0,0.55)] sm:h-32 sm:w-32">
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden border-2 border-white/60 bg-ink shadow-[3px_3px_0_#050a18] sm:h-32 sm:w-32">
                   <img
                     key={sc.image}
                     src={sc.image}
@@ -236,7 +236,7 @@ export function WordScenarioDeck({
 
                 <div className="flex min-w-0 flex-1 flex-col justify-between gap-2.5 self-stretch py-0.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#081229]/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white backdrop-blur-md">
+                    <span className="inline-flex items-center gap-1 border border-white/30 bg-[#060d1f]/85 px-2.5 py-0.5 font-mono text-[11px] font-black text-white">
                       场景 {activeIdx + 1}/{scenarios.length} · {sc.scene}
                     </span>
                     <div onClick={(e) => e.stopPropagation()}>
@@ -266,8 +266,8 @@ export function WordScenarioDeck({
               </div>
             </div>
           ) : (
-            /* 16:9 原生电影宽屏场景图：按标准 16:9 宽屏画幅完整铺开 */
-            <div className="relative aspect-[16/9] max-h-[250px] w-full overflow-hidden">
+            /* 16:9 原生电影宽屏场景图 */
+            <div className="keep-dark relative aspect-[16/9] max-h-[250px] w-full overflow-hidden">
               <img
                 key={sc.image}
                 src={sc.image}
@@ -275,11 +275,11 @@ export function WordScenarioDeck({
                 className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081229] via-[#081229]/45 to-[#081229]/12" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f] via-[#060d1f]/45 to-[#060d1f]/12" />
 
               {/* 顶部角标 & 播音按钮 */}
               <div className="absolute inset-x-3 top-2.5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-[#081229]/80 px-2.5 py-0.5 text-[11px] font-extrabold text-white backdrop-blur-md">
+                <span className="inline-flex items-center gap-1 border border-white/30 bg-[#060d1f]/85 px-2.5 py-0.5 font-mono text-[11px] font-black text-white">
                   场景 {activeIdx + 1}/{scenarios.length} · {sc.scene}
                 </span>
                 <div onClick={(e) => e.stopPropagation()}>
@@ -310,25 +310,25 @@ export function WordScenarioDeck({
           )}
 
           {/* 译文条 */}
-          <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-white/[0.04] px-3.5 py-2.5">
+          <div className="flex items-center justify-between gap-2 border-t border-white/15 bg-[#060d1f] px-3.5 py-2.5">
             <span className="text-sm font-bold text-white/95">{sc.zh}</span>
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#7dd3fc] opacity-85 group-hover:opacity-100">
-              <Volume2 className="h-3.5 w-3.5" /> {pick("点击跟读", "Tap to Listen")}
+            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-black text-[#7dd3fc]">
+              <Volume2 className="h-3.5 w-3.5" /> {pick("点击跟读", "TAP TO LISTEN")}
             </span>
           </div>
         </div>
 
         {/* 汐老师口语化语感细讲 */}
-        <div className="mt-3 flex items-start gap-3 rounded-2xl border border-sun/25 bg-gradient-to-br from-sun/[0.09] via-white/[0.04] to-brand/[0.08] p-3.5">
-          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-sun/65 bg-white shadow-md">
+        <div className="mt-3 flex items-start gap-3 border-2 border-[#ffe135]/40 bg-[#081228] p-3.5">
+          <div className="h-10 w-10 shrink-0 overflow-hidden border-2 border-[#ffe135] bg-white">
             <img src="/art/chibi-study.webp" alt="汐老师" className="h-full w-full object-cover" draggable={false} />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5 text-[11px] font-black text-sun">
+            <div className="flex items-center gap-1.5 font-mono text-[11px] font-black text-[#ffe135]">
               <MessageCircleHeart className="h-3.5 w-3.5" />
-              <span>{pick("汐 · 语感细讲", "Shio · Nuance Notes")}</span>
+              <span>{pick("汐 · 语感细讲", "SHIO // NUANCE NOTES")}</span>
             </div>
-            <p className="mt-1 text-[13px] leading-relaxed text-white/88">{sc.nuance}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-white/90">{sc.nuance}</p>
           </div>
         </div>
       </div>

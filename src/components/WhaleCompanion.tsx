@@ -29,30 +29,30 @@ export function WhaleCompanion({
 }) {
   const toneCls =
     tone === "ok"
-      ? "border-ok/40 bg-ok/16"
+      ? "border-emerald-400/60 bg-ok/14"
       : tone === "bad"
-      ? "border-bad/40 bg-bad/16"
+      ? "border-[#ff2e5b]/60 bg-bad/14"
       : tone === "sun"
-      ? "border-sun/45 bg-sun/14"
-      : "border-white/16 bg-white/[0.07]";
+      ? "border-[#ffe135]/65 bg-[#ffe135]/12"
+      : "border-white/25 bg-[#081228]/90";
 
   const badgeCls =
     tone === "ok"
-      ? "bg-ok/25 text-[#86efac]"
+      ? "bg-emerald-400 text-[#050a18]"
       : tone === "bad"
-      ? "bg-bad/25 text-[#fda4af]"
+      ? "bg-[#ff2e5b] text-white"
       : tone === "sun"
-      ? "bg-sun text-ink"
-      : "bg-brand/30 text-[#7dd3fc]";
+      ? "bg-[#ffe135] text-[#050a18]"
+      : "bg-[#00d4ff] text-[#050a18]";
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl border backdrop-blur-md ${toneCls} ${
+      className={`flex items-center gap-3 border-2 ${toneCls} ${
         compact ? "px-3 py-2" : "px-3.5 py-2.5"
       }`}
     >
       <div
-        className={`shrink-0 overflow-hidden rounded-full border-2 border-white/75 bg-white shadow-md ${
+        className={`shrink-0 overflow-hidden border-2 border-white bg-white shadow-[2px_2px_0_#050a18] ${
           compact ? "h-10 w-10" : "h-13 w-13"
         }`}
       >
@@ -65,11 +65,11 @@ export function WhaleCompanion({
       </div>
       <div className="min-w-0 flex-1 text-left">
         {badge && (
-          <span className={`mb-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-black ${badgeCls}`}>
+          <span className={`mb-0.5 inline-block px-2 py-0.5 font-mono text-[10px] font-black ${badgeCls}`}>
             {badge}
           </span>
         )}
-        <p className={`leading-snug text-white/88 ${compact ? "text-xs" : "text-[13px]"}`}>{text}</p>
+        <p className={`leading-snug text-white/90 ${compact ? "text-xs" : "text-[13px]"}`}>{text}</p>
       </div>
     </div>
   );

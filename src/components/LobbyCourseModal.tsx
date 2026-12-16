@@ -234,13 +234,13 @@ export function LobbyCourseModal({ open, onClose }: { open: boolean; onClose: ()
             </Link>
 
             <div className="hidden items-center gap-2.5 md:flex">
-              <div className="h-[3px] w-20 overflow-hidden rounded-full bg-white/12">
+              <div className="h-1.5 w-20 overflow-hidden bg-white/15">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-sun transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-[#00d4ff] to-[#ffe135] transition-all duration-500"
                   style={{ width: `${totalPct}%` }}
                 />
               </div>
-              <span className="font-mono text-xs font-semibold tabular-nums text-white/65">
+              <span className="font-mono text-xs font-black tabular-nums text-white/70">
                 {String(ov.doneCount).padStart(2, "0")} / {ov.totalLessons}
               </span>
             </div>
@@ -249,7 +249,7 @@ export function LobbyCourseModal({ open, onClose }: { open: boolean; onClose: ()
               type="button"
               onClick={onClose}
               aria-label="关闭课程目录"
-              className="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-white/12 bg-white/[0.04] text-white/70 transition-colors hover:border-white/30 hover:bg-white/12 hover:text-white"
+              className="grid h-8 w-8 cursor-pointer place-items-center border border-white/30 bg-[#081228] text-white/80 transition-colors hover:border-[#ffe135] hover:bg-[#ffe135] hover:text-[#050a18]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -378,7 +378,7 @@ function StageMilestoneHub({ level, onNavigate }: { level: StageKey; onNavigate:
   const cfg = map[level];
 
   return (
-    <section className="rounded-2xl border border-[#ffe135]/30 bg-gradient-to-r from-[#0c1a38]/95 via-[#101c3d]/90 to-[#141738]/95 p-4">
+    <section className="border-2 border-[#ffe135]/40 bg-[#081228]/95 p-4 shadow-[4px_4px_0_rgba(5,10,24,0.85)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-[11px] font-black tracking-wider text-[#ffe135]">
           ★ STAGE MILESTONE // {pick("本阶段联动闭环 · 告别割裂学习", "CONNECTED STAGE MILESTONES")}
@@ -473,17 +473,17 @@ function LessonRow({
     <Link
       href={`/lesson/${lesson.id}`}
       onClick={onNavigate}
-      className={`group relative flex items-center justify-between gap-4 rounded-xl py-3 pl-3.5 pr-3 transition-colors ${
+      className={`group relative flex items-center justify-between gap-4 py-3 pl-3.5 pr-3 transition-colors ${
         current
-          ? "bg-sun/[0.08] hover:bg-sun/[0.13]"
-          : "hover:bg-white/[0.045]"
+          ? "bg-[#ffe135]/[0.09] hover:bg-[#ffe135]/[0.15]"
+          : "hover:bg-white/[0.05]"
       }`}
     >
       {/* 当前推荐课的暖金左细线 */}
       {current && (
         <span
           aria-hidden
-          className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-sun shadow-[0_0_12px_rgba(250,204,21,0.65)]"
+          className="absolute inset-y-1.5 left-0 w-[3px] bg-[#ffe135]"
         />
       )}
 
@@ -491,16 +491,16 @@ function LessonRow({
       <div className="flex min-w-0 flex-1 items-center gap-3.5">
         <div className="flex w-7 shrink-0 items-center justify-center">
           {done ? (
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-ok/18 text-[#6ee7b7]">
+            <span className="grid h-5 w-5 place-items-center border border-emerald-400/50 bg-ok/18 text-[#6ee7b7]">
               <Check className="h-3 w-3" strokeWidth={3} />
             </span>
           ) : current ? (
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-sun text-[#0b132b] shadow-sm">
+            <span className="grid h-6 w-6 place-items-center border border-[#050a18] bg-[#ffe135] text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
               <Play className="ml-0.5 h-3 w-3 fill-current" />
             </span>
           ) : (
             <span
-              className="font-mono text-xs font-bold tabular-nums text-white/42 transition-colors group-hover:text-white/85"
+              className="font-mono text-xs font-bold tabular-nums text-white/45 transition-colors group-hover:text-white/90"
             >
               {numStr}
             </span>
@@ -522,12 +522,12 @@ function LessonRow({
               {locLessonTitle(lesson.id, lesson.title, locale)}
             </span>
             {current && (
-              <span className="shrink-0 rounded-full bg-sun/20 px-2 py-0.5 text-[10px] font-extrabold text-sun">
+              <span className="shrink-0 bg-[#ffe135] px-2 py-0.5 font-mono text-[10px] font-black text-[#050a18]">
                 {pick("下一课", "NEXT")}
               </span>
             )}
           </div>
-          <p className="mt-0.5 truncate text-xs text-white/50 group-hover:text-white/68">
+          <p className="mt-0.5 truncate text-xs text-white/52 group-hover:text-white/70">
             {locLessonGoal(lesson.id, lesson.goal, locale)}
           </p>
         </div>
@@ -539,7 +539,7 @@ function LessonRow({
           {previews.map((tok) => (
             <span
               key={tok}
-              className="jp rounded-md bg-white/[0.05] px-2 py-0.5 text-[11px] font-medium text-white/62 transition-colors group-hover:bg-white/[0.1] group-hover:text-white/90"
+              className="jp border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[11px] font-medium text-white/68 transition-colors group-hover:border-white/30 group-hover:text-white"
               lang="ja"
             >
               {tok}
@@ -550,17 +550,17 @@ function LessonRow({
 
       {/* 右：极简时长 + 进入提示 */}
       <div className="flex shrink-0 items-center gap-3">
-        <span className="font-mono text-[11px] tabular-nums text-white/38">{lesson.minutes}m</span>
+        <span className="font-mono text-[11px] tabular-nums text-white/42">{lesson.minutes}m</span>
         {current ? (
           <span
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-black text-[#0b132b] transition-transform group-hover:translate-x-0.5"
+            className="inline-flex items-center gap-1 border border-[#050a18] px-2.5 py-1 font-mono text-[11px] font-black text-[#050a18] transition-transform group-hover:translate-x-0.5"
             style={{ backgroundColor: accent }}
           >
-            {pick("开始", "Start")}
+            {pick("开始", "START")}
             <ArrowRight className="h-3 w-3" />
           </span>
         ) : (
-          <ArrowRight className="h-3.5 w-3.5 text-white/28 transition-all group-hover:translate-x-0.5 group-hover:text-white/85" />
+          <ArrowRight className="h-3.5 w-3.5 text-white/30 transition-all group-hover:translate-x-0.5 group-hover:text-white/85" />
         )}
       </div>
     </Link>

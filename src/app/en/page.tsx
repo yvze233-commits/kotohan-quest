@@ -77,94 +77,104 @@ export default function EnHomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(EN_HOME_JSON_LD) }}
       />
 
-      {/* Hero Section */}
-      <section className="rounded-2xl border border-white/15 bg-gradient-to-br from-[#0b1736] via-[#081228] to-[#060d1f] p-6 sm:p-10">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#ffe135]/40 bg-[#ffe135]/15 px-3 py-1 font-mono text-xs font-black text-[#ffe135]">
-          <Sparkles className="h-3.5 w-3.5" /> 100% FREE · ZERO LOGIN · 6,893 NATIVE 3.0 AUDIO CLIPS
-        </div>
-        <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">
-          Learn Japanese Free Online — From Hiragana to JLPT N3
-        </h1>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-          <strong>KUJIRA</strong> is a free, zero-signup interactive Japanese self-study platform built for both desktop
-          and mobile browsers. Combine <strong>104 Hiragana &amp; Katakana</strong>, <strong>73 guided lessons</strong>,{" "}
-          <strong>512 real-life Japan travel words</strong>, an interactive <strong>verb conjugation &amp; particle lab</strong>,{" "}
-          <strong>JLPT N5 / N4 / N3 mock exams</strong>, and <strong>mora-synced Japanese music videos</strong>—powered by{" "}
-          <strong>6,893 studio-quality pre-generated Japanese MP3 voices</strong> (zero robotic browser TTS).
-        </p>
+      {/* Hero Section — Sharp P5 Comic Editorial Banner */}
+      <section className="p5-shadow-lg relative overflow-hidden border-2 border-white bg-[#081228] p-6 sm:p-10">
+        <div className="p5-halftone pointer-events-none absolute inset-0 opacity-20" />
+        <div className="relative z-10">
+          <div className="inline-flex -skew-x-12 items-center border-2 border-[#050a18] bg-[#ffe135] px-3 py-1 font-mono text-xs font-black text-[#050a18] shadow-[3px_3px_0_#ff2e5b]">
+            <span className="inline-flex skew-x-12 items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-[#ff2e5b]" /> 100% FREE · ZERO LOGIN · 6,893 NATIVE 3.0 AUDIO CLIPS
+            </span>
+          </div>
+          <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">
+            Learn Japanese Free Online — From Hiragana to JLPT N3
+          </h1>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            <strong>KUJIRA</strong> is a free, zero-signup interactive Japanese self-study platform built for both desktop
+            and mobile browsers. Combine <strong>104 Hiragana &amp; Katakana</strong>, <strong>73 guided lessons</strong>,{" "}
+            <strong>512 real-life Japan travel words</strong>, an interactive <strong>verb conjugation &amp; particle lab</strong>,{" "}
+            <strong>JLPT N5 / N4 / N3 mock exams</strong>, and <strong>mora-synced Japanese music videos</strong>—powered by{" "}
+            <strong>6,893 studio-quality pre-generated Japanese MP3 voices</strong> (zero robotic browser TTS).
+          </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/?lang=en"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ffe135] px-5 py-3 text-sm font-black text-[#050a18] transition-colors hover:bg-white"
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>Start Learning Free (English UI)</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link
-            href="/en/library"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-[#7dd3fc] hover:text-[#7dd3fc]"
-          >
-            <span>Browse 104 Kana Chart</span>
-          </Link>
-          <Link
-            href="/en/exam"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-[#7dd3fc] hover:text-[#7dd3fc]"
-          >
-            <span>Try JLPT N5–N3 Mock Exam</span>
-          </Link>
-        </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/?lang=en"
+              className="inline-flex items-center gap-2 border-2 border-[#050a18] bg-[#ffe135] px-5 py-3 font-mono text-sm font-black text-[#050a18] shadow-[4px_4px_0_#ff2e5b] transition-all hover:-translate-y-0.5 hover:bg-white"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>Start Learning Free (English UI)</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/en/library"
+              className="inline-flex items-center gap-2 border-2 border-white/35 bg-[#060d1f] px-5 py-3 text-sm font-black text-white transition-colors hover:border-[#00d4ff] hover:text-[#7dd3fc]"
+            >
+              <span>Browse 104 Kana Chart</span>
+            </Link>
+            <Link
+              href="/en/exam"
+              className="inline-flex items-center gap-2 border-2 border-white/35 bg-[#060d1f] px-5 py-3 text-sm font-black text-white transition-colors hover:border-[#ffe135] hover:text-[#ffe135]"
+            >
+              <span>Try JLPT N5–N3 Mock Exam</span>
+            </Link>
+          </div>
 
-        {/* Key Numbers Strip */}
-        <div className="mt-8 grid grid-cols-2 gap-3 border-t border-white/12 pt-6 sm:grid-cols-4">
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div className="font-mono text-2xl font-black text-[#ffe135]">6,893</div>
-            <div className="mt-0.5 text-xs text-slate-300">Native 3.0 MP3 voice clips (174 MB)</div>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div className="font-mono text-2xl font-black text-[#7dd3fc]">73</div>
-            <div className="mt-0.5 text-xs text-slate-300">Structured lessons (Kana → N3)</div>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div className="font-mono text-2xl font-black text-emerald-300">512</div>
-            <div className="mt-0.5 text-xs text-slate-300">Japan travel &amp; daily-life words</div>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-            <div className="font-mono text-2xl font-black text-rose-300">4 Themes</div>
-            <div className="mt-0.5 text-xs text-slate-300">Anime RPG + Stealth Paper/Slate</div>
+          {/* Key Numbers Strip */}
+          <div className="mt-8 grid grid-cols-2 gap-3 border-t-2 border-white/15 pt-6 sm:grid-cols-4">
+            <div className="border-2 border-white/20 bg-[#060d1f] p-3.5">
+              <div className="font-mono text-2xl font-black text-[#ffe135]">6,893</div>
+              <div className="mt-0.5 text-xs text-slate-300">Native 3.0 MP3 voice clips (174 MB)</div>
+            </div>
+            <div className="border-2 border-white/20 bg-[#060d1f] p-3.5">
+              <div className="font-mono text-2xl font-black text-[#7dd3fc]">73</div>
+              <div className="mt-0.5 text-xs text-slate-300">Structured lessons (Kana → N3)</div>
+            </div>
+            <div className="border-2 border-white/20 bg-[#060d1f] p-3.5">
+              <div className="font-mono text-2xl font-black text-emerald-300">512</div>
+              <div className="mt-0.5 text-xs text-slate-300">Japan travel &amp; daily-life words</div>
+            </div>
+            <div className="border-2 border-white/20 bg-[#060d1f] p-3.5">
+              <div className="font-mono text-2xl font-black text-[#ff2e5b]">4 Themes</div>
+              <div className="mt-0.5 text-xs text-slate-300">Anime RPG + Stealth Paper/Slate</div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 6 Core Study Modules */}
       <section className="mt-10">
-        <h2 className="text-xl font-black text-white sm:text-2xl">Everything You Need to Master Japanese in One Place</h2>
+        <div className="flex items-center gap-2.5">
+          <span className="-skew-x-12 border border-[#050a18] bg-[#00d4ff] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#050a18]">
+            <span className="inline-block skew-x-12">MODULES</span>
+          </span>
+          <h2 className="text-xl font-black text-white sm:text-2xl">Everything You Need to Master Japanese in One Place</h2>
+        </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {modules.map((m) => {
             const Icon = m.icon;
             return (
               <div
                 key={m.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/15 bg-[#081228] p-5 transition-colors hover:border-[#7dd3fc]/60"
+                className="p5-shadow-sm flex flex-col justify-between border-2 border-white/25 bg-[#081228] p-5 transition-all hover:-translate-y-0.5 hover:border-[#ffe135]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-[#ffe135]">
+                    <span className="grid h-9 w-9 place-items-center border border-white/25 bg-[#060d1f] text-[#ffe135]">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
-                    <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] font-black text-[#7dd3fc]">
+                    <span className="border border-[#00d4ff]/40 bg-[#00d4ff]/12 px-2 py-0.5 font-mono text-[10px] font-black text-[#7dd3fc]">
                       {m.badge}
                     </span>
                   </div>
                   <h3 className="mt-3 text-base font-black text-white">{m.title}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{m.desc}</p>
                 </div>
-                <div className="mt-4 flex items-center gap-3 pt-2 text-xs font-bold">
+                <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3 text-xs font-black">
                   <Link href={m.href} className="text-[#7dd3fc] hover:underline">
                     Read Guide
                   </Link>
-                  <span className="text-white/25">·</span>
+                  <span className="text-white/25">/</span>
                   <Link href={m.launch} className="inline-flex items-center gap-1 text-[#ffe135] hover:underline">
                     Practice Interactive <ArrowRight className="h-3 w-3" />
                   </Link>
@@ -176,9 +186,11 @@ export default function EnHomePage() {
       </section>
 
       {/* Audio Engine Highlight */}
-      <section className="mt-10 rounded-2xl border border-[#00d4ff]/30 bg-[#091632] p-6">
-        <div className="flex items-start gap-3">
-          <Headphones className="mt-1 h-6 w-6 shrink-0 text-[#7dd3fc]" />
+      <section className="p5-shadow-sm mt-10 border-2 border-[#00d4ff]/60 bg-[#081228] p-6">
+        <div className="flex items-start gap-3.5">
+          <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#00d4ff] bg-[#060d1f] text-[#7dd3fc]">
+            <Headphones className="h-5 w-5" />
+          </span>
           <div>
             <h2 className="text-lg font-black text-white">Studio-Grade 3.0 Japanese Pronunciation — Zero Robotic TTS</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
@@ -194,26 +206,31 @@ export default function EnHomePage() {
 
       {/* Curriculum Roadmap Table */}
       <section className="mt-10">
-        <h2 className="text-xl font-black text-white sm:text-2xl">Complete Japanese Learning Roadmap (Beginner to JLPT N3)</h2>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-white/15 bg-[#081228]">
+        <div className="flex items-center gap-2.5">
+          <span className="-skew-x-12 border border-[#050a18] bg-[#ffe135] px-2.5 py-0.5 font-mono text-[11px] font-black text-[#050a18]">
+            <span className="inline-block skew-x-12">ROADMAP</span>
+          </span>
+          <h2 className="text-xl font-black text-white sm:text-2xl">Complete Japanese Learning Roadmap (Beginner to JLPT N3)</h2>
+        </div>
+        <div className="p5-shadow-sm mt-4 overflow-x-auto border-2 border-white/25 bg-[#081228]">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-white/15 bg-white/5 text-slate-200">
-                <th className="px-4 py-3 font-black">Stage</th>
-                <th className="px-4 py-3 font-black">Curriculum Scope</th>
-                <th className="px-4 py-3 font-black">Estimated Pace</th>
-                <th className="px-4 py-3 font-black">Start</th>
+              <tr className="border-b-2 border-white/20 bg-[#060d1f] font-mono text-slate-200">
+                <th className="px-4 py-3 font-black">STAGE</th>
+                <th className="px-4 py-3 font-black">CURRICULUM SCOPE</th>
+                <th className="px-4 py-3 font-black">PACE</th>
+                <th className="px-4 py-3 font-black">START</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-slate-300">
               {roadmap.map((r) => (
-                <tr key={r.stage}>
-                  <td className="whitespace-nowrap px-4 py-3 font-bold text-white">{r.stage}</td>
+                <tr key={r.stage} className="hover:bg-white/[0.03]">
+                  <td className="whitespace-nowrap px-4 py-3 font-black text-white">{r.stage}</td>
                   <td className="px-4 py-3">{r.scope}</td>
-                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#7dd3fc]">{r.time}</td>
+                  <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-bold text-[#7dd3fc]">{r.time}</td>
                   <td className="whitespace-nowrap px-4 py-3">
-                    <Link href={r.href} className="font-bold text-[#ffe135] hover:underline">
-                      Open →
+                    <Link href={r.href} className="font-mono font-black text-[#ffe135] hover:underline">
+                      OPEN →
                     </Link>
                   </td>
                 </tr>
@@ -225,23 +242,28 @@ export default function EnHomePage() {
 
       {/* English FAQ */}
       <section className="mt-10">
-        <h2 className="text-xl font-black text-white sm:text-2xl">Frequently Asked Questions</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-white/15 bg-[#081228] p-4">
+        <div className="flex items-center gap-2.5">
+          <span className="-skew-x-12 border border-[#050a18] bg-[#ff2e5b] px-2.5 py-0.5 font-mono text-[11px] font-black text-white">
+            <span className="inline-block skew-x-12">FAQ</span>
+          </span>
+          <h2 className="text-xl font-black text-white sm:text-2xl">Frequently Asked Questions</h2>
+        </div>
+        <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
+          <div className="p5-shadow-sm border-2 border-white/25 bg-[#081228] p-4">
             <h3 className="text-sm font-black text-[#ffe135]">How long does it take to learn Hiragana &amp; Katakana?</h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
               Spending 10–15 minutes per day with KUJIRA&apos;s audio chart, visual mnemonics, and SRS flashcards lets most
               beginners read all 104 Hiragana and Katakana characters fluently within 7 to 10 days.
             </p>
           </div>
-          <div className="rounded-xl border border-white/15 bg-[#081228] p-4">
+          <div className="p5-shadow-sm border-2 border-white/25 bg-[#081228] p-4">
             <h3 className="text-sm font-black text-[#ffe135]">Can I use KUJIRA discreetly at work or on the train?</h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
               Yes! Tap the Theme Switcher in the top bar to switch between Anime RPG themes (P5 / Future Synth) and clean
               Minimal Card modes (<strong>MUJI Paper Light</strong> &amp; <strong>Linear Slate Dark</strong>) with zero anime sprites.
             </p>
           </div>
-          <div className="rounded-xl border border-white/15 bg-[#081228] p-4">
+          <div className="p5-shadow-sm border-2 border-white/25 bg-[#081228] p-4">
             <h3 className="text-sm font-black text-[#ffe135]">Is everything really free with no signup?</h3>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
               100% free. All 73 lessons, 512 vocabulary cards, grammar drills, JLPT N5–N3 mock exams, and 6,893 voice

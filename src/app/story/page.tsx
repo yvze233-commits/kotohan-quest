@@ -292,7 +292,11 @@ export default function StoryHubPage() {
             <button
               type="button"
               onClick={() => speakGalgame("shio", GAL_OUTFITS.default.previewLine.shio.kana, slow)}
-              className="group flex cursor-pointer flex-col items-center rounded-3xl border border-white/25 bg-[#0c1733]/65 p-3.5 text-center text-white backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-[#60a5fa] hover:bg-[#0c1733]/85"
+              className={`keep-dark group flex cursor-pointer flex-col items-center border-2 p-3.5 text-center text-white backdrop-blur-xl transition-all hover:-translate-y-1 ${
+                isVocal
+                  ? "vocal-chamfer-sm border-[#39c5bb]/60 bg-[#061822]/85 hover:border-[#7ef9ff]"
+                  : "p5-shadow-sm border-white/45 bg-[#060d1f]/85 hover:border-[#00d4ff]"
+              }`}
             >
               <img
                 src={spriteSrc("shio", "smile", "default")}
@@ -303,15 +307,15 @@ export default function StoryHubPage() {
                 <span>鲸鱼娘 · 汐</span>
                 <Volume2 className="h-3.5 w-3.5 text-[#7dd3fc] transition-transform group-hover:scale-125" />
               </div>
-              <span className="mt-0.5 rounded-full bg-brand/85 px-2 py-0.5 text-[10px] font-bold">
+              <span className="mt-0.5 bg-[#00d4ff] px-2 py-0.5 font-mono text-[10px] font-black text-[#050a18]">
                 Lv.{shioRank.level} {shioRank.title}
               </span>
               <div className="mt-2 w-full space-y-1">
-                <div className="inline-flex items-center gap-1 text-xs font-black text-[#7dd3fc]">
+                <div className="inline-flex items-center gap-1 font-mono text-xs font-black text-[#7dd3fc]">
                   <Heart className="h-3.5 w-3.5 fill-current" /> 好感度 {affinity.shio}
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/18">
-                  <div className="h-full rounded-full bg-[#60a5fa]" style={{ width: `${shioRank.pct}%` }} />
+                <div className="h-1.5 w-full overflow-hidden bg-white/18">
+                  <div className="h-full bg-[#00d4ff]" style={{ width: `${shioRank.pct}%` }} />
                 </div>
               </div>
             </button>
@@ -319,7 +323,11 @@ export default function StoryHubPage() {
             <button
               type="button"
               onClick={() => speakGalgame("phoebe", GAL_OUTFITS.default.previewLine.phoebe.kana, slow)}
-              className="group flex cursor-pointer flex-col items-center rounded-3xl border border-white/25 bg-[#0c1733]/65 p-3.5 text-center text-white backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-[#c084fc] hover:bg-[#0c1733]/85"
+              className={`keep-dark group flex cursor-pointer flex-col items-center border-2 p-3.5 text-center text-white backdrop-blur-xl transition-all hover:-translate-y-1 ${
+                isVocal
+                  ? "vocal-chamfer-sm border-[#ff3b9a]/60 bg-[#061822]/85 hover:border-[#ff85c0]"
+                  : "p5-shadow-sm border-white/45 bg-[#060d1f]/85 hover:border-[#c084fc]"
+              }`}
             >
               <img
                 src={spriteSrc("phoebe", "smile", "default")}
@@ -330,15 +338,15 @@ export default function StoryHubPage() {
                 <span>菲比</span>
                 <Volume2 className="h-3.5 w-3.5 text-[#d8b4fe] transition-transform group-hover:scale-125" />
               </div>
-              <span className="mt-0.5 rounded-full bg-[#7c3aed]/85 px-2 py-0.5 text-[10px] font-bold">
+              <span className="mt-0.5 bg-[#a855f7] px-2 py-0.5 font-mono text-[10px] font-black text-white">
                 Lv.{phoebeRank.level} {phoebeRank.title}
               </span>
               <div className="mt-2 w-full space-y-1">
-                <div className="inline-flex items-center gap-1 text-xs font-black text-[#d8b4fe]">
+                <div className="inline-flex items-center gap-1 font-mono text-xs font-black text-[#d8b4fe]">
                   <Heart className="h-3.5 w-3.5 fill-current" /> 好感度 {affinity.phoebe}
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/18">
-                  <div className="h-full rounded-full bg-[#c084fc]" style={{ width: `${phoebeRank.pct}%` }} />
+                <div className="h-1.5 w-full overflow-hidden bg-white/18">
+                  <div className="h-full bg-[#c084fc]" style={{ width: `${phoebeRank.pct}%` }} />
                 </div>
               </div>
             </button>
@@ -353,8 +361,8 @@ export default function StoryHubPage() {
             <h2 className="text-xl font-black text-white">纪念 CG 3D 收藏图鉴</h2>
             <p className="text-xs text-white/65">通关对应话数即可解锁可 3D 倾斜把玩的专属海街动画纪念 CG。</p>
           </div>
-          <span className="rounded-full border border-sun/35 bg-sun/15 px-3 py-1 text-xs font-black text-sun">
-            {unlockedCgs.length} / {GAL_EPISODES.length} 已解锁
+          <span className="border-2 border-[#ffe135]/60 bg-[#ffe135]/15 px-3 py-1 font-mono text-xs font-black text-[#ffe135]">
+            {unlockedCgs.length} / {GAL_EPISODES.length} UNLOCKED
           </span>
         </div>
 
@@ -366,10 +374,10 @@ export default function StoryHubPage() {
                 <Link
                   key={ep.rewardCg.id}
                   href={`/story/${ep.id}`}
-                  className="group relative flex h-40 flex-col items-center justify-center overflow-hidden rounded-[22px] border border-dashed border-white/22 bg-[#0c1733]/70 p-4 text-center backdrop-blur-xl transition-all hover:border-sun/65 hover:bg-[#112046]/85"
+                  className="group relative flex h-40 flex-col items-center justify-center overflow-hidden border-2 border-dashed border-white/25 bg-[#081228]/90 p-4 text-center transition-all hover:border-[#ffe135]"
                 >
-                  <Lock className="h-6 w-6 text-white/45 group-hover:text-sun" />
-                  <div className="mt-2 text-sm font-black text-white/85">第 {ep.no} 话通关解锁</div>
+                  <Lock className="h-6 w-6 text-white/45 group-hover:text-[#ffe135]" />
+                  <div className="mt-2 text-sm font-black text-white/88">第 {ep.no} 话通关解锁</div>
                   <div className="mt-0.5 line-clamp-1 text-xs text-white/55">{ep.rewardCg.title}</div>
                 </Link>
               );
@@ -379,15 +387,15 @@ export default function StoryHubPage() {
                 key={ep.rewardCg.id}
                 imageSrc={ep.rewardCg.image}
                 altText={ep.rewardCg.title}
-                captionText={`✨ 第 ${ep.no} 话纪念 CG`}
+                captionText={`第 ${ep.no} 话纪念 CG`}
                 rotateAmplitude={10}
                 scaleOnHover={1.03}
                 className="h-40 w-full"
-                innerClassName="overflow-hidden rounded-[22px] border-2 border-white/30 bg-ink shadow-[0_16px_40px_rgba(0,0,0,0.5)]"
+                innerClassName="keep-dark p5-shadow-sm overflow-hidden border-2 border-white/60 bg-ink"
                 overlayContent={
                   <>
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/25 to-transparent" />
-                    <div className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-ok text-white shadow">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/94 via-[#060d1f]/25 to-transparent" />
+                    <div className="absolute right-3 top-3 grid h-6 w-6 place-items-center bg-emerald-400 text-[#050a18]">
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
                     </div>
                     <div className="absolute inset-x-3.5 bottom-3 text-left text-white">
@@ -403,10 +411,16 @@ export default function StoryHubPage() {
       </section>
 
       {/* 剧情生词本（含空态引导） */}
-      <section className="rounded-[24px] border border-white/18 bg-[#0c1733]/80 p-5 shadow-[0_14px_38px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+      <section
+        className={`p-5 ${
+          isVocal
+            ? "vocal-chamfer border border-[#39c5bb]/45 bg-[#061822]/92"
+            : "p5-shadow border-2 border-white/30 bg-[#060d1f]/95"
+        }`}
+      >
         <div className="mb-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-black text-white">
-            <Bookmark className="h-4 w-4 text-sun" /> 剧情生词本（{savedVocab.length}）
+            <Bookmark className="h-4 w-4 text-[#ffe135]" /> 剧情生词本（{savedVocab.length}）
           </div>
           <span className="text-[11px] font-semibold text-white/55">在剧场左下/右下词卡点击收藏按钮自动收入</span>
         </div>
@@ -418,7 +432,7 @@ export default function StoryHubPage() {
                 key={v.jp}
                 type="button"
                 onClick={() => speakGalgameVocab(v.kana, slow)}
-                className="flex cursor-pointer items-center justify-between gap-2 rounded-2xl border border-white/14 bg-white/[0.06] px-3.5 py-2.5 text-left transition-colors hover:border-[#60a5fa]/50 hover:bg-white/[0.12]"
+                className="flex cursor-pointer items-center justify-between gap-2 border-2 border-white/18 bg-[#081228] px-3.5 py-2.5 text-left transition-colors hover:border-[#ffe135]"
               >
                 <div className="min-w-0">
                   <div className="flex items-baseline gap-1.5">
@@ -429,20 +443,20 @@ export default function StoryHubPage() {
                       {v.kana}
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-sun">{v.zh}</div>
+                  <div className="text-xs font-black text-[#ffe135]">{v.zh}</div>
                 </div>
                 <Volume2 className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
               </button>
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-dashed border-white/18 bg-white/[0.03] px-4 py-5 text-center sm:flex-row sm:text-left">
-            <p className="text-xs leading-relaxed text-white/70">
+          <div className="flex flex-col items-center justify-between gap-3 border-2 border-dashed border-white/20 bg-[#081228]/70 px-4 py-5 text-center sm:flex-row sm:text-left">
+            <p className="text-xs leading-relaxed text-white/75">
               还没有收藏剧情生词。进入任意一话海街物语，点击右下角「词库」或精讲弹窗右上角的书签按钮即可永久收录！
             </p>
             <Link
               href={`/story/${nextEp.id}`}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-black text-ink transition-transform hover:scale-[1.03]"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 border-2 border-[#050a18] bg-[#ffe135] px-4 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b] hover:bg-white"
             >
               <Play className="h-3.5 w-3.5 fill-current" /> 去剧场收藏
             </Link>
@@ -451,11 +465,17 @@ export default function StoryHubPage() {
       </section>
 
       {/* 海街场景服饰与动态动作图鉴 */}
-      <section className="overflow-hidden rounded-[28px] border border-white/18 bg-[#0c1733]/82 shadow-[0_18px_46px_rgba(0,0,0,0.45)] backdrop-blur-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 px-5 py-4 sm:px-6">
+      <section
+        className={`overflow-hidden ${
+          isVocal
+            ? "vocal-chamfer border border-[#39c5bb]/45 bg-[#061822]/92"
+            : "p5-shadow-lg border-2 border-white/35 bg-[#060d1f]/95"
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-white/15 px-5 py-4 sm:px-6">
           <div>
             <div className="flex items-center gap-2 text-lg font-black text-white">
-              <Shirt className="h-5 w-5 text-[#f472b6]" /> 海街场景服饰 & 动态动作图鉴
+              <Shirt className="h-5 w-5 text-[#ff3b9a]" /> 海街场景服饰 & 动态动作图鉴
             </div>
             <p className="text-xs text-white/62">
               每套服饰均与对应剧情场景严格绑定、自动登场不穿帮；点选标签可预览动态 GIF 动作并试听高情感台词。
@@ -470,8 +490,12 @@ export default function StoryHubPage() {
                   key={ok}
                   type="button"
                   onClick={() => setPreviewOutfit(ok)}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-extrabold transition-all ${
-                    active ? "bg-white text-ink shadow-sm" : "bg-white/10 text-white/80 hover:bg-white/18 hover:text-white"
+                  className={`cursor-pointer border px-3 py-1.5 text-xs font-black transition-all ${
+                    active
+                      ? isVocal
+                        ? "border-[#7ef9ff] bg-[#39c5bb] text-[#05141c]"
+                        : "border-[#050a18] bg-[#ffe135] text-[#050a18] shadow-[2px_2px_0_#ff2e5b]"
+                      : "border-white/20 bg-[#081228] text-white/80 hover:border-white/50 hover:text-white"
                   }`}
                 >
                   {info.emoji} {info.shortName}
@@ -481,7 +505,7 @@ export default function StoryHubPage() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden">
+        <div className="keep-dark relative overflow-hidden">
           <img
             key={previewOutfit}
             src={OUTFIT_BG[previewOutfit]}
@@ -489,13 +513,13 @@ export default function StoryHubPage() {
             className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
             draggable={false}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/92 via-[#060d1f]/45 to-[#060d1f]/30" />
 
           <div className="relative grid items-end gap-4 p-5 sm:grid-cols-[1fr_1fr_0.95fr] sm:p-6">
             <button
               type="button"
               onClick={() => speakGalgame("shio", activeOutfitMeta.previewLine.shio.kana, slow)}
-              className="group flex cursor-pointer flex-col items-center rounded-2xl border border-white/30 bg-ink/55 p-3 text-center text-white backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#60a5fa] hover:bg-ink/70"
+              className="group flex cursor-pointer flex-col items-center border-2 border-white/35 bg-[#060d1f]/70 p-3 text-center text-white backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#00d4ff]"
             >
               <img
                 key={`shio-${previewOutfit}`}
@@ -513,7 +537,7 @@ export default function StoryHubPage() {
             <button
               type="button"
               onClick={() => speakGalgame("phoebe", activeOutfitMeta.previewLine.phoebe.kana, slow)}
-              className="group flex cursor-pointer flex-col items-center rounded-2xl border border-white/30 bg-ink/55 p-3 text-center text-white backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#c084fc] hover:bg-ink/70"
+              className="group flex cursor-pointer flex-col items-center border-2 border-white/35 bg-[#060d1f]/70 p-3 text-center text-white backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#c084fc]"
             >
               <img
                 key={`phoebe-${previewOutfit}`}
@@ -528,16 +552,16 @@ export default function StoryHubPage() {
               <p className="mt-0.5 text-[11px] text-white/80">{activeOutfitMeta.phoebeDesc}</p>
             </button>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-white/30 bg-ink/75 p-4 text-left text-white shadow-xl backdrop-blur-xl">
+            <div className="flex flex-col justify-between border-2 border-white/35 bg-[#060d1f]/88 p-4 text-left text-white backdrop-blur-xl">
               <div>
                 <span
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-black text-white"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 font-mono text-[11px] font-black text-white"
                   style={{ backgroundColor: activeOutfitMeta.accent }}
                 >
                   {activeOutfitMeta.emoji} {activeOutfitMeta.name}
                 </span>
                 <div className="mt-2 text-xs font-bold text-[#7dd3fc]">固定出场场景：{activeOutfitMeta.scenes}</div>
-                <div className="mt-2.5 space-y-1.5 rounded-xl bg-white/10 p-2.5 text-[11px]">
+                <div className="mt-2.5 space-y-1.5 border border-white/15 bg-white/[0.07] p-2.5 text-[11px]">
                   <div className="jp font-bold text-white" lang="ja">
                     「{activeOutfitMeta.previewLine.shio.jp}」
                   </div>
@@ -545,8 +569,8 @@ export default function StoryHubPage() {
                 </div>
               </div>
 
-              <div className="mt-3 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-[11px] text-white/85">
-                🎬 剧情进入对应场景时自动切换本套服饰与专属动态动作 GIF，无需手动更换。
+              <div className="mt-3 border-l-2 border-[#ffe135] bg-white/[0.06] px-3 py-2 text-[11px] text-white/85">
+                剧情进入对应场景时自动切换本套服饰与专属动态动作 GIF，无需手动更换。
               </div>
             </div>
           </div>
@@ -562,7 +586,7 @@ export default function StoryHubPage() {
               从 N5 樱花海站一路推进到 N3+ 星空栈桥大结局，涵盖场景探索、语体对比、语法小考、生肉盲听与开口造句！
             </p>
           </div>
-          <span className="rounded-full border border-[#60a5fa]/35 bg-brand/25 px-3 py-1 text-xs font-extrabold text-[#7dd3fc]">
+          <span className="border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-3 py-1 font-mono text-xs font-black text-[#7dd3fc]">
             点击任意章节立即开演
           </span>
         </div>

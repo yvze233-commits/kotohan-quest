@@ -851,7 +851,7 @@ export function WordBatchStep({ wordIds, lessonId }: { wordIds: string[]; lesson
 
       {/* 下方双栏：左=读音与释义，右=真实日剧/动漫语境例句 */}
       <div className="mx-auto mt-3 grid max-w-4xl gap-3.5 md:grid-cols-[300px_1fr]">
-        <div className="flex flex-col justify-between gap-3 rounded-3xl border border-white/18 bg-[#0c1733]/88 p-4 shadow-[0_18px_44px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-5">
+        <div className="p5-shadow flex flex-col justify-between gap-3 border-2 border-white/80 bg-[#060d1f]/95 p-4 backdrop-blur-xl sm:p-5">
           <div>
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -863,15 +863,15 @@ export function WordBatchStep({ wordIds, lessonId }: { wordIds: string[]; lesson
                 <div className={`jp font-black leading-tight text-white ${cur.front.length > 5 ? "text-2xl" : "text-3xl"}`} lang="ja">
                   {cur.front}
                 </div>
-                <div className="mt-0.5 text-xs font-semibold text-white/55">{cur.romaji}</div>
+                <div className="mt-0.5 font-mono text-xs font-semibold text-white/55">{cur.romaji}</div>
               </div>
               <SpeakButton text={cur.speak} />
             </div>
             <div className="mt-3 flex items-center gap-2">
-              <span className="rounded-full bg-brand/30 px-2.5 py-0.5 text-xs font-extrabold text-[#7dd3fc]">
+              <span className="border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-2.5 py-0.5 font-mono text-xs font-black text-[#7dd3fc]">
                 {locPos(cur.word?.pos, locale)}
               </span>
-              <span className="text-xl font-black text-sun">{locWordMeaning(cur.id, cur.meaning, locale)}</span>
+              <span className="text-xl font-black text-[#ffe135]">{locWordMeaning(cur.id, cur.meaning, locale)}</span>
             </div>
           </div>
 
@@ -888,7 +888,7 @@ export function WordBatchStep({ wordIds, lessonId }: { wordIds: string[]; lesson
           />
         </div>
 
-        <div className="rounded-3xl border border-white/18 bg-[#0c1733]/88 p-4 shadow-[0_18px_44px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-5">
+        <div className="p5-shadow border-2 border-white/80 bg-[#060d1f]/95 p-4 backdrop-blur-xl sm:p-5">
           <WordScenarioDeck
             item={cur}
             footerHint={pick(
@@ -1011,37 +1011,37 @@ export function ChoiceStep({
     return (
       <div className="animate-pop mx-auto max-w-5xl">
         <div className="grid items-start gap-5 md:grid-cols-[1.05fr_1fr] lg:gap-7">
-          <div className="overflow-hidden rounded-[28px] border border-white/22 bg-[#0c1733]/90 shadow-[0_22px_56px_rgba(0,0,0,0.52)] backdrop-blur-xl">
-            <div className="relative h-44 overflow-hidden bg-ink sm:h-52">
+          <div className="p5-shadow-lg overflow-hidden border-2 border-white/85 bg-[#060d1f]/96 backdrop-blur-xl">
+            <div className="keep-dark relative h-44 overflow-hidden bg-ink sm:h-52">
               <img
                 src={prompt.image || "/art/scenes/stage-n3.webp"}
                 alt=""
                 className="h-full w-full object-cover"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0c1733] via-[#0c1733]/35 to-[#0c1733]/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f] via-[#060d1f]/40 to-[#060d1f]/15" />
               <div className="absolute inset-x-4 top-3.5 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-ink/78 px-3 py-1 text-xs font-extrabold text-white shadow-sm backdrop-blur-md">
+                <span className="inline-flex items-center gap-1 border border-white/35 bg-[#060d1f]/85 px-3 py-1 font-mono text-xs font-black text-white">
                   {prompt.scene}
                 </span>
                 <SpeakButton text={prompt.lineKana} size="sm" />
               </div>
               <div className="absolute inset-x-4 bottom-3.5 text-white">
-                <div className="text-[11px] font-bold text-sun">{pick("🎬 当前情境", "🎬 Scene Context")}</div>
+                <div className="font-mono text-[11px] font-black text-[#ffe135]">{pick("SCENE // 当前情境", "SCENE CONTEXT")}</div>
                 <p className="mt-0.5 text-xs leading-relaxed text-white/92 sm:text-[13px]">{prompt.situation}</p>
               </div>
             </div>
 
             <div className="p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7dd3fc]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#7dd3fc]">
                   <Clapperboard className="h-3.5 w-3.5" /> {prompt.speaker}
                 </span>
                 {prompt.lineZh && (
                   <button
                     type="button"
                     onClick={() => setShowLineZh((v) => !v)}
-                    className="cursor-pointer rounded-full border border-white/15 bg-white/[0.08] px-2.5 py-0.5 text-[11px] font-bold text-white/75 transition-colors hover:bg-white/18 hover:text-white"
+                    className="cursor-pointer border border-white/25 bg-[#081228] px-2.5 py-0.5 text-[11px] font-bold text-white/80 transition-colors hover:border-[#ffe135] hover:text-[#ffe135]"
                   >
                     {showLineZh ? pick("隐藏中文", "Hide Note") : pick("查看原话中文", "Show Note")}
                   </button>
@@ -1058,7 +1058,7 @@ export function ChoiceStep({
                     speakJapanese(prompt.lineKana, slow);
                   }
                 }}
-                className="mt-2.5 flex cursor-pointer items-start gap-3 rounded-2xl border border-[#60a5fa]/35 bg-brand/20 p-4 transition-colors hover:bg-brand/30"
+                className="mt-2.5 flex cursor-pointer items-start gap-3 border-2 border-[#00d4ff]/45 bg-[#081228] p-4 transition-colors hover:border-[#ffe135]"
               >
                 <div className="min-w-0 flex-1">
                   <div className="jp text-lg font-black leading-snug text-white sm:text-[19px]" lang="ja">
@@ -1075,10 +1075,10 @@ export function ChoiceStep({
 
           <div className="min-w-0">
             <div className="mb-3.5 text-center md:text-left">
-              <span className="inline-block rounded-full bg-sun/20 px-3 py-0.5 text-xs font-black text-sun ring-1 ring-sun/40">
-                {pick("影视情景实战", "Dialogue Practice")}
+              <span className="inline-block -skew-x-12 border-2 border-[#050a18] bg-[#ffe135] px-3 py-0.5 font-mono text-xs font-black text-[#050a18] shadow-[2px_2px_0_#ff2e5b]">
+                <span className="inline-block skew-x-12">{pick("影视情景实战", "DIALOGUE PRACTICE")}</span>
               </span>
-              <h2 className="mt-1.5 text-lg font-black text-white sm:text-xl">{displayQuestion}</h2>
+              <h2 className="mt-2 text-lg font-black text-white sm:text-xl">{displayQuestion}</h2>
             </div>
 
             <div className="grid grid-cols-1 gap-2.5">
@@ -1323,13 +1323,13 @@ export function ChoiceStep({
       <div className="animate-pop">
         <h2 className="text-center text-lg font-black text-white sm:text-xl">{displayQuestion}</h2>
 
-        <div className="mx-auto mt-3 flex max-w-md flex-col items-center justify-center rounded-[24px] border border-white/20 bg-[#0c1733]/88 px-6 py-4 shadow-[0_18px_44px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+        <div className="p5-shadow mx-auto mt-3 flex max-w-md flex-col items-center justify-center border-2 border-white/80 bg-[#060d1f]/95 px-6 py-4 backdrop-blur-xl">
           {prompt.mode === "listen" ? (
             <div className="flex items-center gap-4">
               <SpeakButton text={prompt.speak} size="lg" />
               <div className="text-left">
                 {prompt.tag && (
-                  <span className="inline-block rounded-full bg-brand/30 px-2.5 py-0.5 text-[11px] font-extrabold text-[#7dd3fc]">
+                  <span className="inline-block border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-2.5 py-0.5 font-mono text-[11px] font-black text-[#7dd3fc]">
                     {localizeTag(prompt.tag)}
                   </span>
                 )}
@@ -1339,21 +1339,21 @@ export function ChoiceStep({
                 <button
                   type="button"
                   onClick={() => speakJapanese(prompt.speak, true)}
-                  className="mt-0.5 cursor-pointer text-xs font-semibold text-white/65 hover:text-sun"
+                  className="mt-0.5 cursor-pointer text-xs font-semibold text-white/65 hover:text-[#ffe135]"
                 >
-                  {pick("🐢 切换 0.65× 慢速再听一遍", "🐢 Replay at 0.65× slow speed")}
+                  {pick("切换 0.65× 慢速再听一遍", "Replay at 0.65× slow speed")}
                 </button>
               </div>
             </div>
           ) : (
             <div className="text-center">
               {prompt.tag && (
-                <span className="mb-1 inline-block rounded-full bg-brand/30 px-2.5 py-0.5 text-[11px] font-extrabold text-[#7dd3fc]">
+                <span className="mb-1 inline-block border border-[#00d4ff]/50 bg-[#00d4ff]/15 px-2.5 py-0.5 font-mono text-[11px] font-black text-[#7dd3fc]">
                   {localizeTag(prompt.tag)}
                 </span>
               )}
               <div
-                className={`font-black ${prompt.big ? "text-5xl text-sun sm:text-6xl" : "text-3xl text-white sm:text-4xl"}`}
+                className={`font-black ${prompt.big ? "text-5xl text-[#ffe135] sm:text-6xl" : "text-3xl text-white sm:text-4xl"}`}
               >
                 {isEn && !prompt.ja ? locWordMeaning(answer, prompt.text, locale) : prompt.text}
               </div>
@@ -1521,9 +1521,9 @@ export function ChoiceStep({
         </div>
       )}
 
-      {/* 毛玻璃题干卡片 */}
-      <div className="mt-4 overflow-hidden rounded-[26px] border border-white/20 bg-[#0c1733]/90 shadow-[0_20px_52px_rgba(0,0,0,0.48)] backdrop-blur-xl">
-        <div className="h-1.5 bg-gradient-to-r from-brand via-[#60a5fa] to-sun" />
+      {/* 锐利题干卡片 */}
+      <div className="p5-shadow-lg mt-4 overflow-hidden border-2 border-white/85 bg-[#060d1f]/96 backdrop-blur-xl">
+        <div className="h-1.5 bg-gradient-to-r from-[#00d4ff] via-[#ffe135] to-[#ff2e5b]" />
         <div className="flex min-h-[136px] flex-col items-center justify-center px-6 py-6 text-center">
           {prompt.mode === "listen" ? (
             <div className="flex flex-col items-center gap-2.5">
@@ -1531,9 +1531,9 @@ export function ChoiceStep({
               <button
                 type="button"
                 onClick={() => speakJapanese(prompt.speak, true)}
-                className="cursor-pointer text-xs font-semibold text-white/65 hover:text-sun"
+                className="cursor-pointer font-mono text-xs font-bold text-white/65 hover:text-[#ffe135]"
               >
-                {pick("🐢 慢速再听一遍", "🐢 Replay Slow")}
+                {pick("慢速 0.65× 再听一遍", "Replay at 0.65× Slow")}
               </button>
             </div>
           ) : (
@@ -1555,7 +1555,7 @@ export function ChoiceStep({
                         <span key={idx}>
                           {seg}
                           {idx < arr.length - 1 && (
-                            <span className="mx-1 inline-block min-w-[60px] rounded-xl border-2 border-dashed border-sun bg-sun/16 px-2.5 py-0.5 text-sun">
+                            <span className="mx-1 inline-block min-w-[60px] border-2 border-dashed border-[#ffe135] bg-[#ffe135]/15 px-2.5 py-0.5 text-[#ffe135]">
                               {filledLabel ?? "？"}
                             </span>
                           )}
@@ -1570,7 +1570,7 @@ export function ChoiceStep({
                 {prompt.speak && <SpeakButton text={prompt.speak} size="sm" />}
               </div>
               {prompt.hint && (
-                <div className="mt-3 rounded-full border border-white/14 bg-white/[0.07] px-3.5 py-1 text-sm font-medium text-white/80">
+                <div className="mt-3 border border-white/20 bg-[#081228] px-3.5 py-1 text-sm font-medium text-white/85">
                   「{prompt.hint}」
                 </div>
               )}

@@ -249,3 +249,14 @@ $env:NEXT_EXPORT="1"; npm run build
   <br />
   如果这个项目对你的日语学习有帮助，欢迎点一个 ⭐ <b>Star</b> 支持一下！
 </div>
+
+---
+
+## 🔗 配套免登录在线小工具推荐（考级与发音辅助）
+
+除了在本项目内沉浸式学习，日常备考 JLPT 或自查发音/变形时，也可以搭配以下免费免登录网页工具使用：
+
+- **JLPT N5–N1 尺度分算分器（含单项 19 分红线校验）**：[English Edition](https://www.chongyaedu.com/en/jlpt-score-calculator) ｜ [中文版](https://www.chongyaedu.com/tools/jlpt-score)
+- **标准东京音五十音在线点读表**：[chongyaedu.com/tools/50yin](https://www.chongyaedu.com/tools/50yin)
+- **日语动词 12 种变形与音便查询器**：[chongyaedu.com/tools/jp-verb](https://www.chongyaedu.com/tools/jp-verb)
+- **JLPT 考纲速查与 65 分钟读解控时仓库**：[jlpt-score-guide-and-free-tools](https://github.com/yvze233-commits/jlpt-score-guide-and-free-tools)

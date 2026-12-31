@@ -53,7 +53,7 @@ import {
 import { getLiveScreenGlossary } from "@/data/galgameGlossary";
 import { sfxComplete, sfxCorrect, sfxTap, sfxWrong, speakGalgame, speakGalgameVocab, stopJapanese } from "@/lib/audio";
 import { useProgress } from "@/store/useProgress";
-import { useStory } from "@/store/useStory";
+import { isMinimalTheme, useStory } from "@/store/useStory";
 import TiltedCard from "@/components/TiltedCard";
 import { StageAtmosphere } from "@/components/story/StageAtmosphere";
 import { VocabContextDock } from "@/components/story/VocabContextDock";
@@ -76,8 +76,9 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
   const slow = useProgress((s) => s.slowSpeech);
   const toggleSlow = useProgress((s) => s.toggleSlowSpeech);
 
-  const { affinity, showKana, showZh, savedVocab, addAffinity, completeEpisode, pinVocab, toggleKana, toggleZh } =
+  const { affinity, showKana, showZh, savedVocab, addAffinity, completeEpisode, pinVocab, toggleKana, toggleZh, lobbyUiTheme } =
     useStory();
+  const isMinimal = isMinimalTheme(lobbyUiTheme);
 
   const [idx, setIdx] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -443,7 +444,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
 
   if (!episode) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-paper p-6 text-center">
+      <div className="study-page study-page--story-player flex min-h-dvh flex-col items-center justify-center bg-paper p-6 text-center">
         <p className="text-lg font-bold text-ink">找不到这一话剧情</p>
         <Link href="/story" className="btn btn-primary mt-4 px-6">
           返回海街剧场大厅
@@ -460,9 +461,9 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
     const clearOutfit = getOutfitForScene(episode.rewardCg.image, episode.featuredOutfit);
 
     return (
-      <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-ink px-4 py-10 text-center text-white">
-        <img src={episode.rewardCg.image} alt="" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-30 blur-md" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/82 to-ink/95" />
+      <div className="study-page study-page--story-complete relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-ink px-4 py-10 text-center text-white">
+        <img src={episode.rewardCg.image} alt="" className="study-story-complete-art absolute inset-0 h-full w-full scale-105 object-cover opacity-30 blur-md" />
+        <div className="study-story-complete-overlay absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/82 to-ink/95" />
         <StageAtmosphere weather="stars" />
 
         <div className="relative z-10 flex w-full max-w-xl flex-col items-center">
@@ -474,9 +475,9 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
             imageSrc={episode.rewardCg.image}
             altText={episode.rewardCg.title}
             captionText={`✨ ${episode.rewardCg.title}`}
-            rotateAmplitude={11}
+            rotateAmplitude={isMinimal ? 2 : 11}
             scaleOnHover={1.03}
-            className="mt-5 h-[250px] w-full sm:h-[290px]"
+            className="study-story-complete-tilt mt-5 h-[250px] w-full sm:h-[290px]"
             innerClassName="overflow-hidden rounded-[28px] border-[5px] border-white bg-ink shadow-[0_24px_60px_-10px_rgba(0,0,0,0.65)]"
             overlayContent={
               <>
@@ -686,7 +687,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
   return (
     <div
       onClick={() => hideUi && setHideUi(false)}
-      className="relative flex h-dvh w-full select-none flex-col overflow-hidden bg-ink"
+      className="study-page study-page--story-player relative flex h-dvh w-full select-none flex-col overflow-hidden bg-ink"
     >
       {/* 顶部极细章节进度条 */}
       {!hideUi && (
@@ -704,9 +705,9 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
         src={stageState.bg}
         alt=""
         draggable={false}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+        className="study-story-player-art pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/45 via-transparent to-ink/82" />
+      <div className="study-story-player-overlay pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/45 via-transparent to-ink/82" />
 
       {/* 场景动态环境氛围特效 */}
       <StageAtmosphere weather={stageState.weather} />

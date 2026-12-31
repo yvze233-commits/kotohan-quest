@@ -18,7 +18,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const ov = useOverview();
   const { pick, locale, toggleLocale } = useI18n();
   const detectFromBrowser = useLocale((s) => s.detectFromBrowser);
-  const lobbyUiTheme = (useStory((s) => s.lobbyUiTheme) ?? "p5") as LobbyUiTheme;
+  const lobbyUiTheme = (useStory((s) => s.lobbyUiTheme) ?? "paper") as LobbyUiTheme;
 
   const isVocal = lobbyUiTheme === "vocal";
   const isPaper = lobbyUiTheme === "paper";

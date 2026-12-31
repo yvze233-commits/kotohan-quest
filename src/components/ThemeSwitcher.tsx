@@ -21,12 +21,12 @@ interface ThemeOption {
 const THEME_OPTIONS: ThemeOption[] = [
   {
     id: "p5",
-    nameZh: "P5 怪盗",
-    nameEn: "P5 Phantom",
-    shortZh: "P5",
-    shortEn: "P5",
-    descZh: "二次元立绘 · 红黑黄动漫风",
-    descEn: "Anime lobby · Bold comic HUD",
+    nameZh: "动态漫画",
+    nameEn: "Comic Motion",
+    shortZh: "动态",
+    shortEn: "Motion",
+    descZh: "角色大厅 · 高对比动态界面",
+    descEn: "Character lobby · High-contrast motion",
     swatchBg: "#060d1f",
     swatchAccent: "#ffe135",
     icon: Zap,
@@ -37,20 +37,20 @@ const THEME_OPTIONS: ThemeOption[] = [
     nameEn: "Future Synth",
     shortZh: "电音",
     shortEn: "Synth",
-    descZh: "二次元立绘 · 青粉霓虹律动",
-    descEn: "Anime lobby · Teal & pink neon",
+    descZh: "音乐舞台 · 青粉霓虹律动",
+    descEn: "Music stage · Teal & pink neon",
     swatchBg: "#061822",
     swatchAccent: "#39c5bb",
     icon: Music2,
   },
   {
     id: "paper",
-    nameZh: "日系素白",
-    nameEn: "MUJI Paper",
-    shortZh: "素白",
-    shortEn: "Paper",
-    descZh: "极简卡片 · 无立绘浅色隐身",
-    descEn: "Minimal cards · Clean light mode",
+    nameZh: "标准工作台",
+    nameEn: "Standard Workspace",
+    shortZh: "标准",
+    shortEn: "Standard",
+    descZh: "清晰卡片 · 适合日常学习",
+    descEn: "Clear cards · Built for everyday study",
     swatchBg: "#f8fafc",
     swatchAccent: "#2563eb",
     icon: FileText,
@@ -61,8 +61,8 @@ const THEME_OPTIONS: ThemeOption[] = [
     nameEn: "Linear Slate",
     shortZh: "深灰",
     shortEn: "Slate",
-    descZh: "极简卡片 · 无立绘护眼暗黑",
-    descEn: "Minimal cards · Calm dark mode",
+    descZh: "深色工作台 · 低干扰夜间学习",
+    descEn: "Dark workspace · Focused night study",
     swatchBg: "#0f141c",
     swatchAccent: "#38bdf8",
     icon: Moon,
@@ -77,7 +77,7 @@ export function ThemeSwitcher({
   align?: "left" | "right";
 }) {
   const { pick } = useI18n();
-  const theme = (useStory((s) => s.lobbyUiTheme) ?? "p5") as LobbyUiTheme;
+  const theme = (useStory((s) => s.lobbyUiTheme) ?? "paper") as LobbyUiTheme;
   const setTheme = useStory((s) => s.setLobbyUiTheme);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -127,7 +127,7 @@ export function ThemeSwitcher({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={pick("切换界面风格", "Switch UI Theme")}
-        title={pick("切换 4 套风格（含极简卡片防社死模式）", "Switch 4 UI Themes (including Minimal Stealth)")}
+        title={pick("切换界面风格", "Switch interface style")}
         className={triggerClass}
       >
         <span className={isSkewed ? "inline-flex skew-x-12 items-center gap-1" : "inline-flex items-center gap-1"}>
@@ -158,7 +158,7 @@ export function ThemeSwitcher({
               isPaper ? "text-slate-500" : "text-white/55"
             }`}
           >
-            {pick("界面风格 · 支持隐身极简卡片", "THEME · STEALTH MINIMAL MODE")}
+            {pick("界面风格", "INTERFACE STYLE")}
           </div>
           <div className="mt-0.5 space-y-1">
             {THEME_OPTIONS.map((opt) => {

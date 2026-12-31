@@ -58,7 +58,7 @@ export function IntroStep({ lesson }: { lesson: Lesson }) {
   const stage = getStage(lesson.stageId)!;
   const slow = useProgress((s) => s.slowSpeech);
   const { locale, pick } = useI18n();
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const [playedChip, setPlayedChip] = useState<string | null>(null);
 
   const cover =
@@ -297,7 +297,7 @@ export function KanaRowStep({ kana, script }: { kana: KanaEntry[]; script: "hira
   const slow = useProgress((s) => s.slowSpeech);
   const toggleSlow = useProgress((s) => s.toggleSlowSpeech);
   const { isEn, pick } = useI18n();
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const [sel, setSel] = useState(0);
   const [leftMode, setLeftMode] = useState<"learn" | "trace">("learn");
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
@@ -942,7 +942,7 @@ export function ChoiceStep({
   const [showPassage, setShowPassage] = useState(false);
   const [showMnemonicHint, setShowMnemonicHint] = useState(false);
   const { locale, isEn, pick } = useI18n();
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const displayQuestion = locQuizQuestion(question, locale);
   const localizeTag = (tag?: string) => {
     if (!tag || !isEn) return tag;
@@ -1620,7 +1620,7 @@ function StationeryOption({
   allowOptionSpeak?: boolean;
   onSelect: () => void;
 }) {
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const slow = useProgress((s) => s.slowSpeech);
   const { pick } = useI18n();
   const canSpeak = allowOptionSpeak && Boolean(option.ja);

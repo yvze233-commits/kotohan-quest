@@ -44,7 +44,7 @@ export default function JlptExamPage() {
   const sound = useProgress((s) => s.soundEnabled);
   const slow = useProgress((s) => s.slowSpeech);
   const toggleSlow = useProgress((s) => s.toggleSlowSpeech);
-  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "p5";
+  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "paper";
   const isVocal = lobbyUiTheme === "vocal";
   const isMinimal = isMinimalTheme(lobbyUiTheme);
 
@@ -132,6 +132,8 @@ export default function JlptExamPage() {
     resetQuestionUi();
     setFilter(f);
     setQIdx(0);
+    // 移动端筛选器是全屏浮层，选择后应立即回到题目视图。
+    setMobileNavOpen(false);
   };
 
   const jumpToQuestion = (idx: number) => {
@@ -293,7 +295,7 @@ export default function JlptExamPage() {
   return (
     <>
       {/* ==================== 手机端零滚动 JLPT 单屏真题道场（< md） ==================== */}
-      <div className="relative flex h-full flex-col justify-between gap-1.5 overflow-hidden px-3 py-2 md:hidden">
+      <div className="study-page study-page--exam relative flex h-full flex-col justify-between gap-1.5 overflow-hidden px-3 py-2 md:hidden">
         {/* 顶栏：N5/N4/N3 级别切 + 题卡筛选弹层 + 慢速 */}
         <div className="flex shrink-0 items-center justify-between gap-1.5">
           <div className="flex items-center gap-1">
@@ -806,7 +808,7 @@ export default function JlptExamPage() {
       </div>
 
       {/* ==================== 桌面端完整真题道场（md+ 原样保留） ==================== */}
-      <div className="mx-auto hidden max-w-6xl px-4 py-6 md:block lg:px-8 lg:py-8">
+      <div className="study-page study-page--exam mx-auto hidden max-w-6xl px-4 py-6 md:block lg:px-8 lg:py-8">
       {/* 顶部标题栏 */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -878,7 +880,7 @@ export default function JlptExamPage() {
               <img
                 src={ex.cover}
                 alt={ex.id}
-                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ${
+                className={`study-exam-cover-art absolute inset-0 h-full w-full object-cover transition-transform duration-500 ${
                   active ? "scale-105 opacity-70" : "opacity-45 group-hover:scale-105 group-hover:opacity-60"
                 }`}
               />
@@ -913,11 +915,11 @@ export default function JlptExamPage() {
           {(
             [
               ["all", pick(`全部 (${paper.questions.length})`, `All (${paper.questions.length})`)],
-              ["vocab", pick("🔤 文字词汇", "🔤 Vocab")],
-              ["grammar", pick("🧩 语法 & ★排序", "🧩 Grammar & ★")],
-              ["reading", pick("📖 阅读理解", "📖 Reading")],
-              ["listening", pick("🎧 实景听力", "🎧 Listening")],
-              ["wrong", pick(`🔖 错题本 (${wrongCountInPaper})`, `🔖 Mistakes (${wrongCountInPaper})`)],
+              ["vocab", pick("文字词汇", "Vocab")],
+              ["grammar", pick("语法与排序", "Grammar & Ordering")],
+              ["reading", pick("阅读理解", "Reading")],
+              ["listening", pick("实景听力", "Listening")],
+              ["wrong", pick(`错题本（${wrongCountInPaper}）`, `Mistakes (${wrongCountInPaper})`)],
             ] as [FilterKey, string][]
           ).map(([k, label]) => {
             const active = filter === k;

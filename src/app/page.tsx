@@ -161,7 +161,7 @@ export default function HomePage() {
     pinVocab,
   } = useStory();
 
-  const uiTheme: LobbyUiTheme = lobbyUiTheme ?? "p5";
+  const uiTheme: LobbyUiTheme = lobbyUiTheme ?? "paper";
   const isVocal = uiTheme === "vocal";
 
   const lobbyRef = useRef<HTMLDivElement>(null);
@@ -439,11 +439,11 @@ export default function HomePage() {
 
   if (!hydrated) {
     return (
-      <div className="min-h-dvh w-full bg-[#060d1f] text-white">
-        <header className="border-b border-white/15 px-6 py-4">
+      <div className="min-h-dvh w-full bg-[#f5f6f8] text-slate-900">
+        <header className="border-b border-slate-200 bg-white px-6 py-4">
           <nav aria-label="主导航" className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 text-sm font-bold">
-            <Link href="/" className="text-base font-black text-[#ffe135]">鯨語 KUJIRA</Link>
-            <div className="flex flex-wrap gap-4 text-white/85">
+            <Link href="/" className="text-base font-black text-blue-700">鯨語 KUJIRA</Link>
+            <div className="flex flex-wrap gap-4 text-slate-600">
               <Link href="/vocab">高频常用词 512</Link>
               <Link href="/grammar">日语语法变形工坊</Link>
               <Link href="/exam">JLPT N5–N3 真题道场</Link>
@@ -457,18 +457,18 @@ export default function HomePage() {
         </header>
         <main className="mx-auto max-w-5xl px-6 py-10">
           <article className="space-y-6">
-            <h1 className="text-3xl font-black tracking-tight text-white">
+            <h1 className="text-3xl font-black tracking-tight text-slate-900">
               鯨語 KUJIRA — 零基础免费学日语平台
             </h1>
-            <p className="text-sm leading-relaxed text-white/85">
+            <p className="text-sm leading-relaxed text-slate-600">
               面向中文与英文学习者的免费互动日语学习平台，涵盖 104 五十音图、73 节零基础到 JLPT N3 系统课程、16 大日本实战场景 512 高频词、动词变形与助词工坊、JLPT N5–N3 真题道场、原版日文 MV 逐拍歌词注音及 SRS 艾宾浩斯遗忘曲线复习。
             </p>
-            <p className="text-sm leading-relaxed text-white/80">
+            <p className="text-sm leading-relaxed text-slate-600">
               鯨語零基础到 JLPT N3 全链路免费日语课程无需注册登录、无广告干扰，所有进度自动保存在本地浏览器中。每天投入 10 分钟，即可通过真实日本生活插画、3 轨离线日语原声与游戏化互动复习，从零基础稳步提升至 JLPT N5、JLPT N4 与 JLPT N3 水平。
             </p>
             <section>
-              <h2 className="text-xl font-black text-[#ffe135]">核心免费学习模块一览</h2>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-white/85">
+              <h2 className="text-xl font-black text-blue-700">核心免费学习模块一览</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600">
                 <li>
                   <Link href="/library" className="underline">日语五十音 104 音发音图鉴与资料库</Link>：涵盖清音、浊音、拗音平假名片假名点击发音与记忆口诀，附 367 核心词典、95 语法公式与 12 场日剧动漫名台词。
                 </li>
@@ -487,27 +487,27 @@ export default function HomePage() {
               </ul>
             </section>
             <section>
-              <h2 className="text-xl font-black text-[#00d4ff]">零基础到 JLPT N3 课程路线表</h2>
-              <table className="mt-3 w-full border-collapse border border-white/20 text-left text-xs text-white/85">
+              <h2 className="text-xl font-black text-sky-700">零基础到 JLPT N3 课程路线表</h2>
+              <table className="mt-3 w-full border-collapse border border-slate-200 text-left text-xs text-slate-600">
                 <thead>
-                  <tr className="border-b border-white/20 bg-white/5">
+                  <tr className="border-b border-slate-200 bg-slate-50">
                     <th className="p-2">阶段</th>
                     <th className="p-2">核心目标</th>
                     <th className="p-2">直达入口</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-white/10">
+                  <tr className="border-b border-slate-200">
                     <td className="p-2 font-bold">五十音 104 音</td>
                     <td className="p-2">3–7 天掌握平假名、片假名、浊音与拗音发音及书写</td>
                     <td className="p-2"><Link href="/lesson/hira-1" className="underline">第 1 课：あ行平假名</Link></td>
                   </tr>
-                  <tr className="border-b border-white/10">
+                  <tr className="border-b border-slate-200">
                     <td className="p-2 font-bold">JLPT N5 基础</td>
                     <td className="p-2">24 节入门会话课 + 日常寒暄、点餐、交通与基本助词</td>
                     <td className="p-2"><Link href="/lesson/n5-01" className="underline">N5 第 1 课：初遇与自我介绍</Link></td>
                   </tr>
-                  <tr className="border-b border-white/10">
+                  <tr className="border-b border-slate-200">
                     <td className="p-2 font-bold">JLPT N4–N3 进阶</td>
                     <td className="p-2">24 节进阶语法课 + 动词变形、敬语、动漫表达与真题刷题</td>
                     <td className="p-2"><Link href="/story/ep-1" className="underline">海街物语第 1 话互动剧场</Link></td>
@@ -516,14 +516,14 @@ export default function HomePage() {
               </table>
             </section>
             <section>
-              <h2 className="text-xl font-black text-[#ffe135]">常见问题解答（FAQ）</h2>
-              <p className="mt-2 text-xs leading-relaxed text-white/80">
+              <h2 className="text-xl font-black text-blue-700">常见问题解答（FAQ）</h2>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
                 <strong>零基础学日语一般需要多久？</strong> 每天学习 10–15 分钟，通常 7–10 天可熟练认读五十音全部 104 音，2–3 个月可完成 JLPT N5 基础会话与核心语法，配合 JLPT 真题道场和日文歌逐拍跟唱可稳步进阶至 N4 与 N3。全站免费开放，电脑与手机浏览器打开即学。
               </p>
             </section>
           </article>
         </main>
-        <footer className="border-t border-white/15 px-6 py-4 text-xs text-white/65">
+        <footer className="border-t border-slate-200 bg-white px-6 py-4 text-xs text-slate-500">
           <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2">
             <span>© 2026 鯨語 KUJIRA — 零基础免费互动日语学习平台 · 作者：KUJIRA 教研团队 · 更新日期 2026-12-07</span>
             <div className="flex flex-wrap gap-4">

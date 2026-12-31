@@ -169,7 +169,7 @@ export default function KaraokeSentence({
   demoProgress,
 }: KaraokeSentenceProps) {
   const storeStyle = useProgress((s) => s.karaokeStyle) ?? "halo";
-  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "p5";
+  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "paper";
   const isVocal = lobbyUiTheme === "vocal";
   const isLight = tone === "light" || lobbyUiTheme === "paper";
   const styleMode: KaraokeStyle = styleOverride ?? storeStyle;

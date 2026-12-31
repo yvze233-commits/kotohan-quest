@@ -38,7 +38,7 @@ export default function ReviewPage() {
       <article className="mx-auto max-w-4xl bg-[#060d1f] px-6 py-10 text-white">
         <h1 className="text-2xl font-black">SRS 艾宾浩斯遗忘曲线 3D 翻卡日语复习台</h1>
         <p className="mt-2 text-sm leading-relaxed text-white/80">
-          鯨語 KUJIRA 内置艾宾浩斯遗忘曲线（Spaced Repetition）3D 翻卡复习系统，自动追踪你学过的 104 五十音平片假名与全部核心日语词汇，在记忆临界点智能排程复习，配动漫插画与离线 3.0 日语原声，无需注册即可本地持久保存。
+          鯨語 KUJIRA 内置艾宾浩斯遗忘曲线（Spaced Repetition）翻卡复习系统，自动追踪你学过的 104 五十音平片假名与全部核心日语词汇，在记忆临界点智能排程复习，配场景插画与离线 3.0 日语原声，无需注册即可本地持久保存。
         </p>
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-xs text-white/80">
           <li>支持键盘快捷键（空格翻面，数字键 1–4 评级）与手机端单屏零滚动轻点操作</li>
@@ -56,7 +56,7 @@ function Review() {
   const ov = useOverview();
   const records = useProgress((s) => s.records);
   const { pick } = useI18n();
-  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "p5";
+  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "paper";
   const isVocal = lobbyUiTheme === "vocal";
   const isMinimal = isMinimalTheme(lobbyUiTheme);
   const [queue, setQueue] = useState<string[] | null>(null);
@@ -106,7 +106,7 @@ function Review() {
     return (
       <>
         {/* ==================== 手机端零滚动 SRS 复习大厅（< md） ==================== */}
-        <div className="flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
+        <div className="study-page study-page--review flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
           <div
             className={`no-scrollbar relative flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto border-2 p-3 backdrop-blur-xl ${
               isVocal
@@ -131,7 +131,7 @@ function Review() {
               </div>
             ) : (
               <div className="keep-dark relative h-[22dvh] min-h-[108px] max-h-[172px] w-full shrink-0 overflow-hidden border border-white/25 bg-ink">
-                <img src="/art/card-srs-review-800.webp" alt="" className="h-full w-full object-cover" />
+                <img src="/art/card-srs-review-800.webp" alt="" className="study-review-art h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/95 via-[#060d1f]/40 to-transparent" />
                 <span
                   className={`absolute left-2.5 top-2 px-2 py-0.5 font-mono text-[9px] font-black tracking-wider ${
@@ -252,7 +252,7 @@ function Review() {
           </div>
         </div>
 
-        <div className="mx-auto hidden max-w-4xl px-4 py-7 md:block lg:px-8 lg:py-9">
+        <div className="study-page study-page--review mx-auto hidden max-w-4xl px-4 py-7 md:block lg:px-8 lg:py-9">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             {isVocal ? (
@@ -298,7 +298,7 @@ function Review() {
           }`}
         >
           <div className="keep-dark relative min-h-[200px] overflow-hidden bg-ink">
-            <img src="/art/card-srs-review-800.webp" alt="" className="h-full w-full object-cover" />
+            <img src="/art/card-srs-review-800.webp" alt="" className="study-review-art h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/95 via-[#060d1f]/45 to-transparent" />
             <div className="absolute inset-x-5 bottom-5 text-white">
               <div
@@ -441,7 +441,7 @@ function Review() {
 
   if (queue.length === 0) {
     return (
-      <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-12 text-center">
+      <div className="study-page study-page--review mx-auto flex max-w-lg flex-col items-center px-4 py-12 text-center">
         <div
           className={`w-full p-7 ${
             isVocal
@@ -555,7 +555,7 @@ function ReviewCard({
   const sound = useProgress((s) => s.soundEnabled);
   const slow = useProgress((s) => s.slowSpeech);
   const { locale, pick } = useI18n();
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const [shown, setShown] = useState(false);
 
   const reveal = useCallback(() => {
@@ -622,7 +622,7 @@ function ReviewCard({
   const total = done + remaining;
 
   return (
-    <div className="px-4 py-6 lg:py-9">
+    <div className="study-page study-page--review px-4 py-6 lg:py-9">
       <div className="mx-auto flex max-w-xl flex-col">
         {/* 顶部进度 HUD */}
         <div className="flex items-center gap-3 text-sm">

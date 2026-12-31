@@ -24,7 +24,7 @@ function Me() {
   const s = useProgress();
   const voice = useJapaneseVoice();
   const { pick } = useI18n();
-  const lobbyUiTheme = useStory((st) => st.lobbyUiTheme) ?? "p5";
+  const lobbyUiTheme = useStory((st) => st.lobbyUiTheme) ?? "paper";
   const isVocal = lobbyUiTheme === "vocal";
   const isMinimal = isMinimalTheme(lobbyUiTheme);
   const [mTab, setMTab] = useState<"overview" | "settings">("overview");
@@ -71,7 +71,7 @@ function Me() {
   return (
     <>
       {/* ==================== 手机端零滚动海街学习护照（< md） ==================== */}
-      <div className="flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
+      <div className="study-page study-page--me flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
         {/* 紧凑护照卡头 */}
         <div
           className={`relative shrink-0 overflow-hidden border-2 p-3 ${
@@ -84,7 +84,7 @@ function Me() {
             <img
               src="/art/scene-coastal-tokyo-800.webp"
               alt=""
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+              className="study-profile-art pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
             />
           )}
           <div className="relative flex items-center justify-between gap-2">
@@ -95,7 +95,7 @@ function Me() {
                 </div>
               ) : (
                 <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border-2 border-white bg-white">
-                  <img src="/art/chibi-welcome.webp" alt="" className="h-full w-full scale-115 object-cover object-top" />
+                  <img src="/art/chibi-welcome.webp" alt="" className="study-profile-avatar h-full w-full scale-115 object-cover object-top" />
                 </div>
               )}
               <div className="min-w-0">
@@ -339,15 +339,15 @@ function Me() {
       </div>
 
       {/* ==================== 桌面端完整护照（md+ 锐利双主题 HUD） ==================== */}
-      <div className="mx-auto hidden max-w-3xl space-y-5 px-4 py-7 md:block lg:px-8 lg:py-9">
+      <div className="study-page study-page--me mx-auto hidden max-w-3xl space-y-5 px-4 py-7 md:block lg:px-8 lg:py-9">
       {/* 海街学习护照头图（3D TiltedCard） */}
       <TiltedCard
         imageSrc="/art/scene-coastal-tokyo-800.webp"
         altText="海街学习护照"
         captionText={`KUJIRA PASSPORT · ${rank}`}
-        rotateAmplitude={5}
+        rotateAmplitude={isMinimal ? 2 : 5}
         scaleOnHover={1.015}
-        className="h-[196px] w-full sm:h-[156px]"
+        className="study-profile-tilt h-[196px] w-full sm:h-[156px]"
         innerClassName={`keep-dark overflow-hidden bg-ink ${
           isVocal
             ? "vocal-chamfer vocal-glow-teal border border-[#39c5bb]"
@@ -363,7 +363,7 @@ function Me() {
                     isVocal ? "vocal-chamfer-sm" : "shadow-[4px_4px_0_#ff2e5b]"
                   }`}
                 >
-                  <img src="/art/chibi-welcome.webp" alt="鲸鱼娘" className="h-full w-full scale-115 object-cover object-top" />
+                  <img src="/art/chibi-welcome.webp" alt="鲸鱼娘" className="study-profile-avatar h-full w-full scale-115 object-cover object-top" />
                 </div>
                 <div className="text-white">
                   {isVocal ? (
@@ -550,7 +550,7 @@ function Me() {
               },
               {
                 id: "capsule" as KaraokeStyle,
-                name: pick("动感高光胶囊", "P5 / Spotify Pill"),
+                name: pick("高对比胶囊", "Bold Contrast Pill"),
                 badge: pick("高对比动感", "BOLD POP"),
                 desc: pick("醒目纯色胶囊底框 + 弹跳缩放，一眼锁定当前词", "High-contrast pill badge + spring pop"),
               },

@@ -12,7 +12,7 @@ import { sfxComplete, sfxCorrect, sfxWrong, speakJapanese, useJapaneseVoice } fr
 import { useI18n } from "@/lib/i18n";
 import { SrsGrade } from "@/lib/srs";
 import { useHydrated, useProgress } from "@/store/useProgress";
-import { useStory } from "@/store/useStory";
+import { isMinimalTheme, useStory } from "@/store/useStory";
 import { SpeakButton } from "@/components/SpeakButton";
 import TiltedCard from "@/components/TiltedCard";
 import { WhaleCompanion, type WhalePose } from "@/components/WhaleCompanion";
@@ -32,7 +32,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
     const grammars = lesson.content?.grammar ?? [];
     const kanaList = lesson.kana ?? [];
     return (
-      <div className="min-h-dvh bg-[#060d1f] text-white">
+      <div className="study-page study-page--lesson min-h-dvh bg-[#060d1f] text-white">
         <header className="border-b border-white/15 px-6 py-4">
           <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 text-sm font-bold">
             <Link href="/" className="font-black text-[#ffe135]">鯨語 KUJIRA</Link>
@@ -110,7 +110,7 @@ function Player({ lessonId }: { lessonId: string }) {
   const { locale, toggleLocale, pick } = useI18n();
   const lobbyUiTheme = useStory((s) => s.lobbyUiTheme);
   const setLobbyUiTheme = useStory((s) => s.setLobbyUiTheme);
-  const isVocal = (lobbyUiTheme ?? "p5") === "vocal";
+  const isVocal = (lobbyUiTheme ?? "paper") === "vocal";
 
   const [steps, setSteps] = useState<Step[]>(() => buildLessonSteps(lesson));
   const [idx, setIdx] = useState(0);
@@ -281,8 +281,8 @@ function Player({ lessonId }: { lessonId: string }) {
       return pick("准备好就出发吧！每课只要几分钟，轻松拿捏～", "Ready to roll? Each lesson takes just a few fun minutes!");
     if (step.t === "kana-row")
       return pick(
-        "点一下任意插画卡就能听发音，顺便听听右侧的动漫台词！",
-        "Tap any illustrated card to hear its voice and check the anime quotes on the right!"
+        "点一下任意插画卡就能听发音，顺便听听右侧的场景台词！",
+        "Tap any illustrated card to hear its voice and check the scene quotes on the right!"
       );
     if (step.t === "word-batch" || step.t === "word")
       return pick(
@@ -330,7 +330,7 @@ function Player({ lessonId }: { lessonId: string }) {
 
   return (
     <div
-      className={`relative flex h-dvh flex-col overflow-hidden text-white md:h-auto md:min-h-dvh md:overflow-visible ${
+      className={`study-page study-page--lesson relative flex h-dvh flex-col overflow-hidden text-white md:h-auto md:min-h-dvh md:overflow-visible ${
         isVocal ? "vocal-grid-bg bg-[#05131a]" : "p5-halftone bg-[#060d1f]"
       }`}
     >
@@ -395,7 +395,7 @@ function Player({ lessonId }: { lessonId: string }) {
           <button
             type="button"
             onClick={() => setLobbyUiTheme(isVocal ? "p5" : "vocal")}
-            title={pick("切换 P5 / 未来电音 主题", "Switch P5 / Future-Pop Theme")}
+            title={pick("切换视觉主题", "Switch visual theme")}
             className={
               isVocal
                 ? "vocal-chamfer-sm grid h-9 w-9 cursor-pointer place-items-center border border-[#39c5bb] bg-[#39c5bb]/20 text-[#7ef9ff] hover:bg-[#39c5bb] hover:text-[#05141c]"
@@ -544,7 +544,7 @@ function Player({ lessonId }: { lessonId: string }) {
               <span>
                 {step.t === "kana-row"
                   ? pick(
-                      "点完 5 张插画卡并听听右侧动漫台词，记牢后再点「继续」进入闯关测验",
+                      "点完 5 张插画卡并听听右侧场景台词，记牢后再点「继续」进入闯关测验",
                       "Tap all cards, try tracing or listen to the anime quotes, then press Continue to start the quiz"
                     )
                   : pick(
@@ -593,7 +593,7 @@ function Player({ lessonId }: { lessonId: string }) {
                   onClick={() => setShowClue(true)}
                   className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-sun/40 bg-sun/15 py-2 text-xs font-bold text-sun"
                 >
-                  <Lightbulb className="h-3.5 w-3.5 text-sun" /> {pick("卡壳了？看一眼动漫场景提示", "Need a quick hint?")}
+                  <Lightbulb className="h-3.5 w-3.5 text-sun" /> {pick("卡壳了？看一眼场景提示", "Need a quick hint?")}
                 </button>
               )}
             </div>
@@ -681,13 +681,15 @@ function Completion({
   nextTitle?: string;
 }) {
   const { pick } = useI18n();
+  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "paper";
+  const isMinimal = isMinimalTheme(lobbyUiTheme);
   const acc = Math.round((result?.accuracy ?? 1) * 100);
   return (
-    <div className="bg-stage flex min-h-dvh flex-col items-center justify-center px-4 py-10 text-center">
+    <div className="study-page study-page--lesson-complete bg-stage flex min-h-dvh flex-col items-center justify-center px-4 py-10 text-center">
       {/* 双女主欢呼 GIF 庆典条 */}
       <div className="mb-3 flex items-center justify-center gap-4">
-        <img src="/art/reactions/shio-combo.gif" alt="Shio cheer" className="h-24 w-24 object-contain drop-shadow-xl" />
-        <img src="/art/reactions/phoebe-combo.gif" alt="Phoebe cheer" className="h-24 w-24 object-contain drop-shadow-xl" />
+        <img src="/art/reactions/shio-combo.gif" alt="Shio cheer" className="study-lesson-reaction h-24 w-24 object-contain drop-shadow-xl" />
+        <img src="/art/reactions/phoebe-combo.gif" alt="Phoebe cheer" className="study-lesson-reaction h-24 w-24 object-contain drop-shadow-xl" />
       </div>
 
       {/* 3D 通关纪念收藏卡（React Bits TiltedCard） */}
@@ -695,9 +697,9 @@ function Completion({
         imageSrc={cover}
         altText={title}
         captionText={pick(`第 ${lessonNo} 课通关纪念卡`, `Lesson ${lessonNo} Clear Card`)}
-        rotateAmplitude={11}
+        rotateAmplitude={isMinimal ? 2 : 11}
         scaleOnHover={1.03}
-        className="h-[240px] w-full max-w-md sm:h-[260px]"
+        className="study-lesson-clear-card h-[240px] w-full max-w-md sm:h-[260px]"
         innerClassName="keep-dark p5-shadow-lg overflow-hidden border-2 border-white bg-ink"
         overlayContent={
           <>

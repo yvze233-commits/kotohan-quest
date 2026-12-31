@@ -62,7 +62,7 @@ export default function DailyVocabPage() {
   const sound = useProgress((s) => s.soundEnabled);
   const slow = useProgress((s) => s.slowSpeech);
   const toggleSlow = useProgress((s) => s.toggleSlowSpeech);
-  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "p5";
+  const lobbyUiTheme = useStory((s) => s.lobbyUiTheme) ?? "paper";
   const isVocal = lobbyUiTheme === "vocal";
   const isMinimal = isMinimalTheme(lobbyUiTheme);
 
@@ -306,7 +306,7 @@ export default function DailyVocabPage() {
       <article className="mx-auto max-w-5xl bg-[#060d1f] px-6 py-10 text-white">
         <h1 className="text-2xl font-black">海街高频常用日语 512 词 · 16 大日本旅游生活实战场景词场</h1>
         <p className="mt-2 text-sm text-white/75">
-          覆盖便利店结账、拉面屋点单、东京电车交通、动漫二次元、酒店入住、药妆购物、居酒屋、校园、医院急救与职场敬语等 16 个真实日本生活场景，每词配动漫插画、声调核与旁白/口语/礼貌 3 轨离线日语原声。
+          覆盖便利店结账、拉面屋点单、东京电车交通、文化娱乐、酒店入住、药妆购物、居酒屋、校园、医院急救与职场敬语等 16 个真实日本生活场景，每词配场景插画、声调核与旁白/口语/礼貌 3 轨离线日语原声。
         </p>
         <ul className="mt-4 grid grid-cols-2 gap-2 text-xs text-white/80 sm:grid-cols-4">
           {DAILY_VOCAB_PACKS.map((p) => (
@@ -322,7 +322,7 @@ export default function DailyVocabPage() {
   return (
     <>
       {/* ==================== 手机端零滚动常用词单屏工作台（< md） ==================== */}
-      <div className="relative flex h-full flex-col justify-between gap-1.5 overflow-hidden px-3 py-2 md:hidden">
+      <div className="study-page study-page--vocab relative flex h-full flex-col justify-between gap-1.5 overflow-hidden px-3 py-2 md:hidden">
         {/* 顶条：场景选择按钮 + 已掌握 + 慢速 + 磨耳朵 */}
         <div className="flex shrink-0 items-center justify-between gap-1.5">
           <button
@@ -861,7 +861,7 @@ export default function DailyVocabPage() {
       </div>
 
       {/* ==================== 桌面端完整词场（md+ 原样保留） ==================== */}
-      <div className="mx-auto hidden max-w-6xl px-4 py-6 md:block lg:px-8 lg:py-8">
+      <div className="study-page study-page--vocab mx-auto hidden max-w-6xl px-4 py-6 md:block lg:px-8 lg:py-8">
       {/* 顶部标题区 */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -881,7 +881,7 @@ export default function DailyVocabPage() {
           </h1>
           <p className="mt-1 text-sm text-white/70">
             {pick(
-              "挑一个你明天就能用上的真实场景：每词配专属动漫插画 + 旁白/汐口语/菲比礼貌 3 轨离线 3.0 语音。",
+              "挑一个你明天就能用上的真实场景：每词配专属场景插画 + 旁白/口语/礼貌 3 轨离线 3.0 语音。",
               "Pick any real-life Japan scene: every word includes anime artwork + 3 offline 3.0 voices (Narrator, Shio casual, Phoebe polite)."
             )}
           </p>
@@ -943,11 +943,11 @@ export default function DailyVocabPage() {
         </span>
         {(
           [
-            ["guided", "🎙️", pick("沉浸带学流（零点击）", "Auto Guided Flow")],
-            ["swipe", "🔥", pick("刷一刷切词（盲听）", "Swipe Flashcards")],
-            ["survival", "🎬", pick("场景生存接龙", "Scene Survival")],
-            ["rush", "⚡", pick("听音极速连斩", "Speed Rush")],
-            ["study", "📖", pick("自由查词台", "Free Browse")],
+            ["guided", "", pick("沉浸带学流（零点击）", "Auto Guided Flow")],
+            ["swipe", "", pick("刷一刷切词（盲听）", "Swipe Flashcards")],
+            ["survival", "", pick("场景生存接龙", "Scene Survival")],
+            ["rush", "", pick("听音极速连斩", "Speed Rush")],
+            ["study", "", pick("自由查词台", "Free Browse")],
           ] as [ViewMode, string, string][]
         ).map(([m, icon, label]) => {
           const active = mode === m;
@@ -974,7 +974,7 @@ export default function DailyVocabPage() {
                   : "border-white/20 bg-white/[0.05] text-white/78 hover:border-white hover:text-white"
               }`}
             >
-              <span>{icon}</span>
+              {icon && <span>{icon}</span>}
               <span>{label}</span>
             </button>
           );

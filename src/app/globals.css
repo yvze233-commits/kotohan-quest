@@ -214,8 +214,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-pop,
   .animate-shake,
-  .animate-float {
+  .animate-float,
+  .study-reveal,
+  .study-module-card,
+  .study-page,
+  .study-orbit__ring--wide,
+  .study-orbit__ring--tight {
     animation: none;
+  }
+
+  .study-reveal,
+  .study-module-card,
+  .study-page {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -228,6 +240,269 @@ body {
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 标准工作台的轻量视觉系统。装饰只承担层次提示，避免把学习页面做成游戏 HUD。 */
+.study-workspace {
+  background-image:
+    radial-gradient(70% 55% at 12% 0%, rgba(37, 99, 235, 0.06), transparent 70%),
+    radial-gradient(52% 48% at 92% 12%, rgba(14, 165, 233, 0.05), transparent 72%);
+}
+
+.study-page {
+  animation: studyPageEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes studyPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.study-reveal {
+  opacity: 0;
+  animation: studyReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.study-reveal--1 {
+  animation-delay: 70ms;
+}
+
+.study-reveal--2 {
+  animation-delay: 140ms;
+}
+
+.study-module-card {
+  opacity: 0;
+  animation: studyCardReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes studyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes studyCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.study-orbit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.study-orbit__ring,
+.study-orbit__dot,
+.study-orbit__line {
+  position: absolute;
+  display: block;
+}
+
+.study-orbit__ring {
+  top: 50%;
+  left: 50%;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.study-orbit__ring--wide {
+  width: 176px;
+  height: 56px;
+  opacity: 0.25;
+  animation: studyOrbitSpin 14s linear infinite;
+}
+
+.study-orbit__ring--tight {
+  width: 120px;
+  height: 38px;
+  opacity: 0.45;
+  transform: translate(-50%, -50%) rotate(18deg);
+  animation: studyOrbitSpin 10s linear infinite reverse;
+}
+
+.study-orbit__dot {
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 12%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.study-orbit__line {
+  top: 50%;
+  left: 5%;
+  width: 90%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 28%, currentColor 72%, transparent);
+  opacity: 0.2;
+}
+
+@keyframes studyOrbitSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* 四个学习模块在标准主题下共享同一套安静的媒体处理。保留信息层级，降低插画和 HUD 的视觉音量。 */
+[data-ui-theme="paper"] .study-page .-skew-x-12,
+[data-ui-theme="paper"] .study-page .skew-x-12 {
+  transform: none !important;
+}
+
+[data-ui-theme="paper"] .study-page .p5-shadow,
+[data-ui-theme="paper"] .study-page .p5-shadow-sm,
+[data-ui-theme="paper"] .study-page .p5-shadow-lg {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-ui-theme="paper"] .study-page--exam .study-exam-cover-art {
+  opacity: 0.12 !important;
+  filter: grayscale(1) saturate(0.2) contrast(0.9);
+}
+
+[data-ui-theme="paper"] .study-page--review .study-review-art {
+  opacity: 0.12 !important;
+  filter: grayscale(1) saturate(0.15) contrast(0.9);
+}
+
+[data-ui-theme="paper"] .study-page--review .keep-dark {
+  background: #eef2f6 !important;
+}
+
+[data-ui-theme="paper"] .study-page--review .keep-dark > div.absolute.inset-0 {
+  background: linear-gradient(to top, rgba(241, 245, 249, 0.96), rgba(241, 245, 249, 0.2), transparent) !important;
+}
+
+[data-ui-theme="paper"] .study-page--review img[alt="鲸鱼娘"] {
+  opacity: 0.08;
+  filter: grayscale(1) saturate(0.15);
+}
+
+[data-ui-theme="paper"] .study-page--vocab img[src*="/art/words/"],
+[data-ui-theme="paper"] .study-page--vocab img[src*="/art/scenes/"] {
+  filter: grayscale(0.72) saturate(0.52);
+}
+
+/* 课程、故事与个人中心沿用同一套工作台节奏。插画保留识别度，装饰动效降为辅助层。 */
+[data-ui-theme="paper"] .study-page--lesson.p5-halftone,
+[data-ui-theme="paper"] .study-page--lesson-complete.bg-stage {
+  background-image: none !important;
+  background-color: #f5f6f8 !important;
+  color: #0f172a !important;
+}
+
+[data-ui-theme="paper"] .study-page--lesson .animate-float,
+[data-ui-theme="paper"] .study-page--story .animate-float,
+[data-ui-theme="paper"] .study-page--me .animate-float {
+  animation: none;
+}
+
+[data-ui-theme="paper"] .study-page--lesson img[src*="/art/chibi"],
+[data-ui-theme="paper"] .study-page--lesson-complete .study-lesson-reaction {
+  filter: grayscale(1) saturate(0.18);
+  opacity: 0.18;
+}
+
+[data-ui-theme="paper"] .study-page--lesson-complete .study-lesson-clear-card img {
+  filter: grayscale(0.58) saturate(0.52);
+}
+
+[data-ui-theme="paper"] .study-page--story .study-story-art {
+  filter: grayscale(0.78) saturate(0.42) contrast(0.94);
+}
+
+[data-ui-theme="paper"] .study-page--story .study-story-hero-art {
+  opacity: 0.2 !important;
+}
+
+[data-ui-theme="paper"] .study-page--story .study-story-outfit-art {
+  opacity: 0.16 !important;
+}
+
+[data-ui-theme="paper"] .study-page--story .study-story-sprite {
+  filter: grayscale(0.48) saturate(0.55);
+  opacity: 0.54;
+}
+
+[data-ui-theme="paper"] .study-page--story .chroma-card {
+  border-color: #dbe2ea !important;
+  background-image: none !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-ui-theme="paper"] .study-page--story .chroma-card img {
+  filter: grayscale(0.72) saturate(0.55);
+}
+
+[data-ui-theme="paper"] .study-page--story-stage .animate-float {
+  animation: none;
+}
+
+[data-ui-theme="paper"] .study-page--story-player .study-story-player-art {
+  filter: grayscale(0.58) saturate(0.62) contrast(0.94);
+  opacity: 0.78;
+}
+
+[data-ui-theme="paper"] .study-page--story-player .study-story-player-overlay {
+  opacity: 0.68;
+}
+
+[data-ui-theme="paper"] .study-page--story-player .gal-sakura,
+[data-ui-theme="paper"] .study-page--story-player .gal-rain,
+[data-ui-theme="paper"] .study-page--story-player .gal-twinkle {
+  animation: none;
+  opacity: 0.16 !important;
+}
+
+[data-ui-theme="paper"] .study-page--story-complete .study-story-complete-art {
+  filter: grayscale(0.72) saturate(0.4) contrast(0.92);
+  opacity: 0.22 !important;
+}
+
+[data-ui-theme="paper"] .study-page--story-complete .study-story-complete-overlay {
+  opacity: 0.76;
+}
+
+[data-ui-theme="paper"] .study-page--story-complete .study-story-complete-tilt img {
+  filter: grayscale(0.5) saturate(0.58);
+}
+
+[data-ui-theme="paper"] .study-page--me .study-profile-art,
+[data-ui-theme="paper"] .study-page--me img[src*="scene-coastal-tokyo"] {
+  filter: grayscale(0.78) saturate(0.42) contrast(0.94);
+  opacity: 0.2;
+}
+
+[data-ui-theme="paper"] .study-page--me .study-profile-avatar {
+  filter: grayscale(0.4) saturate(0.58);
+  opacity: 0.42;
 }
 
 /* 沉浸海街夜色工坊背景（与大厅 / 2.5D 工坊统一视觉体系） */

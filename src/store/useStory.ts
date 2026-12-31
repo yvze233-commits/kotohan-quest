@@ -57,7 +57,8 @@ const INITIAL = {
   savedVocab: [] as VocabPin[],
   lobbyWardrobe: DEFAULT_WARDROBE,
   triedOutfits: DEFAULT_TRIED_OUTFITS,
-  lobbyUiTheme: "p5" as LobbyUiTheme,
+  // 新用户默认进入标准学习工作台，动态主题仍可从右上角切换。
+  lobbyUiTheme: "paper" as LobbyUiTheme,
   showKana: true,
   showZh: true,
 };
@@ -107,6 +108,17 @@ export const useStory = create<StoryState>()(
       toggleZh: () => set((s) => ({ showZh: !s.showZh })),
       resetStory: () => set(INITIAL),
     }),
-    { name: "kujira-story-v3" }
+    {
+      name: "kujira-story-v3",
+      // 将旧版本默认的动漫大厅迁移到标准工作台，保留用户主动选择的极简深灰与电音主题。
+      version: 4,
+      migrate: (persistedState, version) => {
+        const state = persistedState as Partial<StoryState> | undefined;
+        if (version < 4 && state?.lobbyUiTheme === "p5") {
+          return { ...state, lobbyUiTheme: "paper" as LobbyUiTheme };
+        }
+        return state ?? {};
+      },
+    }
   )
 );

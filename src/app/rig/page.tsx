@@ -85,7 +85,7 @@ const STUDIO_BGS = [
 ];
 
 export default function RigStudioPage() {
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const [char, setChar] = useState<GalCharId>("shio");
   const [expression, setExpression] = useState<RigExpression>("neutral");
   const [autoTalkDemo, setAutoTalkDemo] = useState(false);

@@ -46,7 +46,7 @@ export default function LibraryPage() {
   const hydrated = useHydrated();
   const { pick } = useI18n();
   const slow = useProgress((s) => s.slowSpeech);
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

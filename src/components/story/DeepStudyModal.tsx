@@ -39,7 +39,7 @@ export function DeepStudyModal({
   savedVocab: VocabPin[];
   onPin: (v: VocabPin) => void;
 }) {
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   if (!open) return null;
 
   return (

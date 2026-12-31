@@ -117,7 +117,7 @@ export function MinimalHomeDashboard() {
 
   return (
     <div
-      className={`flex min-h-dvh flex-col transition-colors ${
+      className={`study-workspace flex min-h-dvh flex-col transition-colors ${
         isPaper ? "bg-[#f5f6f8] text-slate-900" : "bg-[#0d1117] text-slate-100"
       }`}
     >
@@ -146,11 +146,11 @@ export function MinimalHomeDashboard() {
                     isPaper ? "bg-slate-100 text-slate-600" : "bg-slate-800 text-slate-300"
                   }`}
                 >
-                  {isPaper ? pick("日系素白", "PAPER") : pick("极简深灰", "SLATE")}
+                  {isPaper ? pick("标准工作台", "STANDARD") : pick("深色工作台", "SLATE")}
                 </span>
               </div>
               <p className={`hidden text-[11px] sm:block ${isPaper ? "text-slate-500" : "text-slate-400"}`}>
-                {pick("零基础到 JLPT N3 · 6,893 段 3.0 日语人声工作台", "Japanese Study Workspace · 6,893 Native Clips")}
+                {pick("每天 10 分钟 · 从五十音到 JLPT N3", "10 minutes a day · From kana to JLPT N3")}
               </p>
             </div>
           </div>
@@ -190,10 +190,35 @@ export function MinimalHomeDashboard() {
         </div>
       </header>
 
-      {/* 主体：顶部学习摘要 + 8 合 1 Bento 全功能卡片面板 */}
+      {/* 主体：学习摘要 + 8 合 1 全功能卡片面板 */}
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3.5 px-3.5 py-4 sm:gap-5 sm:px-6 sm:py-6">
+        <section
+          className={`study-reveal relative isolate overflow-hidden rounded-[22px] border px-4 py-4 sm:flex sm:items-center sm:justify-between sm:px-6 sm:py-5 ${
+            isPaper ? "border-slate-200 bg-white" : "border-slate-800 bg-[#141b26]"
+          }`}
+        >
+          <div className="relative z-10 max-w-xl">
+            <div className={`mb-2 flex items-center gap-2 text-[11px] font-bold ${isPaper ? "text-blue-700" : "text-sky-300"}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${isPaper ? "bg-blue-600" : "bg-sky-400"}`} />
+              {pick("学习工作台", "STUDY DESK")}
+            </div>
+            <p className={`text-lg font-black tracking-tight sm:text-2xl ${isPaper ? "text-slate-900" : "text-slate-100"}`}>
+              {pick("今天，继续一点点。", "Keep going, one small step at a time.")}
+            </p>
+            <p className={`mt-1 text-xs leading-relaxed sm:text-sm ${isPaper ? "text-slate-500" : "text-slate-400"}`}>
+              {pick("课程、词汇、语法和复习都从这里开始。", "Lessons, vocabulary, grammar and review, all in one place.")}
+            </p>
+          </div>
+          <div className={`study-orbit mt-4 h-16 w-full max-w-[220px] sm:mt-0 ${isPaper ? "text-blue-500" : "text-sky-400"}`} aria-hidden="true">
+            <span className="study-orbit__ring study-orbit__ring--wide" />
+            <span className="study-orbit__ring study-orbit__ring--tight" />
+            <span className="study-orbit__dot" />
+            <span className="study-orbit__line" />
+          </div>
+        </section>
+
         {/* 顶部双栏：继续学习卡 + 每日一句纯文字卡 */}
-        <section className="grid gap-3 md:grid-cols-2">
+        <section className="study-reveal study-reveal--1 grid gap-3 md:grid-cols-2">
           {/* 继续学习 */}
           <div
             className={`flex flex-col justify-between gap-3 rounded-2xl border p-4 shadow-xs sm:p-5 ${
@@ -305,9 +330,9 @@ export function MinimalHomeDashboard() {
         </section>
 
         {/* 全功能 Bento 卡片网格（桌面 4×2 / 手机 2×4，一屏展示所有核心模块） */}
-        <section>
+        <section className="study-reveal study-reveal--2">
           <div className="mb-2.5 flex items-center justify-between">
-            <h2 className={`text-xs font-black tracking-wider uppercase ${isPaper ? "text-slate-500" : "text-slate-400"}`}>
+            <h2 className={`text-xs font-black tracking-wide ${isPaper ? "text-slate-500" : "text-slate-400"}`}>
               {pick("全部学习模块（点击直达）", "ALL STUDY MODULES")}
             </h2>
             <span className={`font-mono text-[11px] ${isPaper ? "text-slate-400" : "text-slate-500"}`}>
@@ -316,13 +341,14 @@ export function MinimalHomeDashboard() {
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
-            {cards.map((c) => {
+            {cards.map((c, index) => {
               const Icon = c.icon;
               return (
                 <Link
                   key={c.href}
                   href={c.href}
-                  className={`group flex flex-col justify-between gap-3 rounded-2xl border p-3.5 transition-all sm:p-4 ${
+                  style={{ animationDelay: `${index * 45}ms` }}
+                  className={`study-module-card group flex flex-col justify-between gap-3 rounded-2xl border p-3.5 transition-all sm:p-4 ${
                     isPaper
                       ? "border-slate-200 bg-white shadow-xs hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md"
                       : "border-slate-800 bg-[#141b26] hover:-translate-y-0.5 hover:border-sky-500/60 hover:bg-[#182130]"
@@ -368,7 +394,7 @@ export function MinimalHomeDashboard() {
         }`}
       >
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3.5 sm:px-6">
-          <span>© 2026 鯨語 KUJIRA · {pick("素雅专注工作台", "Minimal Study Mode")}</span>
+          <span>© 2026 鯨語 KUJIRA · {pick("专注学习工作台", "Focused Study Workspace")}</span>
           <div className="flex items-center gap-4">
             <Link href="/about" className={isPaper ? "hover:text-blue-600" : "hover:text-sky-400"}>
               {pick("关于我们", "About")}

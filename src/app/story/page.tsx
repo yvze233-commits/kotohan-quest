@@ -14,7 +14,7 @@ import {
 } from "@/data/galgameData";
 import { speakGalgame, speakGalgameVocab } from "@/lib/audio";
 import { useHydrated, useProgress } from "@/store/useProgress";
-import { useStory } from "@/store/useStory";
+import { isMinimalTheme, useStory } from "@/store/useStory";
 import { useI18n } from "@/lib/i18n";
 import { locEpisodeSubtitle, locEpisodeSummary, locEpisodeTitle } from "@/data/enContent";
 import ChromaGrid, { type ChromaGridItem } from "@/components/ChromaGrid";
@@ -35,14 +35,15 @@ export default function StoryHubPage() {
   const slow = useProgress((s) => s.slowSpeech);
   const { affinity, completedEpisodes, unlockedCgs, savedVocab, lobbyUiTheme } = useStory();
   const { locale, pick } = useI18n();
-  const isVocal = (lobbyUiTheme ?? "p5") === "vocal";
+  const isVocal = (lobbyUiTheme ?? "paper") === "vocal";
+  const isMinimal = isMinimalTheme(lobbyUiTheme);
   const [previewOutfit, setPreviewOutfit] = useState<GalOutfit>("yukata");
   const [hubTab, setHubTab] = useState<"anime" | "galgame">("anime");
   const [mobileEpIdx, setMobileEpIdx] = useState(0);
 
   if (!hydrated) {
     return (
-      <article className="mx-auto max-w-5xl bg-[#060d1f] px-6 py-10 text-white">
+      <article className="study-page study-page--story mx-auto max-w-5xl bg-[#060d1f] px-6 py-10 text-white">
         <h1 className="text-2xl font-black">日文歌原版 MV 逐拍跟唱舞台（假名/罗马音/谐音）& 海街物语 8 话互动日语剧场</h1>
         <p className="mt-2 text-sm text-white/75">
           收录 MISIA《Everything》（48 句 442 拍）与 EGOIST《Euterpe》（24 句 209 拍）音频级精准锁拍原版高清 MV，支持假名注音、罗马音、中文谐音、0.75× 慢速单句循环与词法精讲，以及 8 话海街物语双声优互动日语剧情。
@@ -75,7 +76,7 @@ export default function StoryHubPage() {
       image: ep.cover,
       title: pick(`第 ${ep.no} 话 · ${ep.title}`, `Ep.${ep.no} · ${locEpisodeTitle(ep.id, ep.title, locale)}`),
       subtitle: locEpisodeSubtitle(ep.id, ep.subtitle, locale),
-      badge: done ? pick("✓ 已通关", "✓ Cleared") : `${outfitInfo.emoji} ${outfitInfo.shortName}`,
+      badge: done ? pick("✓ 已通关", "✓ Cleared") : outfitInfo.shortName,
       badgeColor: done ? "#10b981" : ep.accent,
       meta: ep.level,
       borderColor: ep.accent,
@@ -109,7 +110,7 @@ export default function StoryHubPage() {
   return (
     <>
       {/* ==================== 移动端单屏海街物语章节翻页卡（零上下滚动） ==================== */}
-      <div className="flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
+      <div className="study-page study-page--story flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
         <div className="flex shrink-0 items-center justify-between gap-2">
           <span
             className={`px-2 py-0.5 font-mono text-[10px] font-black ${
@@ -127,7 +128,7 @@ export default function StoryHubPage() {
                 : "border-[#050a18] bg-[#ffe135] text-[#050a18]"
             }`}
           >
-            🎵 {pick("返回音漫 MV", "Back to MV")}
+            {pick("返回音漫 MV", "Back to MV")}
           </button>
         </div>
 
@@ -138,7 +139,7 @@ export default function StoryHubPage() {
           }`}
         >
           <div className="relative h-[44%] w-full shrink-0 overflow-hidden bg-black">
-            <img src={mEp.cover} alt={mEp.title} className="h-full w-full object-cover" />
+            <img src={mEp.cover} alt={mEp.title} className="study-story-art h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f] via-transparent to-black/30" />
             <span
               className="absolute left-2.5 top-2.5 px-2 py-0.5 font-mono text-[10px] font-black text-[#050a18]"
@@ -204,7 +205,7 @@ export default function StoryHubPage() {
         </div>
       </div>
 
-      <div className="mx-auto hidden max-w-6xl space-y-8 px-4 py-6 md:block lg:px-8 lg:py-8">
+      <div className="study-page study-page--story mx-auto hidden max-w-6xl space-y-8 px-4 py-6 md:block lg:px-8 lg:py-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
           className={
@@ -227,7 +228,7 @@ export default function StoryHubPage() {
           }
         >
           <span className={isVocal ? "inline-flex items-center gap-1.5" : "inline-flex skew-x-12 items-center gap-1.5"}>
-            🎵 {pick("返回音漫逐拍跟唱舞台（原版 MV）", "Back to Anime Music Stage")}
+            {pick("返回音漫逐拍跟唱舞台（原版 MV）", "Back to Anime Music Stage")}
           </span>
         </button>
       </div>
@@ -242,7 +243,7 @@ export default function StoryHubPage() {
         <img
           src="/art/galgame/bg/bg-seaside-station.webp"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-75"
+          className="study-story-art study-story-hero-art absolute inset-0 h-full w-full object-cover opacity-75"
           draggable={false}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#060d1f]/95 via-[#060d1f]/75 to-[#060d1f]/45" />
@@ -258,7 +259,7 @@ export default function StoryHubPage() {
             >
               <span className={isVocal ? "inline-flex items-center gap-1.5" : "inline-flex skew-x-12 items-center gap-1.5"}>
                 <Sparkles className="h-3.5 w-3.5" />{" "}
-                {pick("第一视角 Galgame 日语互动剧场", "INTERACTIVE VISUAL NOVEL THEATER")}
+                {pick("第一视角日语互动剧场", "INTERACTIVE JAPANESE STORY THEATER")}
               </span>
             </span>
             <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
@@ -301,7 +302,7 @@ export default function StoryHubPage() {
               <img
                 src={spriteSrc("shio", "smile", "default")}
                 alt="鲸鱼娘 · 汐"
-                className="animate-float h-28 w-auto object-contain drop-shadow-lg sm:h-32"
+                className="study-story-sprite animate-float h-28 w-auto object-contain drop-shadow-lg sm:h-32"
               />
               <div className="mt-1.5 flex items-center gap-1 text-sm font-black">
                 <span>鲸鱼娘 · 汐</span>
@@ -332,7 +333,7 @@ export default function StoryHubPage() {
               <img
                 src={spriteSrc("phoebe", "smile", "default")}
                 alt="菲比"
-                className="animate-float h-28 w-auto object-contain drop-shadow-lg sm:h-32"
+                className="study-story-sprite animate-float h-28 w-auto object-contain drop-shadow-lg sm:h-32"
               />
               <div className="mt-1.5 flex items-center gap-1 text-sm font-black">
                 <span>菲比</span>
@@ -358,8 +359,8 @@ export default function StoryHubPage() {
       <section>
         <div className="mb-3.5 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-xl font-black text-white">纪念 CG 3D 收藏图鉴</h2>
-            <p className="text-xs text-white/65">通关对应话数即可解锁可 3D 倾斜把玩的专属海街动画纪念 CG。</p>
+            <h2 className="text-xl font-black text-white">纪念场景收藏图鉴</h2>
+            <p className="text-xs text-white/65">通关对应话数即可解锁专属海街场景卡。</p>
           </div>
           <span className="border-2 border-[#ffe135]/60 bg-[#ffe135]/15 px-3 py-1 font-mono text-xs font-black text-[#ffe135]">
             {unlockedCgs.length} / {GAL_EPISODES.length} UNLOCKED
@@ -388,9 +389,9 @@ export default function StoryHubPage() {
                 imageSrc={ep.rewardCg.image}
                 altText={ep.rewardCg.title}
                 captionText={`第 ${ep.no} 话纪念 CG`}
-                rotateAmplitude={10}
+                rotateAmplitude={isMinimal ? 2 : 10}
                 scaleOnHover={1.03}
-                className="h-40 w-full"
+                className="study-story-tilt h-40 w-full"
                 innerClassName="keep-dark p5-shadow-sm overflow-hidden border-2 border-white/60 bg-ink"
                 overlayContent={
                   <>
@@ -498,7 +499,7 @@ export default function StoryHubPage() {
                       : "border-white/20 bg-[#081228] text-white/80 hover:border-white/50 hover:text-white"
                   }`}
                 >
-                  {info.emoji} {info.shortName}
+                  {info.shortName}
                 </button>
               );
             })}
@@ -510,7 +511,7 @@ export default function StoryHubPage() {
             key={previewOutfit}
             src={OUTFIT_BG[previewOutfit]}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+            className="study-story-art study-story-outfit-art absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
             draggable={false}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#060d1f]/92 via-[#060d1f]/45 to-[#060d1f]/30" />
@@ -525,7 +526,7 @@ export default function StoryHubPage() {
                 key={`shio-${previewOutfit}`}
                 src={highlightGifSrc("shio", "happy", previewOutfit, "outfit") ?? spriteSrc("shio", "happy", previewOutfit)}
                 alt={`汐 - ${activeOutfitMeta.name}`}
-                className="h-36 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:h-44"
+                className="study-story-sprite h-36 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:h-44"
               />
               <div className="mt-2 flex items-center gap-1 text-xs font-black text-[#7dd3fc]">
                 <span>鲸鱼娘 · 汐</span>
@@ -543,7 +544,7 @@ export default function StoryHubPage() {
                 key={`phoebe-${previewOutfit}`}
                 src={highlightGifSrc("phoebe", "happy", previewOutfit, "outfit") ?? spriteSrc("phoebe", "happy", previewOutfit)}
                 alt={`菲比 - ${activeOutfitMeta.name}`}
-                className="h-36 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:h-44"
+                className="study-story-sprite h-36 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:h-44"
               />
               <div className="mt-2 flex items-center gap-1 text-xs font-black text-[#d8b4fe]">
                 <span>菲比</span>
@@ -558,7 +559,7 @@ export default function StoryHubPage() {
                   className="inline-flex items-center gap-1 px-2.5 py-0.5 font-mono text-[11px] font-black text-white"
                   style={{ backgroundColor: activeOutfitMeta.accent }}
                 >
-                  {activeOutfitMeta.emoji} {activeOutfitMeta.name}
+                  {activeOutfitMeta.name}
                 </span>
                 <div className="mt-2 text-xs font-bold text-[#7dd3fc]">固定出场场景：{activeOutfitMeta.scenes}</div>
                 <div className="mt-2.5 space-y-1.5 border border-white/15 bg-white/[0.07] p-2.5 text-[11px]">
@@ -591,14 +592,16 @@ export default function StoryHubPage() {
           </span>
         </div>
 
-        <ChromaGrid
-          items={epItems}
-          columnsClassName="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-          cardHeightClassName="h-40"
-          radius={300}
-          spotlightGrayscale={true}
-          onItemClick={(item) => router.push(`/story/${item.id}`)}
-        />
+        <div className="study-story-grid">
+          <ChromaGrid
+            items={epItems}
+            columnsClassName="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+            cardHeightClassName="h-40"
+            radius={300}
+            spotlightGrayscale={true}
+            onItemClick={(item) => router.push(`/story/${item.id}`)}
+          />
+        </div>
       </section>
       </div>
     </>

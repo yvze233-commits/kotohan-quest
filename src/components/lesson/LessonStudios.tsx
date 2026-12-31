@@ -80,7 +80,7 @@ function GrammarExampleText({ text, pattern }: { text: string; pattern: string }
 export function GrammarStep({ grammarId, lessonId }: { grammarId: string; lessonId: string }) {
   const g = getGrammar(grammarId)!;
   const slow = useProgress((s) => s.slowSpeech);
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const formulaParts = g.structure
     .split(/\s*\+\s*/)
     .map((s) => s.trim())
@@ -238,7 +238,7 @@ export function BuildStep({
 }) {
   const s = getSentence(sentenceId)!;
   const slow = useProgress((st) => st.slowSpeech);
-  const isVocal = (useStory((st) => st.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((st) => st.lobbyUiTheme) ?? "paper") === "vocal";
   const [order] = useState(() => {
     const idx = s.tokens.map((_, i) => i);
     for (let i = idx.length - 1; i > 0; i--) {
@@ -372,7 +372,7 @@ export function isBuildCorrect(sentenceId: string, picked: number[]): boolean {
 export function ReadingStep({ lessonId }: { lessonId: string }) {
   const r = getLesson(lessonId)!.content!.reading!;
   const slow = useProgress((s) => s.slowSpeech);
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const [showZh, setShowZh] = useState(false);
   const [playingIdx, setPlayingIdx] = useState<number | null>(null);
   const playingAll = useRef(false);
@@ -541,7 +541,7 @@ function splitMora(jp: string): string[] {
 export function SpecialStep({ index }: { index: number }) {
   const p = SPECIAL_POINTS[index];
   const slow = useProgress((s) => s.slowSpeech);
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const [activeEx, setActiveEx] = useState(0);
   const [beat, setBeat] = useState(-1);
   const timerRef = useRef<number[]>([]);

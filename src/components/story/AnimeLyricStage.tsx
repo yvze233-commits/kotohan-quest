@@ -57,7 +57,7 @@ export function AnimeLyricStage({
 }) {
   const { isEn, pick } = useI18n();
   const lobbyUiTheme = useStory((s) => s.lobbyUiTheme);
-  const isVocal = (lobbyUiTheme ?? "p5") === "vocal";
+  const isVocal = (lobbyUiTheme ?? "paper") === "vocal";
   const [trackIdx, setTrackIdx] = useState(0);
   const baseTrack: AnimeMediaTrack = ANIME_MEDIA_TRACKS[trackIdx] ?? ANIME_MEDIA_TRACKS[0];
 
@@ -365,7 +365,7 @@ export function AnimeLyricStage({
         const f = e.dataTransfer.files?.[0];
         if (f && (f.type.startsWith("video/") || f.type.startsWith("audio/"))) handleLocalFile(f);
       }}
-      className="relative mx-auto flex h-full w-full max-w-6xl flex-col justify-between gap-1.5 overflow-hidden px-2.5 py-1.5 text-white select-none md:h-auto md:gap-4 md:overflow-visible md:px-6 md:pb-8 md:pt-5 lg:px-8"
+      className="study-page study-page--story-stage relative mx-auto flex h-full w-full max-w-6xl flex-col justify-between gap-1.5 overflow-hidden px-2.5 py-1.5 text-white select-none md:h-auto md:gap-4 md:overflow-visible md:px-6 md:pb-8 md:pt-5 lg:px-8"
     >
       {/* 拖拽导入提示 */}
       {dragHover && (

@@ -36,7 +36,7 @@ export default function GrammarLabPage() {
   const toggleSlow = useProgress((s) => s.toggleSlowSpeech);
   const sound = useProgress((s) => s.soundEnabled);
   const completedLessons = useProgress((s) => s.lessons);
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
   const { isEn, pick } = useI18n();
 
   const [tab, setTab] = useState<LabTab>("battle");
@@ -132,7 +132,7 @@ export default function GrammarLabPage() {
   return (
     <>
       {/* ==================== 手机端零滚动语法工坊（< md） ==================== */}
-      <div className="flex h-full flex-col justify-between gap-1.5 overflow-hidden px-3 py-2 md:hidden">
+      <div className="study-page study-page--grammar flex h-full flex-col justify-between gap-1.5 overflow-hidden px-3 py-2 md:hidden">
         {/* 4 页签单行条 */}
         <div className="grid shrink-0 grid-cols-4 gap-1">
           {(
@@ -553,7 +553,7 @@ export default function GrammarLabPage() {
       </div>
 
       {/* ==================== 桌面端完整语法工坊（md+ 原样保留） ==================== */}
-      <div className="mx-auto hidden max-w-6xl px-4 py-6 md:block lg:px-8 lg:py-8">
+      <div className="study-page study-page--grammar mx-auto hidden max-w-6xl px-4 py-6 md:block lg:px-8 lg:py-8">
       {/* 顶栏 */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -620,10 +620,10 @@ export default function GrammarLabPage() {
       <div className="mt-5 flex flex-wrap gap-2">
         {(
           [
-            ["battle", "⚡", pick("主动对战 · 变形 & 助词暴击", "Rhythm Battle (Active)")],
-            ["conjugate", "🧬", pick("动词 / 形容词变形实验室", "Conjugation Lab")],
-            ["particles", "🧭", pick("核心助词全景对比图", "Particle Contrast Atlas")],
-            ["roadmap", "🗺️", pick(`全站语法主线树 (${allGrammarItems.length})`, `Full Grammar Tree (${allGrammarItems.length})`)],
+            ["battle", "", pick("主动对战 · 变形与助词", "Rhythm Battle (Active)")],
+            ["conjugate", "", pick("动词与形容词变形实验室", "Conjugation Lab")],
+            ["particles", "", pick("核心助词全景对比图", "Particle Contrast Atlas")],
+            ["roadmap", "", pick(`全站语法主线树（${allGrammarItems.length}）`, `Full Grammar Tree (${allGrammarItems.length})`)],
           ] as [LabTab, string, string][]
         ).map(([k, icon, label]) => {
           const active = tab === k;
@@ -643,7 +643,7 @@ export default function GrammarLabPage() {
                   : "border-white/25 bg-[#081228]/85 text-white/80 hover:border-white hover:text-white"
               }`}
             >
-              <span>{icon}</span>
+              {icon && <span>{icon}</span>}
               <span>{label}</span>
             </button>
           );

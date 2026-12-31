@@ -121,7 +121,7 @@ export function LobbyCourseModal({ open, onClose }: { open: boolean; onClose: ()
   const ov = useOverview();
   const lessons = useProgress((s) => s.lessons);
   const { locale, isEn, pick } = useI18n();
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
 
   const recommendedLevel = useMemo<StageKey>(() => {
     const nextStageId = ov.nextLesson?.stageId;

@@ -61,7 +61,7 @@ export function CenterStudyCardModal({
   onSelectVocabEntry: (entry: GlossaryEntry) => void;
   onClose: () => void;
 }) {
-  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "p5") === "vocal";
+  const isVocal = (useStory((s) => s.lobbyUiTheme) ?? "paper") === "vocal";
 
   useEffect(() => {
     if (!target) return;

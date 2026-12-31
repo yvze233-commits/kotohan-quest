@@ -292,14 +292,22 @@ function Me() {
                     <div className="font-black text-white">{pick("答题音效", "Sound FX")}</div>
                     <div className="text-[10px] text-white/55">{pick("答对、答错时的清脆反馈音", "Crisp feedback SFX")}</div>
                   </div>
-                  <Toggle on={s.soundEnabled} onClick={s.toggleSound} />
+                  <Toggle
+                    on={s.soundEnabled}
+                    onClick={s.toggleSound}
+                    ariaLabel={pick("答题音效", "Quiz Sound Effects")}
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="font-black text-white">{pick("慢速朗读（0.65×）", "Slow Speech (0.65×)")}</div>
                     <div className="text-[10px] text-white/55">{pick("零基础听辨与跟读推荐开启", "Recommended for beginners")}</div>
                   </div>
-                  <Toggle on={s.slowSpeech} onClick={s.toggleSlowSpeech} />
+                  <Toggle
+                    on={s.slowSpeech}
+                    onClick={s.toggleSlowSpeech}
+                    ariaLabel={pick("慢速朗读", "Slow Speech")}
+                  />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-black text-white">{pick("每日目标 XP", "Daily Goal")}</span>
@@ -646,14 +654,24 @@ function Me() {
           title={pick("答题音效", "Quiz Sound Effects")}
           desc={pick("答对、答错时的清脆提示音", "Audio cues for correct & wrong answers")}
         >
-          <Toggle on={s.soundEnabled} onClick={s.toggleSound} isVocal={isVocal} />
+          <Toggle
+            on={s.soundEnabled}
+            onClick={s.toggleSound}
+            isVocal={isVocal}
+            ariaLabel={pick("答题音效", "Quiz Sound Effects")}
+          />
         </Row>
         <Row
           icon={<Snail className="h-4.5 w-4.5 text-[#ffe135]" />}
           title={pick("慢速朗读（0.65×）", "Slow Speech (0.65×)")}
           desc={pick("零基础跟读听辨推荐打开", "Recommended for beginner shadowing")}
         >
-          <Toggle on={s.slowSpeech} onClick={s.toggleSlowSpeech} isVocal={isVocal} />
+          <Toggle
+            on={s.slowSpeech}
+            onClick={s.toggleSlowSpeech}
+            isVocal={isVocal}
+            ariaLabel={pick("慢速朗读", "Slow Speech")}
+          />
         </Row>
         <Row
           icon={<Target className="h-4.5 w-4.5 text-[#ffe135]" />}
@@ -740,12 +758,23 @@ function Row({ icon, title, desc, children }: { icon: React.ReactNode; title: st
   );
 }
 
-function Toggle({ on, onClick, isVocal }: { on: boolean; onClick: () => void; isVocal?: boolean }) {
+function Toggle({
+  on,
+  onClick,
+  isVocal,
+  ariaLabel,
+}: {
+  on: boolean;
+  onClick: () => void;
+  isVocal?: boolean;
+  ariaLabel: string;
+}) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={on}
+      aria-label={ariaLabel}
       onClick={onClick}
       className={`relative flex h-7 w-14 shrink-0 cursor-pointer items-center border-2 font-mono text-[9px] font-black transition-colors ${
         on

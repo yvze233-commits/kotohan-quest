@@ -141,7 +141,7 @@ export function ThemeSwitcher({
 
       {open && (
         <div
-          className={`absolute top-full z-50 mt-1.5 w-60 rounded-xl border p-1.5 shadow-2xl ${
+          className={`workspace-theme-menu absolute top-full z-50 mt-1.5 w-60 rounded-xl border p-1.5 shadow-2xl ${
             align === "left" ? "left-0" : "right-0"
           } ${
             isPaper

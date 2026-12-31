@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className={`relative flex h-dvh flex-col overflow-hidden md:block md:h-auto md:min-h-dvh md:overflow-x-clip md:overflow-y-visible ${
+      className={`workspace-shell relative flex h-dvh flex-col overflow-hidden md:block md:h-auto md:min-h-dvh md:overflow-x-clip md:overflow-y-visible ${
         isPaper
           ? "bg-[#f5f6f8] text-slate-900"
           : isSlate
@@ -125,7 +125,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* 顶部四主题导航栏 */}
       <header
-        className={`relative z-30 shrink-0 backdrop-blur-xl md:sticky md:top-0 ${
+        className={`workspace-header relative z-30 shrink-0 backdrop-blur-xl md:sticky md:top-0 ${
           isPaper
             ? "border-b border-slate-200 bg-white/95"
             : isSlate
@@ -206,7 +206,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={href}
                     href={href}
-                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+                    className={`workspace-nav-item inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
                       active
                         ? isPaper
                           ? "bg-blue-600 text-white shadow-xs"
@@ -331,7 +331,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="relative z-10 min-h-0 min-w-0 flex-1 overflow-hidden md:flex-none md:overflow-visible md:pb-8">
+      <main key={pathname} className="workspace-main relative z-10 min-h-0 min-w-0 flex-1 overflow-hidden md:flex-none md:overflow-visible md:pb-8">
         {children}
       </main>
 
@@ -364,12 +364,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* 移动端「更多」紧凑弹层 */}
       {moreOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm md:hidden"
+          className="workspace-modal-backdrop fixed inset-0 z-40 bg-black/55 backdrop-blur-sm md:hidden"
           onClick={() => setMoreOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`absolute inset-x-3 bottom-[64px] p-3 shadow-2xl ${
+            role="dialog"
+            aria-modal="true"
+            className={`workspace-modal absolute inset-x-3 bottom-[64px] p-3 shadow-2xl ${
               isPaper
                 ? "rounded-2xl border border-slate-200 bg-white text-slate-900"
                 : isSlate
@@ -408,7 +410,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     key={href}
                     href={href}
                     onClick={() => setMoreOpen(false)}
-                    className={`flex items-center justify-between border px-3 py-2.5 text-xs font-black transition-colors ${
+                    aria-current={active ? "page" : undefined}
+                    data-active={active ? "true" : "false"}
+                    className={`workspace-nav-item flex min-h-11 items-center justify-between border px-3 py-2.5 text-xs font-black transition-colors ${
                       isMinimal ? "rounded-xl" : ""
                     } ${
                       active
@@ -443,7 +447,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/"
                 onClick={() => setMoreOpen(false)}
-                className={`col-span-2 flex items-center justify-center gap-2 border px-3 py-2 text-xs font-black ${
+                className={`workspace-nav-item col-span-2 flex min-h-11 items-center justify-center gap-2 border px-3 py-2 text-xs font-black ${
                   isPaper
                     ? "rounded-xl border-blue-200 bg-blue-50 text-blue-700"
                     : isSlate
@@ -463,7 +467,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* 手机单行底部导航（严格 5 格单行，绝不折行） */}
       <nav
-        className={`pb-safe relative z-30 shrink-0 backdrop-blur-xl md:hidden ${
+        className={`workspace-mobile-nav pb-safe relative z-30 shrink-0 backdrop-blur-xl md:hidden ${
           isPaper
             ? "border-t border-slate-200 bg-white/96"
             : isSlate
@@ -480,7 +484,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={href}
                 href={href}
-                className={`relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-black transition-colors ${
+                aria-current={active ? "page" : undefined}
+                data-active={active ? "true" : "false"}
+                className={`workspace-nav-item relative flex min-h-[58px] flex-col items-center justify-center gap-0.5 text-[10px] font-black transition-colors ${
                   active
                     ? isPaper
                       ? "text-blue-600"
@@ -510,7 +516,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setMoreOpen((v) => !v)}
-            className={`relative flex cursor-pointer flex-col items-center justify-center gap-0.5 text-[10px] font-black transition-colors ${
+            aria-expanded={moreOpen}
+            data-active={moreOpen || isMoreActive ? "true" : "false"}
+            className={`workspace-nav-item relative flex min-h-[58px] cursor-pointer flex-col items-center justify-center gap-0.5 text-[10px] font-black transition-colors ${
               moreOpen || isMoreActive
                 ? isPaper
                   ? "text-blue-600"

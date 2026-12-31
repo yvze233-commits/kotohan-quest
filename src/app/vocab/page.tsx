@@ -328,6 +328,7 @@ export default function DailyVocabPage() {
           <button
             type="button"
             onClick={() => setShowSceneDrawer((v) => !v)}
+            aria-label={showSceneDrawer ? pick("收起场景列表", "Hide scene list") : pick("切换实战场景", "Choose practice scene")}
             className={`inline-flex min-w-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-xs font-black ${
               isVocal
                 ? "vocal-chamfer-sm border-[#39c5bb] bg-[#061822]/95 text-[#7ef9ff]"
@@ -422,6 +423,7 @@ export default function DailyVocabPage() {
               <button
                 type="button"
                 onClick={() => setShowSceneDrawer(false)}
+                aria-label={pick("关闭场景列表", "Close scene list")}
                 className="grid h-7 w-7 cursor-pointer place-items-center border border-white/30 bg-white/10 text-white"
               >
                 <X className="h-4 w-4" />
@@ -1078,6 +1080,7 @@ export default function DailyVocabPage() {
             <button
               type="button"
               onClick={() => setShowSceneDrawer((v) => !v)}
+              aria-label={showSceneDrawer ? pick("收起场景列表", "Hide scene list") : pick("切换实战场景", "Choose practice scene")}
               className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 border px-3 text-xs font-black transition-all ${
                 showSceneDrawer
                   ? "border-[#ffe135] bg-[#ffe135] text-[#050a18]"

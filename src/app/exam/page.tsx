@@ -359,6 +359,7 @@ export default function JlptExamPage() {
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
+                aria-label={pick("关闭题卡筛选", "Close question navigator")}
                 className="grid h-7 w-7 cursor-pointer place-items-center border border-white/30 bg-white/10 text-white"
               >
                 <X className="h-4 w-4" />
@@ -741,6 +742,7 @@ export default function JlptExamPage() {
               <button
                 type="button"
                 onClick={() => setMobileReadingOpen(false)}
+                aria-label={pick("关闭阅读原文", "Close reading passage")}
                 className="grid h-7 w-7 cursor-pointer place-items-center border border-white/30 bg-white/10 text-white"
               >
                 <X className="h-4 w-4" />
@@ -770,6 +772,7 @@ export default function JlptExamPage() {
               <button
                 type="button"
                 onClick={() => setMobileExplainOpen(false)}
+                aria-label={pick("关闭名师解析", "Close explanation")}
                 className="grid h-7 w-7 cursor-pointer place-items-center border border-white/30 bg-white/10 text-white"
               >
                 <X className="h-4 w-4" />

@@ -240,6 +240,7 @@ export default function GrammarLabPage() {
                   <button
                     type="button"
                     onClick={() => speakJapanese(curEntry.kana, slow)}
+                    aria-label={pick("播放原形发音", "Play base-form audio")}
                     className="grid h-7 w-7 cursor-pointer place-items-center border border-[#00d4ff]/70 bg-[#00d4ff]/20 text-[#7dd3fc]"
                   >
                     <Volume2 className="h-3.5 w-3.5" />

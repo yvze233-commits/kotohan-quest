@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Sparkles, Target, X } from "lucide-react";
 import { PLACEMENT_QUESTIONS } from "@/data/grammarLabData";
@@ -96,12 +96,26 @@ export function PlacementQuizModal({
   const [score, setScore] = useState(0);
   const [tierHits, setTierHits] = useState<Record<string, number>>({});
   const [result, setResult] = useState<PlacementResult | null>(null);
+  const answerTimerRef = useRef<number | null>(null);
+
+  const clearAnswerTimer = () => {
+    if (answerTimerRef.current !== null) {
+      window.clearTimeout(answerTimerRef.current);
+      answerTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    if (!open) clearAnswerTimer();
+    return clearAnswerTimer;
+  }, [open]);
 
   if (!open) return null;
 
   const q = PLACEMENT_QUESTIONS[step];
 
   const handleReset = () => {
+    clearAnswerTimer();
     setStep(0);
     setPicked(null);
     setScore(0);
@@ -118,7 +132,8 @@ export function PlacementQuizModal({
     if (ok) sfxCorrect(sound);
     else sfxWrong(sound);
 
-    window.setTimeout(() => {
+    answerTimerRef.current = window.setTimeout(() => {
+      answerTimerRef.current = null;
       setScore(nextScore);
       setTierHits(nextTierHits);
       if (step + 1 >= PLACEMENT_QUESTIONS.length) {
@@ -131,11 +146,16 @@ export function PlacementQuizModal({
     }, 420);
   };
 
+  const handleClose = () => {
+    handleReset();
+    onClose();
+  };
+
   return (
     <div
       role="dialog"
       aria-modal="true"
-      onClick={onClose}
+      onClick={handleClose}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-[#040814]/82 p-4 backdrop-blur-md"
     >
       <div
@@ -151,10 +171,8 @@ export function PlacementQuizModal({
           </div>
           <button
             type="button"
-            onClick={() => {
-              handleReset();
-              onClose();
-            }}
+              onClick={handleClose}
+            aria-label={pick("关闭定级测试", "Close placement check")}
             className="grid h-8 w-8 cursor-pointer place-items-center border border-white/30 bg-white/10 text-white hover:bg-white hover:text-[#050a18]"
           >
             <X className="h-4 w-4" />

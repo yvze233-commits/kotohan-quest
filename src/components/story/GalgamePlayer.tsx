@@ -762,14 +762,14 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
           </div>
 
           {/* 右侧：双女主实时好感 + Galgame 工具栏 */}
-          <div className="workspace-story-player-tools no-scrollbar flex min-w-0 w-full flex-nowrap items-center gap-1.5 overflow-x-auto md:w-auto md:flex-wrap md:overflow-visible">
-            <div className="flex items-center gap-2 rounded-full bg-ink/65 px-3 py-1.5 text-xs font-black text-white ring-1 ring-white/20 backdrop-blur-md">
-              <span className="inline-flex items-center gap-1 text-[#7dd3fc]">
-                <Heart className="h-3.5 w-3.5 fill-current" /> 汐 {affinity.shio}
+          <div className="workspace-story-player-tools no-scrollbar flex min-w-0 w-full flex-nowrap items-center gap-1 md:gap-1.5 overflow-x-auto md:w-auto md:flex-wrap md:overflow-visible">
+            <div className="flex h-8 w-[52px] shrink-0 items-center justify-between gap-0 rounded-full bg-ink/65 px-1 text-[9px] font-black text-white ring-1 ring-white/20 backdrop-blur-md md:h-auto md:w-auto md:gap-2 md:px-3 md:py-1.5 md:text-xs">
+              <span className="inline-flex items-center gap-0.5 text-[#7dd3fc] md:gap-1">
+                <Heart className="hidden h-3.5 w-3.5 fill-current md:block" /> 汐 {affinity.shio}
               </span>
-              <span className="text-white/30">|</span>
-              <span className="inline-flex items-center gap-1 text-[#d8b4fe]">
-                <Heart className="h-3.5 w-3.5 fill-current" /> 菲比 {affinity.phoebe}
+              <span className="hidden text-white/30 md:inline">|</span>
+              <span className="inline-flex items-center gap-0.5 text-[#d8b4fe] md:gap-1">
+                <Heart className="hidden h-3.5 w-3.5 fill-current md:block" /> 菲比 {affinity.phoebe}
               </span>
             </div>
 
@@ -1063,6 +1063,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
                 <button
                   type="button"
                   onClick={() => speakGalgame(activeHotspot.speaker, activeHotspot.lineKana, slow)}
+                  aria-label="播放词卡发音"
                   className="grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-brand-50 text-brand hover:bg-brand hover:text-white"
                 >
                   <Volume2 className="h-4 w-4" />

@@ -1243,6 +1243,7 @@ export function AnimeLyricStage({
             <button
               type="button"
               onClick={() => setActiveSheet("none")}
+              aria-label={pick("关闭面板", "Close panel")}
               className="grid h-7 w-7 cursor-pointer place-items-center border border-white/20 text-white/70 hover:border-white hover:text-white"
             >
               <X className="h-4 w-4" strokeWidth={1.8} />

@@ -117,13 +117,13 @@ export function MinimalHomeDashboard() {
 
   return (
     <div
-      className={`study-workspace flex min-h-dvh flex-col transition-colors ${
+      className={`workspace-home study-workspace flex min-h-dvh flex-col transition-colors ${
         isPaper ? "bg-[#f5f6f8] text-slate-900" : "bg-[#0d1117] text-slate-100"
       }`}
     >
       {/* 极简顶栏（零二次元头像，公共场合 100% 素雅） */}
       <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-xl ${
+        className={`workspace-home-header sticky top-0 z-30 border-b backdrop-blur-xl ${
           isPaper ? "border-slate-200 bg-white/95" : "border-slate-800 bg-[#111622]/95"
         }`}
       >
@@ -191,7 +191,7 @@ export function MinimalHomeDashboard() {
       </header>
 
       {/* 主体：学习摘要 + 8 合 1 全功能卡片面板 */}
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3.5 px-3.5 py-4 sm:gap-5 sm:px-6 sm:py-6">
+      <main className="workspace-home-main mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3.5 px-3.5 py-4 sm:gap-5 sm:px-6 sm:py-6">
         <section
           className={`study-reveal relative isolate overflow-hidden rounded-[22px] border px-4 py-4 sm:flex sm:items-center sm:justify-between sm:px-6 sm:py-5 ${
             isPaper ? "border-slate-200 bg-white" : "border-slate-800 bg-[#141b26]"

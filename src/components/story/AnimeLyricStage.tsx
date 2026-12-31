@@ -365,7 +365,7 @@ export function AnimeLyricStage({
         const f = e.dataTransfer.files?.[0];
         if (f && (f.type.startsWith("video/") || f.type.startsWith("audio/"))) handleLocalFile(f);
       }}
-      className="study-page study-page--story-stage relative mx-auto flex h-full w-full max-w-6xl flex-col justify-between gap-1.5 overflow-hidden px-2.5 py-1.5 text-white select-none md:h-auto md:gap-4 md:overflow-visible md:px-6 md:pb-8 md:pt-5 lg:px-8"
+      className="workspace-story-stage study-page study-page--story-stage relative mx-auto flex h-full w-full max-w-6xl flex-col justify-between gap-1.5 overflow-hidden px-2.5 py-1.5 text-white select-none md:h-auto md:gap-4 md:overflow-visible md:px-6 md:pb-8 md:pt-5 lg:px-8"
     >
       {/* 拖拽导入提示 */}
       {dragHover && (
@@ -398,7 +398,7 @@ export function AnimeLyricStage({
       )}
 
       {/* ==================== 1M. 手机端单行曲目与工具条（< md，极简省出空间给常驻词法注记） ==================== */}
-      <section className="flex shrink-0 items-center justify-between gap-1.5 md:hidden">
+      <section className="workspace-story-stage-toolbar flex shrink-0 items-center justify-between gap-1.5 md:hidden">
         <div className="flex min-w-0 items-center gap-1">
           {ANIME_MEDIA_TRACKS.map((t, i) => {
             const active = i === trackIdx;
@@ -920,7 +920,7 @@ export function AnimeLyricStage({
         {/* C. 手机端常驻「实时同步词法注记 / 前后歌词」精讲卡（填满下方空间，矮屏内部安全滚动绝不重叠） */}
         {currentAct && (
           <section
-            className={`no-scrollbar flex min-h-0 w-full flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-2 backdrop-blur-xl md:hidden ${
+            className={`workspace-story-stage-notes no-scrollbar flex min-h-0 w-full flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-2 backdrop-blur-xl md:hidden ${
               isVocal
                 ? "vocal-chamfer-sm border border-[#39c5bb]/45 bg-[#061822]/92"
                 : "p5-shadow-sm border-2 border-white/25 bg-[#060d1f]/94"
@@ -1058,7 +1058,7 @@ export function AnimeLyricStage({
         )}
 
         {/* ==================== 3. 底部主站同系播控台 ==================== */}
-        <footer className="w-full shrink-0">
+        <footer className="workspace-story-stage-footer w-full shrink-0">
           <div
             className={`px-3 py-2 backdrop-blur-xl md:px-5 md:py-3 ${
               isVocal
@@ -1155,6 +1155,8 @@ export function AnimeLyricStage({
                     setLoopLine(next);
                     if (next && currentAct) seekTo(currentAct.startSec, true);
                   }}
+                  aria-label={pick("循环本句", "Loop current line")}
+                  title={pick("循环本句", "Loop current line")}
                   className={`inline-flex cursor-pointer items-center gap-1 border px-2.5 py-1 text-[11px] font-black transition-colors ${
                     loopLine
                       ? isVocal

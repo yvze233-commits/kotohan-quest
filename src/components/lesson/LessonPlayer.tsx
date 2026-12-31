@@ -330,19 +330,19 @@ function Player({ lessonId }: { lessonId: string }) {
 
   return (
     <div
-      className={`study-page study-page--lesson relative flex h-dvh flex-col overflow-hidden text-white md:h-auto md:min-h-dvh md:overflow-visible ${
+      className={`workspace-lesson study-page study-page--lesson relative flex h-dvh flex-col overflow-hidden text-white md:h-auto md:min-h-dvh md:overflow-visible ${
         isVocal ? "vocal-grid-bg bg-[#05131a]" : "p5-halftone bg-[#060d1f]"
       }`}
     >
       {/* 双主题课堂顶栏 */}
       <header
-        className={`relative z-20 shrink-0 border-b-2 backdrop-blur-xl md:sticky md:top-0 ${
+        className={`workspace-lesson-header relative z-20 shrink-0 border-b-2 backdrop-blur-xl md:sticky md:top-0 ${
           isVocal
             ? "border-[#39c5bb]/50 bg-[#05151e]/88 shadow-[0_4px_24px_rgba(57,197,187,0.12)]"
             : "border-white/25 bg-[#060d1f]/92 shadow-[0_5px_0_rgba(5,10,24,0.65)]"
         }`}
       >
-        <div className="mx-auto flex h-12 max-w-5xl items-center gap-2 px-3 md:h-16 md:gap-2.5 md:px-4">
+        <div className="mx-auto flex h-12 min-w-0 max-w-5xl items-center gap-2 px-3 md:h-16 md:gap-2.5 md:px-4">
           <button
             type="button"
             onClick={exit}
@@ -364,7 +364,7 @@ function Player({ lessonId }: { lessonId: string }) {
           >
             <span className={isVocal ? "" : "inline-block skew-x-12"}>{stageLabel[step.t]}</span>
           </span>
-          <div className={`h-3 flex-1 overflow-hidden bg-white/12 ${isVocal ? "rounded-full" : "-skew-x-12 border border-white/20"}`}>
+          <div className={`h-3 min-w-0 flex-1 overflow-hidden bg-white/12 ${isVocal ? "rounded-full" : "-skew-x-12 border border-white/20"}`}>
             <div
               className={`h-full transition-all duration-500 ${
                 isVocal
@@ -461,7 +461,7 @@ function Player({ lessonId }: { lessonId: string }) {
 
       {/* 内容 */}
       <main
-        className={`mx-auto flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden px-3 pb-24 pt-1 md:justify-start md:overflow-visible md:px-4 md:pb-28 md:pt-4 ${
+        className={`workspace-lesson-main mx-auto flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden px-3 pb-24 pt-1 md:justify-start md:overflow-visible md:px-4 md:pb-28 md:pt-4 ${
           step.t === "kana-row" ||
           step.t === "word-batch" ||
           step.t === "grammar" ||
@@ -525,7 +525,7 @@ function Player({ lessonId }: { lessonId: string }) {
 
       {/* 底部操作栏：海街夜色毛玻璃 HUD + 鲸鱼娘伴学 */}
       <footer
-        className={`pb-safe fixed inset-x-0 bottom-0 z-20 border-t backdrop-blur-xl ${
+        className={`workspace-lesson-footer pb-safe fixed inset-x-0 bottom-0 z-20 border-t backdrop-blur-xl ${
           check === "correct"
             ? "border-ok/45 bg-[#09241f]/92"
             : check === "wrong"

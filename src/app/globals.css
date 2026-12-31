@@ -483,6 +483,208 @@ body {
   [data-ui-theme="paper"] .study-page .vocal-chamfer-sm {
     border-radius: 0.875rem;
   }
+
+  /* 390px 手机宽度下的工作台首页 */
+  .workspace-home {
+    scroll-padding-top: 56px;
+  }
+
+  .workspace-home-header {
+    min-height: 52px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  .workspace-home-header > div {
+    min-width: 0;
+    height: 52px !important;
+  }
+
+  .workspace-home-main {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .workspace-home-main > section {
+    min-width: 0;
+  }
+
+  .workspace-home-main .study-reveal {
+    animation-duration: 420ms;
+  }
+
+  .workspace-home-main .study-module-card {
+    min-height: 132px;
+    padding: 12px;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  /* 角色大厅保留沉浸背景，手机内容改成可滚动的分段舞台。 */
+  .workspace-lobby-mobile {
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-lobby-mobile-header {
+    position: sticky;
+    top: 0;
+    padding-top: 4px;
+    padding-bottom: 6px;
+    background: linear-gradient(to bottom, rgba(6, 13, 31, 0.96), rgba(6, 13, 31, 0.78), transparent);
+  }
+
+  .workspace-lobby-stage {
+    flex: 0 0 auto;
+    min-height: 330px;
+  }
+
+  .workspace-lobby-actions {
+    flex: 0 0 auto;
+    padding-top: 2px;
+  }
+
+  [data-ui-theme="paper"] .workspace-lobby-mobile-header {
+    background: linear-gradient(to bottom, rgba(6, 13, 31, 0.9), rgba(6, 13, 31, 0.58), transparent);
+  }
+
+  /* 课程详情保持顶栏和底部操作栏固定，中间内容独立滚动。 */
+  .workspace-lesson-header {
+    box-shadow: 0 4px 18px rgba(3, 7, 18, 0.18);
+  }
+
+  .workspace-lesson-main {
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-top: 10px;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-lesson-main > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .workspace-lesson-footer {
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -8px 24px rgba(3, 7, 18, 0.18);
+  }
+
+  .workspace-lesson-footer > div {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  /* 故事章节页用可滚动卡片替代零滚动裁切，工具条保持在视口上沿。 */
+  .workspace-story-hub {
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-story-hub-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 4px 0 6px;
+    background: linear-gradient(to bottom, rgba(6, 13, 31, 0.96), rgba(6, 13, 31, 0.72), transparent);
+  }
+
+  .workspace-story-hub-card {
+    flex: 0 0 auto;
+    min-height: calc(100dvh - 150px);
+  }
+
+  .workspace-story-hub-pager {
+    padding-bottom: 2px;
+  }
+
+  /* 故事播放页将右侧工具压成第二行横向工具轨，避免 390px 下换成多行挤压舞台。 */
+  .workspace-story-player-header {
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .workspace-story-player-tools {
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-story-player-tools::-webkit-scrollbar {
+    display: none;
+  }
+
+  .workspace-story-player-tools > * {
+    flex: 0 0 auto;
+  }
+
+  .workspace-story-mobile-dock {
+    max-height: min(36dvh, 280px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-story-player-footer {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  /* 音漫舞台的曲目栏和词法卡各自滚动，避免工具按钮挤压歌词。 */
+  .workspace-story-stage {
+    gap: 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-story-stage-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-width: 0;
+    padding-top: 4px;
+    background: linear-gradient(to bottom, rgba(6, 13, 31, 0.96), rgba(6, 13, 31, 0.78), transparent);
+  }
+
+  .workspace-story-stage-toolbar > div:first-child {
+    min-width: 0;
+    max-width: calc(100% - 122px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-story-stage-toolbar > div:first-child::-webkit-scrollbar {
+    display: none;
+  }
+
+  .workspace-story-stage-notes {
+    min-height: 138px;
+    max-height: 34dvh;
+  }
+
+  .workspace-story-stage-footer {
+    padding-bottom: 2px;
+  }
+
+  [data-ui-theme="paper"] .workspace-story-hub-toolbar,
+  [data-ui-theme="paper"] .workspace-story-stage-toolbar {
+    background: linear-gradient(to bottom, rgba(244, 247, 251, 0.98), rgba(244, 247, 251, 0.78), transparent);
+  }
 }
 
 @keyframes workspaceSectionIn {

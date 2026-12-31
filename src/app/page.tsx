@@ -571,7 +571,7 @@ export default function HomePage() {
       onClick={() => {
         if (hideUi) setHideUi(false);
       }}
-      className={`relative flex h-dvh w-full flex-col overflow-hidden text-white ${
+      className={`workspace-lobby relative flex h-dvh w-full flex-col overflow-hidden text-white ${
         isVocal ? "bg-[#05131a]" : "bg-[#060d1f]"
       }`}
     >
@@ -625,7 +625,7 @@ export default function HomePage() {
       )}
 
       {/* ==================== 2M. 手机端零滚动高质感双主题主大厅（md 以下专属，P5怪盗/未来电音风格拉满） ==================== */}
-      <div className="relative z-20 flex h-full min-h-0 flex-col justify-between overflow-hidden px-3 pb-2.5 pt-2 md:hidden">
+      <div className="workspace-lobby-mobile relative z-20 flex h-full min-h-0 flex-col justify-between overflow-hidden px-3 pb-2.5 pt-2 md:hidden">
         {/* 移动端双主题视觉氛围角标装饰 */}
         <div
           aria-hidden
@@ -638,7 +638,7 @@ export default function HomePage() {
 
         {/* M1. 标志性双主题单行顶部 HUD（P5 倾斜日历块 OR 未来电音 BPM 棱镜块） */}
         {!hideUi && (
-          <header className="relative z-30 flex shrink-0 items-center justify-between gap-1.5">
+          <header className="workspace-lobby-mobile-header relative z-30 flex shrink-0 items-center justify-between gap-1.5">
             <div className="flex min-w-0 items-center gap-1.5">
               {isVocal ? (
                 <div className="vocal-chamfer-sm vocal-glow-teal inline-flex shrink-0 items-center gap-1.5 border border-[#39c5bb] bg-[#061822]/94 px-2 py-1">
@@ -862,7 +862,7 @@ export default function HomePage() {
           const charBursts = bursts.filter((b) => b.char === char);
 
           return (
-            <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
+            <div className="workspace-lobby-stage relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden">
               {/* 主角背后主题光晕舞台 */}
               <div
                 aria-hidden
@@ -1052,7 +1052,7 @@ export default function HomePage() {
 
         {/* M4. 底部高密度双主题战术台：每日精听条 + P5/电音互动键 + 非对称主入口刀锋 */}
         {!hideUi && (
-          <div className="relative z-20 shrink-0 space-y-1.5 pt-0.5">
+          <div className="workspace-lobby-actions relative z-20 shrink-0 space-y-1.5 pt-0.5">
             {/* 常驻每日精听条（PC 同款高质感压缩版，一进门就能听一词） */}
             <div
               className={

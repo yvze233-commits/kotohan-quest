@@ -687,7 +687,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
   return (
     <div
       onClick={() => hideUi && setHideUi(false)}
-      className="study-page study-page--story-player relative flex h-dvh w-full select-none flex-col overflow-hidden bg-ink"
+      className="workspace-story-player study-page study-page--story-player relative flex h-dvh w-full select-none flex-col overflow-hidden bg-ink"
     >
       {/* 顶部极细章节进度条 */}
       {!hideUi && (
@@ -736,8 +736,8 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
 
       {/* 顶栏 HUD（自适应流式顶栏，shrink-0 保持清晰不重叠） */}
       {!hideUi && (
-        <header className="relative z-30 flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 pt-3 sm:px-5 sm:pt-3.5">
-          <div className="flex items-center gap-2">
+        <header className="workspace-story-player-header relative z-30 flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 pt-3 sm:px-5 sm:pt-3.5">
+          <div className="flex min-w-0 items-center gap-2">
             <Link
               href="/story"
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink/65 px-3.5 text-xs font-bold text-white ring-1 ring-white/25 backdrop-blur-md transition-colors hover:bg-ink/85"
@@ -762,7 +762,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
           </div>
 
           {/* 右侧：双女主实时好感 + Galgame 工具栏 */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="workspace-story-player-tools no-scrollbar flex min-w-0 w-full flex-nowrap items-center gap-1.5 overflow-x-auto md:w-auto md:flex-wrap md:overflow-visible">
             <div className="flex items-center gap-2 rounded-full bg-ink/65 px-3 py-1.5 text-xs font-black text-white ring-1 ring-white/20 backdrop-blur-md">
               <span className="inline-flex items-center gap-1 text-[#7dd3fc]">
                 <Heart className="h-3.5 w-3.5 fill-current" /> 汐 {affinity.shio}
@@ -794,6 +794,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
             <button
               type="button"
               onClick={toggleSlow}
+              aria-label="慢速朗读"
               title="0.68× 慢速语音"
               className={`grid h-8 w-8 cursor-pointer place-items-center rounded-full backdrop-blur-md ${
                 slow ? "bg-sun text-ink" : "bg-ink/65 text-white/85 ring-1 ring-white/25"
@@ -804,6 +805,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
             <button
               type="button"
               onClick={() => setAutoPlay((v) => !v)}
+              aria-label="自动推进对话"
               title="自动推进对话"
               className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-extrabold backdrop-blur-md ${
                 autoPlay ? "bg-ok text-white" : "bg-ink/65 text-white/85 ring-1 ring-white/25"
@@ -814,6 +816,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
             <button
               type="button"
               onClick={() => setShowLog(true)}
+              aria-label="剧情回看"
               title="剧情回看"
               className="grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-ink/65 text-white/85 ring-1 ring-white/25 backdrop-blur-md hover:bg-ink/85"
             >
@@ -825,6 +828,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
                 e.stopPropagation();
                 setHideUi(true);
               }}
+              aria-label="隐藏界面赏图"
               title="隐藏界面赏图"
               className="hidden h-8 w-8 cursor-pointer place-items-center rounded-full bg-ink/65 text-white/85 ring-1 ring-white/25 backdrop-blur-md hover:bg-ink/85 sm:grid"
             >
@@ -1408,9 +1412,9 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
 
       {/* 底部对称工作室 HUD：md(768~1279px 含分屏) 两栏 [316px 详细左精讲 | 右主框]；xl(>=1280px 宽屏) 三栏严格对称 [332px 详细左精讲 | 居中主框 | 332px 海街伴学手账] */}
       {!hideUi && node && (
-        <div className="relative z-30 w-full shrink-0 px-3 pb-2.5 pt-1 sm:px-3.5 sm:pb-3">
+        <div className="workspace-story-player-footer relative z-30 w-full shrink-0 px-3 pb-2.5 pt-1 sm:px-3.5 sm:pb-3">
           {/* 仅手机端 (< md 768px) 显示左下角浮起抽屉开关 */}
-          <div className="mb-2 md:hidden">
+          <div className="workspace-story-mobile-dock mb-2 md:hidden">
             {mobileDockOpen ? (
               <div className="space-y-1">
                 <div className="flex justify-end">
@@ -1474,6 +1478,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
                     <button
                       type="button"
                       onClick={() => speakGalgameVocab(activeVocab.kana, slow)}
+                      aria-label="播放词汇发音"
                       className="grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-brand-50 text-brand hover:bg-brand hover:text-white"
                     >
                       <Volume2 className="h-4 w-4" />
@@ -1496,6 +1501,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
                     <button
                       type="button"
                       onClick={() => setActiveVocab(null)}
+                      aria-label="关闭词汇卡"
                       className="grid h-7 w-7 cursor-pointer place-items-center rounded-full text-ink-3 hover:text-ink"
                     >
                       <X className="h-4 w-4" />
@@ -1636,6 +1642,7 @@ export function GalgamePlayer({ episodeId }: { episodeId: string }) {
               <button
                 type="button"
                 onClick={() => setShowLog(false)}
+                aria-label="关闭剧情回看"
                 className="grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-paper text-ink-3 hover:text-ink"
               >
                 <X className="h-4 w-4" />

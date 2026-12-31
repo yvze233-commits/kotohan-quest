@@ -110,8 +110,8 @@ export default function StoryHubPage() {
   return (
     <>
       {/* ==================== 移动端单屏海街物语章节翻页卡（零上下滚动） ==================== */}
-      <div className="study-page study-page--story flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
-        <div className="flex shrink-0 items-center justify-between gap-2">
+      <div className="workspace-story-hub study-page study-page--story flex h-full flex-col justify-between gap-2 overflow-hidden px-3 py-2 md:hidden">
+        <div className="workspace-story-hub-toolbar flex shrink-0 items-center justify-between gap-2">
           <span
             className={`px-2 py-0.5 font-mono text-[10px] font-black ${
               isVocal ? "bg-[#39c5bb] text-[#05141c]" : "bg-[#ffe135] text-[#050a18]"
@@ -134,7 +134,7 @@ export default function StoryHubPage() {
 
         {/* 居中全屏章节视觉卡 */}
         <div
-          className={`relative flex min-h-0 flex-1 flex-col overflow-hidden border-2 ${
+          className={`workspace-story-hub-card relative flex min-h-0 flex-1 flex-col overflow-hidden border-2 ${
             isVocal ? "vocal-chamfer border-[#39c5bb] bg-[#061822]" : "p5-shadow border-white bg-[#060d1f]"
           }`}
         >
@@ -184,7 +184,7 @@ export default function StoryHubPage() {
         </div>
 
         {/* 底部翻页器 */}
-        <div className="flex shrink-0 items-center justify-between gap-2">
+        <div className="workspace-story-hub-pager flex shrink-0 items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setMobileEpIdx((i) => (i - 1 + GAL_EPISODES.length) % GAL_EPISODES.length)}
